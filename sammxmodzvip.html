@@ -8,565 +8,658 @@
     *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif;}
     :root{
         --r1:#ff1a1a; --r2:#ff4d4d; --r3:#c40000;
-        --gold:#ffd200; --green:#00ffa3;
-        --bg1:#080000; --bg2:#140000;
-        --border:rgba(255,26,26,0.22);
+        --gold:#ffd200; --green:#00ffa3; --cyan:#00e5ff;
+        --border:rgba(255,26,26,0.3);
     }
     html,body{height:100%;}
     body{
-        background:var(--bg1);color:#fff;min-height:100vh;
-        display:flex;justify-content:center;align-items:center;
-        padding:16px;overflow-x:hidden;
+        background:#1a0505;color:#fff;min-height:100vh;
+        display:flex;justify-content:center;align-items:flex-start;
+        padding:16px 8px;overflow-x:hidden;position:relative;
     }
-    body::before{
-        content:'';position:fixed;inset:0;z-index:-1;
-        background:
-            radial-gradient(ellipse at 20% 0%, rgba(255,26,26,0.18), transparent 50%),
-            radial-gradient(ellipse at 80% 100%, rgba(196,0,0,0.15), transparent 50%),
-            linear-gradient(160deg,var(--bg1),var(--bg2),var(--bg1));
-    }
+    .bg-video{position:fixed;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;filter:brightness(0.35) saturate(1.2);}
+    .bg-overlay{position:fixed;inset:0;z-index:-2;background:linear-gradient(160deg,rgba(60,0,0,0.75),rgba(10,0,0,0.85),rgba(60,0,0,0.75));}
 
     .app-container{
-        width:100%;max-width:520px;
-        background:linear-gradient(160deg,rgba(25,0,0,0.92),rgba(8,0,0,0.96));
-        border-radius:28px;padding:24px;
-        box-shadow:0 24px 70px rgba(0,0,0,0.8),0 0 0 1px rgba(255,26,26,0.12),
-            inset 0 1px 0 rgba(255,77,77,0.1);
-        border:1px solid rgba(255,26,26,0.25);
-        margin:auto;min-height:660px;max-height:94vh;overflow-y:auto;
+        width:100%;max-width:760px;
+        background:linear-gradient(160deg,rgba(45,0,0,0.8),rgba(20,0,0,0.9));
+        backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+        border-radius:24px;padding:16px;
+        box-shadow:0 20px 60px rgba(0,0,0,0.7),0 0 0 1px rgba(255,26,26,0.2);
+        border:1px solid rgba(255,26,26,0.3);
+        margin:auto;min-height:600px;max-height:96vh;overflow-y:auto;
     }
     .app-container::-webkit-scrollbar{width:4px;}
     .app-container::-webkit-scrollbar-thumb{background:linear-gradient(var(--r1),var(--gold));border-radius:4px;}
     .hidden{display:none!important;}
 
-    .logo{text-align:center;margin-bottom:20px;}
-    .logo-avatar{
-        width:60px;height:60px;border-radius:50%;
-        margin:0 auto 10px;overflow:hidden;
-        border:2px solid var(--r1);
-        box-shadow:0 0 20px rgba(255,26,26,0.6);
+    /* LOGIN ADMIN */
+    .admin-login{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:520px;padding:20px 0;text-align:center;}
+    .admin-icon{
+        width:100px;height:100px;border-radius:50%;
+        background:linear-gradient(135deg,var(--gold),var(--r1));
+        display:flex;justify-content:center;align-items:center;
+        font-size:46px;margin-bottom:20px;
+        box-shadow:0 0 40px rgba(255,210,0,0.6);
     }
-    .logo-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
-    .logo h1{
-        font-size:24px;
-        background:linear-gradient(90deg,var(--r1),var(--gold),var(--r2));
+    .admin-title{
+        font-size:22px;font-weight:900;margin-bottom:8px;
+        background:linear-gradient(90deg,var(--gold),var(--r1),var(--r2));
         -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-        font-weight:900;letter-spacing:1.2px;
     }
-    .logo p{font-size:12px;color:#a07070;margin-top:5px;}
+    .admin-sub{font-size:12.5px;color:#d0a0a0;margin-bottom:24px;line-height:1.6;max-width:380px;}
 
-    .form-group{margin-bottom:13px;}
-    .form-group label{display:block;font-size:12.5px;color:#c09090;margin-bottom:6px;font-weight:700;}
-    .form-group input,.form-group textarea{
-        width:100%;padding:12px 14px;border-radius:13px;border:1px solid var(--border);
-        background:rgba(255,26,26,0.04);color:#fff;font-size:14px;outline:none;
-        transition:border-color .2s,box-shadow .2s;font-family:inherit;
+    /* FORM */
+    .form-group{margin-bottom:12px;width:100%;max-width:360px;}
+    .form-group label{display:block;font-size:12px;color:#d0a0a0;margin-bottom:6px;font-weight:700;text-align:left;}
+    .form-group input,.form-group textarea,.form-group select{
+        width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);
+        background:rgba(255,26,26,0.06);color:#fff;font-size:14px;outline:none;
+        transition:border-color .2s;font-family:inherit;
     }
-    .form-group input:focus,.form-group textarea:focus{
-        border-color:var(--r1);box-shadow:0 0 0 3px rgba(255,26,26,0.15);
-    }
-    .form-group textarea{resize:vertical;min-height:55px;}
-    .form-group input::placeholder,.form-group textarea::placeholder{color:#6a4545;}
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--r1);}
+    .form-group input::placeholder,.form-group textarea::placeholder{color:#8a5555;}
+    .form-group textarea{resize:vertical;min-height:70px;}
 
     .btn{
-        width:100%;padding:13px;border-radius:13px;border:none;
-        font-size:14px;font-weight:800;cursor:pointer;
-        transition:transform .15s,box-shadow .15s;letter-spacing:0.4px;
+        width:100%;padding:13px;border-radius:12px;border:none;
+        font-size:14.5px;font-weight:800;cursor:pointer;
+        transition:transform .15s;letter-spacing:0.5px;font-family:inherit;
     }
-    .btn-primary{
-        background:linear-gradient(90deg,var(--r3),var(--r1),var(--r2));
-        color:#fff;box-shadow:0 6px 20px rgba(255,26,26,0.35);
-    }
-    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(255,26,26,0.5);}
-    .btn-secondary{background:rgba(255,26,26,0.1);color:#fff;border:1px solid var(--border);}
-    .btn-secondary:hover{background:rgba(255,26,26,0.18);}
-    .btn-danger{
-        background:rgba(255,26,26,0.15);color:var(--r2);
-        border:1px solid rgba(255,26,26,0.4);
-        padding:8px 12px;font-size:11.5px;width:auto;
-    }
-    .btn-danger:hover{background:rgba(255,26,26,0.3);}
+    .btn:active{transform:scale(0.98);}
+    .btn-primary{background:linear-gradient(90deg,var(--r3),var(--r1),var(--r2));color:#fff;box-shadow:0 5px 15px rgba(255,26,26,0.4);}
+    .btn-gold{background:linear-gradient(90deg,#c40000,var(--gold));color:#1a0505;box-shadow:0 5px 15px rgba(255,210,0,0.4);}
+    .btn-cyan{background:linear-gradient(135deg,var(--cyan),#0088aa);color:#fff;box-shadow:0 5px 15px rgba(0,229,255,0.4);}
+    .btn-green{background:linear-gradient(135deg,var(--green),#00aa6e);color:#003322;box-shadow:0 5px 15px rgba(0,255,163,0.4);}
+    .btn-secondary{background:rgba(255,26,26,0.12);color:#fff;border:1px solid var(--border);}
+    .btn-danger{background:linear-gradient(135deg,#ff1a1a,#8a0000);color:#fff;box-shadow:0 5px 15px rgba(255,26,26,0.5);}
 
-    .toast{
-        position:fixed;bottom:30px;left:50%;transform:translateX(-50%);
-        background:linear-gradient(90deg,var(--r3),var(--r1));
-        color:#fff;padding:13px 26px;border-radius:14px;font-weight:800;font-size:13px;
-        box-shadow:0 10px 35px rgba(255,26,26,0.6);z-index:1000;
-        animation:toastIn .3s ease;display:flex;align-items:center;gap:8px;
-    }
-    @keyframes toastIn{from{opacity:0;transform:translate(-50%,20px);}to{opacity:1;transform:translate(-50%,0);}}
     .error-msg{color:#ff4d4d;font-size:12px;margin-top:5px;text-align:center;min-height:16px;}
 
+    /* HEADER */
     .admin-header{
-        display:flex;align-items:center;gap:12px;padding:13px;
-        background:linear-gradient(135deg,rgba(255,26,26,0.15),rgba(255,210,0,0.06));
-        border:1px solid rgba(255,26,26,0.35);
-        border-radius:18px;margin-bottom:18px;
+        display:flex;justify-content:space-between;align-items:center;
+        margin-bottom:16px;padding-bottom:12px;
+        border-bottom:1px solid rgba(255,210,0,0.3);
     }
-    .admin-avatar{
-        width:54px;height:54px;border-radius:50%;
-        background:linear-gradient(135deg,var(--r1),var(--r3));
-        display:flex;justify-content:center;align-items:center;
-        font-size:23px;font-weight:900;color:#fff;
-        overflow:hidden;flex-shrink:0;border:2px solid rgba(255,77,77,0.5);
-        box-shadow:0 0 22px rgba(255,26,26,0.5);
+    .admin-header-left{display:flex;align-items:center;gap:10px;}
+    .admin-header-avatar{
+        width:44px;height:44px;border-radius:50%;overflow:hidden;
+        border:2px solid var(--gold);box-shadow:0 0 15px rgba(255,210,0,0.5);
     }
-    .admin-avatar img{width:100%;height:100%;object-fit:cover;cursor:pointer;}
-    .admin-meta{flex:1;min-width:0;}
-    .admin-meta h3{font-size:14.5px;margin-bottom:3px;display:flex;align-items:center;gap:6px;}
-    .admin-meta p{font-size:11px;color:#a07070;}
-    .admin-badge{
-        display:inline-block;background:linear-gradient(90deg,var(--r1),var(--gold));
-        color:#fff;padding:2px 8px;border-radius:16px;font-size:9.5px;font-weight:900;
+    .admin-header-avatar img{width:100%;height:100%;object-fit:cover;}
+    .admin-header-info h1{
+        font-size:16px;font-weight:900;
+        background:linear-gradient(90deg,var(--gold),var(--r1));
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .admin-header-info p{font-size:10.5px;color:#c09090;margin-top:2px;}
+    .logout-btn{
+        background:rgba(255,26,26,0.15);border:1px solid var(--border);
+        color:#fff;padding:8px 14px;border-radius:10px;
+        font-size:12px;font-weight:800;cursor:pointer;
     }
 
-    .admin-tabs{
-        display:flex;gap:5px;margin-bottom:18px;
-        background:rgba(255,26,26,0.05);border-radius:14px;padding:5px;
-        border:1px solid var(--border);position:sticky;top:0;z-index:10;
+    /* STATS */
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
+    @media(max-width:500px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+    .stat-card{
+        background:linear-gradient(145deg,rgba(255,26,26,0.15),rgba(255,26,26,0.04));
+        border:1px solid var(--border);border-radius:14px;padding:12px 8px;text-align:center;
     }
-    .admin-tab{
-        flex:1;padding:10px 8px;border-radius:11px;font-size:12px;font-weight:800;
-        cursor:pointer;color:#a07070;transition:all .2s;text-align:center;
-        user-select:none;
-    }
-    .admin-tab.active{
-        background:linear-gradient(135deg,var(--r1),var(--r3));
-        color:#fff;box-shadow:0 4px 14px rgba(255,26,26,0.5);
-    }
-    .admin-tab:hover:not(.active){color:#fff;background:rgba(255,26,26,0.1);}
+    .stat-icon{font-size:22px;margin-bottom:4px;}
+    .stat-value{font-size:20px;font-weight:900;color:var(--gold);}
+    .stat-label{font-size:10px;color:#c09090;margin-top:2px;}
 
-    .upload-preview{
-        width:68px;height:68px;border-radius:14px;background:rgba(255,26,26,0.08);
-        border:1px dashed rgba(255,26,26,0.35);display:flex;justify-content:center;align-items:center;
-        overflow:hidden;margin-top:8px;font-size:26px;color:#6a4545;
+    /* NAV */
+    .nav-bar{
+        display:grid;grid-template-columns:repeat(4,1fr);
+        background:rgba(255,26,26,0.1);border-radius:14px;
+        padding:5px;margin-bottom:16px;border:1px solid var(--border);gap:4px;
+        position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);
     }
-    .upload-preview img{width:100%;height:100%;object-fit:cover;cursor:pointer;}
-    .file-input-label{
-        display:block;text-align:center;padding:10px;border-radius:11px;
-        background:rgba(255,26,26,0.08);border:1px dashed rgba(255,26,26,0.35);
-        cursor:pointer;font-size:12.5px;color:var(--r2);font-weight:800;
-        transition:background .2s;
+    .nav-item{
+        padding:8px 2px;border-radius:10px;font-size:11px;font-weight:800;
+        cursor:pointer;color:#d0a0a0;transition:all .15s;text-align:center;
+        user-select:none;display:flex;flex-direction:column;align-items:center;gap:4px;
     }
-    .file-input-label:hover{background:rgba(255,26,26,0.16);}
-    input[type="file"]{display:none;}
+    .nav-item .nav-icon{font-size:16px;}
+    .nav-item.active{background:linear-gradient(135deg,var(--gold),var(--r1));color:#1a0505;box-shadow:0 3px 10px rgba(255,210,0,0.5);}
+    .nav-item.active .nav-icon{transform:scale(1.1);}
 
-    .file-list{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
-    .file-card{
-        background:linear-gradient(145deg,rgba(255,26,26,0.07),rgba(255,26,26,0.02));
-        border:1px solid var(--border);border-radius:14px;padding:12px;
-        display:flex;gap:11px;align-items:center;
-        transition:border-color .2s,transform .2s;
-    }
-    .file-card:hover{border-color:rgba(255,26,26,0.5);transform:translateY(-1px);}
-    .file-thumb{
-        width:50px;height:50px;border-radius:12px;flex-shrink:0;
-        background:linear-gradient(135deg,var(--r1),var(--gold));
-        display:flex;justify-content:center;align-items:center;font-size:20px;
-        overflow:hidden;border:2px solid rgba(255,77,77,0.35);
-    }
-    .file-thumb img{width:100%;height:100%;object-fit:cover;cursor:pointer;}
-    .file-info{flex:1;min-width:0;}
-    .file-info h3{font-size:12.5px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-    .file-info p{font-size:10.5px;color:#a07070;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-    .file-info .file-size{font-size:10px;color:var(--gold);font-weight:800;margin-top:2px;}
-    .empty-msg{text-align:center;color:#6a4545;font-size:12.5px;padding:35px 0;}
-    .empty-msg .emoji{font-size:40px;display:block;margin-bottom:10px;opacity:0.6;}
-    .section-title{font-size:13.5px;margin:20px 0 8px;color:var(--r2);font-weight:900;}
-
-    .user-list{display:flex;flex-direction:column;gap:9px;max-height:500px;overflow-y:auto;padding-right:2px;}
-    .user-list::-webkit-scrollbar{width:3px;}
-    .user-list::-webkit-scrollbar-thumb{background:linear-gradient(var(--r1),var(--gold));border-radius:3px;}
-    .user-card{
-        background:linear-gradient(145deg,rgba(255,26,26,0.07),rgba(255,26,26,0.02));
-        border:1px solid var(--border);border-radius:14px;padding:12px;
-        display:flex;gap:11px;align-items:center;
-        transition:border-color .2s,transform .2s;
-    }
-    .user-card:hover{border-color:rgba(255,26,26,0.5);transform:translateY(-1px);}
-    .user-avatar{
-        width:48px;height:48px;border-radius:50%;flex-shrink:0;
-        background:linear-gradient(135deg,var(--r1),var(--r3));
-        display:flex;justify-content:center;align-items:center;
-        font-size:20px;font-weight:900;color:#fff;overflow:hidden;
-        border:2px solid rgba(255,77,77,0.4);
-    }
-    .user-avatar img{width:100%;height:100%;object-fit:cover;cursor:pointer;}
-    .user-info{flex:1;min-width:0;}
-    .user-info h3{
-        font-size:13px;margin-bottom:2px;font-weight:800;
-        display:flex;align-items:center;gap:5px;
-        overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-    }
-    .user-info .u-name{font-size:10.5px;color:#a07070;margin-bottom:2px;}
-    .user-info .u-meta{font-size:10px;color:#8a6565;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;}
-    .status-dot{
-        width:7px;height:7px;border-radius:50%;background:var(--green);
-        box-shadow:0 0 8px var(--green);display:inline-block;
-        animation:dotPulse 2s ease-in-out infinite;
-    }
-    @keyframes dotPulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
-    .status-offline{background:#5f4a4a;box-shadow:none;animation:none;}
-    .role-badge{display:inline-block;padding:2px 7px;border-radius:14px;font-size:9px;font-weight:900;}
-    .role-user{background:rgba(255,26,26,0.15);color:var(--r2);border:1px solid rgba(255,26,26,0.3);}
-    .role-admin{background:rgba(255,210,0,0.15);color:var(--gold);border:1px solid rgba(255,210,0,0.4);}
-
-    .lightbox{
-        position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.95);
-        display:flex;justify-content:center;align-items:center;
-        padding:20px;cursor:zoom-out;animation:fadeIn .2s;
-    }
+    .page{animation:fadeIn .2s ease;}
     @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
-    .lightbox img{
-        max-width:96vw;max-height:90vh;border-radius:18px;
-        object-fit:contain;box-shadow:0 20px 80px rgba(0,0,0,0.9);
-    }
-    .lightbox-close{
-        position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;
-        background:rgba(255,26,26,0.3);border:1px solid rgba(255,26,26,0.5);
-        color:#fff;font-size:22px;cursor:pointer;display:flex;
-        justify-content:center;align-items:center;
+
+    .section-title{
+        font-size:14px;font-weight:900;color:var(--gold);
+        margin-bottom:12px;display:flex;align-items:center;gap:6px;
     }
 
-    .stat-badge{
-        display:inline-flex;align-items:center;gap:4px;
-        background:rgba(255,26,26,0.08);padding:5px 11px;border-radius:16px;
-        font-size:11px;font-weight:700;color:#c09090;border:1px solid var(--border);
+    /* FORM BOX */
+    .form-box{
+        background:linear-gradient(145deg,rgba(255,26,26,0.1),rgba(255,26,26,0.02));
+        border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:16px;
     }
 
-    /* Backup section */
-    .backup-section{
-        margin-top:16px;padding:14px;
-        background:rgba(255,210,0,0.05);
-        border:1px solid rgba(255,210,0,0.25);
-        border-radius:14px;
+    /* FILE LIST ADMIN */
+    .admin-file-list{display:flex;flex-direction:column;gap:10px;}
+    .admin-file-card{
+        background:rgba(255,26,26,0.06);border:1px solid var(--border);
+        border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;
     }
-    .backup-section h4{
-        font-size:12.5px;color:var(--gold);font-weight:900;margin-bottom:9px;
+    .admin-file-thumb{
+        width:60px;height:80px;border-radius:10px;overflow:hidden;flex-shrink:0;
+        background:#0a0505;border:1px solid rgba(255,77,77,0.4);
+        display:flex;justify-content:center;align-items:center;
     }
-    .backup-btns{display:flex;gap:8px;}
-    .backup-btns .btn{flex:1;padding:10px;font-size:12px;}
+    .admin-file-thumb img{width:100%;height:100%;object-fit:cover;}
+    .admin-file-thumb .icon{font-size:24px;}
+    .admin-file-info{flex:1;min-width:0;}
+    .admin-file-info h4{font-size:13px;font-weight:800;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .admin-file-info p{font-size:11px;color:#c09090;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .admin-file-info .badge{
+        display:inline-block;font-size:10px;color:var(--gold);
+        background:rgba(255,210,0,0.15);padding:2px 8px;border-radius:10px;
+    }
+    .admin-file-actions{display:flex;flex-direction:column;gap:5px;}
+    .icon-btn{
+        width:36px;height:36px;border-radius:10px;border:1px solid var(--border);
+        background:rgba(255,26,26,0.12);color:#fff;cursor:pointer;
+        display:flex;justify-content:center;align-items:center;font-size:15px;
+        transition:transform .15s;
+    }
+    .icon-btn:active{transform:scale(0.9);}
+    .icon-btn.edit{background:rgba(255,210,0,0.15);border-color:rgba(255,210,0,0.4);}
+    .icon-btn.del{background:rgba(255,26,26,0.25);border-color:rgba(255,26,26,0.5);}
+
+    /* USER LIST */
+    .user-item{
+        background:rgba(255,26,26,0.06);border:1px solid var(--border);
+        border-radius:12px;padding:10px 12px;margin-bottom:8px;
+        display:flex;justify-content:space-between;align-items:center;gap:8px;
+    }
+    .user-info{flex:1;min-width:0;}
+    .user-info .u-name{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .user-info .u-sub{font-size:10.5px;color:#c09090;margin-top:2px;}
+    .user-info .u-downloads{font-size:10px;color:var(--gold);margin-top:2px;}
+
+    /* HISTORY ADMIN */
+    .history-item{
+        background:rgba(255,26,26,0.06);border:1px solid var(--border);
+        border-radius:12px;padding:10px 13px;margin-bottom:8px;
+        display:flex;justify-content:space-between;align-items:center;gap:8px;
+    }
+    .history-item .h-name{font-size:12.5px;font-weight:800;}
+    .history-item .h-user{font-size:10.5px;color:var(--cyan);margin-top:2px;}
+    .history-item .h-time{font-size:10px;color:#c09090;margin-top:2px;}
+    .history-item .h-status{
+        font-size:10px;color:var(--green);font-weight:800;
+        background:rgba(0,255,163,0.12);padding:3px 9px;border-radius:12px;
+        flex-shrink:0;
+    }
+
+    .empty-msg{text-align:center;color:#8a5555;font-size:12.5px;padding:30px 0;}
+    .empty-msg .emoji{font-size:36px;display:block;margin-bottom:8px;opacity:0.6;}
+
+    .toast{
+        position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+        background:linear-gradient(90deg,var(--r3),var(--gold));
+        color:#fff;padding:12px 24px;border-radius:12px;font-weight:800;font-size:13px;
+        box-shadow:0 8px 30px rgba(255,210,0,0.6);z-index:1000;
+        animation:toastIn .3s ease;display:flex;align-items:center;gap:8px;white-space:nowrap;
+    }
+    @keyframes toastIn{from{opacity:0;transform:translate(-50%,20px);}to{opacity:1;transform:translate(-50%,0);}}
+
+    .modal-overlay{
+        position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.85);
+        display:flex;justify-content:center;align-items:center;padding:16px;
+        animation:fadeIn .2s ease;
+    }
+    .modal{
+        background:linear-gradient(160deg,rgba(45,0,0,0.98),rgba(20,0,0,0.98));
+        border:1px solid rgba(255,210,0,0.4);border-radius:20px;
+        padding:18px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;
+    }
+    .modal h3{font-size:15px;font-weight:900;color:var(--gold);margin-bottom:14px;text-align:center;}
+    .modal-actions{display:flex;gap:8px;margin-top:14px;}
+    .modal-actions .btn{flex:1;}
+
+    .badge-admin{
+        display:inline-block;background:linear-gradient(90deg,var(--gold),var(--r1));
+        color:#1a0505;padding:2px 10px;border-radius:12px;
+        font-size:9px;font-weight:900;margin-left:4px;
+    }
 </style>
 </head>
 <body>
-<div class="app-container" id="app">
 
-    <div id="loginScreen">
-        <div class="logo">
-            <div class="logo-avatar"><img src="https://files.catbox.moe/7c46nd.png" alt="logo"></div>
-            <h1>ADMIN PANEL</h1>
-            <p>✦ SHOP SAMM X DELTA - Quản trị ✦</p>
+<video class="bg-video" autoplay muted loop playsinline preload="auto">
+    <source src="https://files.catbox.moe/4s6oyt.mp4" type="video/mp4">
+</video>
+<div class="bg-overlay"></div>
+
+<div class="app-container">
+
+    <!-- ADMIN LOGIN -->
+    <div id="adminLogin">
+        <div class="admin-login">
+            <div class="admin-icon">👑</div>
+            <div class="admin-title">ADMIN PANEL</div>
+            <div class="admin-sub">Đăng nhập để quản lý SHOP SAMM X DELTA<br>Chỉ dành cho Quản trị viên</div>
+            <div class="form-group">
+                <label>Tên đăng nhập Admin</label>
+                <input type="text" id="adminUser" placeholder="Nhập tên admin...">
+            </div>
+            <div class="form-group">
+                <label>Mật khẩu</label>
+                <input type="password" id="adminPass" placeholder="Nhập mật khẩu...">
+            </div>
+            <div class="error-msg" id="adminError"></div>
+            <button class="btn btn-gold" onclick="adminLogin()">🔐 ĐĂNG NHẬP ADMIN</button>
+            <div style="margin-top:12px;font-size:11px;color:#8a5555;">
+                Mặc định: <b>admin</b> / <b>admin123</b>
+            </div>
         </div>
-        <div class="form-group"><label>Tên đăng nhập Admin</label><input type="text" id="loginUser" placeholder="admin"></div>
-        <div class="form-group"><label>Mật khẩu</label><input type="password" id="loginPass" placeholder="••••"></div>
-        <div class="error-msg" id="loginError"></div>
-        <button class="btn btn-primary" onclick="handleLogin()">🔓 ĐĂNG NHẬP ADMIN</button>
-        <p style="text-align:center;font-size:11px;color:#6a4545;margin-top:14px;">Chỉ tài khoản có quyền Admin mới truy cập được</p>
     </div>
 
-    <div id="mainApp" class="hidden">
+    <!-- ADMIN MAIN -->
+    <div id="adminMain" class="hidden">
         <div class="admin-header">
-            <div class="admin-avatar" id="adminAvatar">A</div>
-            <div class="admin-meta">
-                <h3 id="adminDisplay">Admin <span class="admin-badge">ADMIN</span></h3>
-                <p id="adminJoined">Tham gia: -</p>
-            </div>
-            <button class="btn btn-secondary" style="width:auto;padding:8px 12px;font-size:11.5px;margin:0;" onclick="handleLogout()">Đăng xuất</button>
-        </div>
-
-        <div class="admin-tabs">
-            <div class="admin-tab active" data-tab="files" onclick="switchTab('files')">📦 Tạo FILE</div>
-            <div class="admin-tab" data-tab="users" onclick="switchTab('users')">👥 Người dùng</div>
-        </div>
-
-        <div id="tab-files" class="tab-page">
-            <h2 class="section-title">➕ Tạo FILE mới</h2>
-            <div class="form-group"><label>Tên file *</label><input type="text" id="adFileTitle" placeholder="VD: Delta_Setup_v2.5.zip"></div>
-            <div class="form-group"><label>Mô tả file</label><textarea id="adFileDesc" placeholder="Mô tả ngắn về file..."></textarea></div>
-            <div class="form-group"><label>Kích thước (VD: 45.2 MB)</label><input type="text" id="adFileSize" placeholder="45.2 MB"></div>
-            <div class="form-group"><label>Link tải file (https://...) *</label><input type="text" id="adFileLink" placeholder="https://drive.google.com/..."></div>
-            <div class="form-group">
-                <label>Ảnh đại diện file (từ thư viện ảnh)</label>
-                <label class="file-input-label" for="adFileImage">📷 Chọn ảnh từ thư viện</label>
-                <input type="file" id="adFileImage" accept="image/*" onchange="previewFileImage(event)">
-                <div class="upload-preview" id="adFilePreview">🖼️</div>
-            </div>
-            <div class="form-group"><label>Hoặc nhập link ảnh (https://...)</label><input type="text" id="adFileImageUrl" placeholder="https://example.com/image.jpg"></div>
-            <button class="btn btn-primary" onclick="createFile()">➕ TẠO FILE</button>
-
-            <div class="backup-section">
-                <h4>💾 Sao lưu & Khôi phục dữ liệu</h4>
-                <div class="backup-btns">
-                    <button class="btn btn-secondary" onclick="backupData()">💾 Sao lưu</button>
-                    <label class="btn btn-secondary" style="text-align:center;cursor:pointer;display:flex;justify-content:center;align-items:center;" for="restoreFile">📂 Khôi phục</label>
-                    <input type="file" id="restoreFile" accept=".json" onchange="restoreData(event)" style="display:none;">
+            <div class="admin-header-left">
+                <div class="admin-header-avatar">
+                    <img src="https://files.catbox.moe/7c46nd.png" alt="admin">
+                </div>
+                <div class="admin-header-info">
+                    <h1>ADMIN PANEL <span class="badge-admin">ROOT</span></h1>
+                    <p>SHOP SAMM X DELTA</p>
                 </div>
             </div>
-
-            <h2 class="section-title">📦 Danh sách FILE đã tạo</h2>
-            <div class="file-list" id="adminFileList"></div>
+            <button class="logout-btn" onclick="adminLogout()">🚪 Thoát</button>
         </div>
 
-        <div id="tab-users" class="tab-page hidden">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px;">
-                <h2 class="section-title" style="margin:0;">👥 Tất cả tài khoản</h2>
-                <div style="display:flex;gap:5px;">
-                    <span class="stat-badge" id="statTotal">0 tài khoản</span>
-                    <span class="stat-badge" id="statOnline" style="color:#00ffa3;">● 0 online</span>
-                </div>
+        <!-- STATS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-value" id="statFiles">0</div>
+                <div class="stat-label">Tổng File</div>
             </div>
-            <div class="user-list" id="userList"></div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value" id="statUsers">0</div>
+                <div class="stat-label">Người dùng</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📥</div>
+                <div class="stat-value" id="statDownloads">0</div>
+                <div class="stat-label">Lượt tải</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-value" id="statToday">0</div>
+                <div class="stat-label">Hôm nay</div>
+            </div>
+        </div>
+
+        <!-- NAV -->
+        <div class="nav-bar">
+            <div class="nav-item active" data-page="files" onclick="switchPage('files')"><span class="nav-icon">📦</span>Files</div>
+            <div class="nav-item" data-page="addfile" onclick="switchPage('addfile')"><span class="nav-icon">➕</span>Thêm</div>
+            <div class="nav-item" data-page="users" onclick="switchPage('users')"><span class="nav-icon">👥</span>Users</div>
+            <div class="nav-item" data-page="history" onclick="switchPage('history')"><span class="nav-icon">📜</span>Lịch sử</div>
+        </div>
+
+        <!-- PAGE: FILES -->
+        <div id="page-files" class="page">
+            <div class="section-title">📦 Quản lý File</div>
+            <div class="admin-file-list" id="adminFileList"></div>
+        </div>
+
+        <!-- PAGE: ADD FILE -->
+        <div id="page-addfile" class="page hidden">
+            <div class="section-title" id="formTitle">➕ Thêm File Mới</div>
+            <div class="form-box">
+                <input type="hidden" id="editFileId">
+                <div class="form-group">
+                    <label>Tên File *</label>
+                    <input type="text" id="fileInputName" placeholder="VD: Mod Menu Free Fire...">
+                </div>
+                <div class="form-group">
+                    <label>Mô tả</label>
+                    <textarea id="fileInputDesc" placeholder="Mô tả ngắn về file..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Dung lượng</label>
+                    <input type="text" id="fileInputSize" placeholder="VD: 25MB">
+                </div>
+                <div class="form-group">
+                    <label>URL Ảnh (thumbnail)</label>
+                    <input type="text" id="fileInputImage" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>Link tải File</label>
+                    <input type="text" id="fileInputLink" placeholder="https://...">
+                </div>
+                <button class="btn btn-green" onclick="saveFile()">💾 LƯU FILE</button>
+                <button class="btn btn-secondary" style="margin-top:8px;" onclick="resetFileForm()">🔄 Làm mới</button>
+            </div>
+        </div>
+
+        <!-- PAGE: USERS -->
+        <div id="page-users" class="page hidden">
+            <div class="section-title">👥 Quản lý Người dùng</div>
+            <div id="adminUserList"></div>
+        </div>
+
+        <!-- PAGE: HISTORY -->
+        <div id="page-history" class="page hidden">
+            <div class="section-title">📜 Lịch sử tải (toàn bộ)</div>
+            <div id="adminHistoryList"></div>
         </div>
     </div>
 </div>
 
 <script>
-    let currentAdmin = null;
-    let pendingFileImage = null;
+    // ===== CONFIG =====
+    const ADMIN_USER = 'admin';
+    const ADMIN_PASS = 'admin123';
     const KEY_USERS = 'sammxdelta_users';
     const KEY_FILES = 'sammxdelta_files';
     const KEY_HISTORY = 'sammxdelta_history';
 
-    let cache = { users: null, files: null };
+    let editingFileId = null;
 
-    function getUsers(force){
-        if(!force && cache.users) return cache.users;
-        cache.users = JSON.parse(localStorage.getItem(KEY_USERS)||'{}');
-        return cache.users;
+    // ===== HELPERS =====
+    function getJSON(key, fallback){ 
+        try{ return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); }
+        catch(e){ return fallback; }
     }
-    function saveUsers(u){ localStorage.setItem(KEY_USERS, JSON.stringify(u)); cache.users = null; }
-    function getFiles(force){
-        if(!force && cache.files) return cache.files;
-        const f = localStorage.getItem(KEY_FILES);
-        if(!f){ localStorage.setItem(KEY_FILES,'[]'); cache.files = []; return []; }
-        cache.files = JSON.parse(f);
-        return cache.files;
-    }
-    function saveFiles(files){ localStorage.setItem(KEY_FILES, JSON.stringify(files)); cache.files = null; }
-    function getHistory(username){
-        const all = JSON.parse(localStorage.getItem(KEY_HISTORY)||'{}');
-        return all[username]||[];
-    }
+    function setJSON(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+    function getUsers(){ return getJSON(KEY_USERS, {}); }
+    function saveUsers(u){ setJSON(KEY_USERS, u); }
+    function getFiles(){ return getJSON(KEY_FILES, []); }
+    function saveFiles(f){ setJSON(KEY_FILES, f); }
+    function getHistoryAll(){ return getJSON(KEY_HISTORY, {}); }
+    function saveHistoryAll(h){ setJSON(KEY_HISTORY, h); }
 
-    function initAdmin(){
-        const users = getUsers(true);
-        if(!users['admin']){
-            users['admin'] = { password:'1234', display:'Quản Trị Viên', avatar:'', role:'admin', joined:new Date().toLocaleDateString('vi-VN'), lastSeen:new Date().toISOString() };
-            saveUsers(users);
-        }
-    }
-    initAdmin();
-
-    function showToast(msg){
+    function showToast(msg, type){
         const old = document.querySelector('.toast'); if(old) old.remove();
         const t = document.createElement('div');
-        t.className='toast'; t.innerHTML='<span>✓</span> '+msg;
+        t.className='toast'; 
+        if(type==='error') t.style.background='linear-gradient(90deg,#8a0000,#ff1a1a)';
+        t.innerHTML='<span>✓</span> '+msg;
         document.body.appendChild(t); setTimeout(()=>t.remove(),2200);
     }
-    function openLightbox(src){
-        if(!src) return;
-        const lb = document.createElement('div');
-        lb.className='lightbox';
-        lb.onclick = (e)=>{ if(e.target===lb||e.target.classList.contains('lightbox-close')) lb.remove(); };
-        lb.innerHTML = `<button class="lightbox-close">✕</button><img src="${src}" alt="preview">`;
-        document.body.appendChild(lb);
+
+    // ===== LOGIN =====
+    function adminLogin(){
+        const u = document.getElementById('adminUser').value.trim();
+        const p = document.getElementById('adminPass').value;
+        const err = document.getElementById('adminError');
+        if(!u || !p){ err.textContent = 'Vui lòng nhập đầy đủ thông tin!'; return; }
+        if(u !== ADMIN_USER || p !== ADMIN_PASS){
+            err.textContent = 'Sai tên đăng nhập hoặc mật khẩu Admin!';
+            return;
+        }
+        err.textContent = '';
+        document.getElementById('adminLogin').classList.add('hidden');
+        document.getElementById('adminMain').classList.remove('hidden');
+        refreshAll();
+        switchPage('files');
+        showToast('Đăng nhập Admin thành công!');
     }
 
-    function handleLogin(){
-        const user = document.getElementById('loginUser').value.trim();
-        const pass = document.getElementById('loginPass').value;
-        const err = document.getElementById('loginError');
-        if(!user||!pass){ err.textContent='Vui lòng nhập đầy đủ thông tin!'; return; }
-        const users = getUsers(true);
-        if(!users[user]||users[user].password!==pass){ err.textContent='Sai tên đăng nhập hoặc mật khẩu!'; return; }
-        if(users[user].role!=='admin'){ err.textContent='Tài khoản này không có quyền Admin!'; return; }
-        err.textContent='';
-        users[user].lastSeen = new Date().toISOString();
-        saveUsers(users);
-        currentAdmin = { username:user, display:users[user].display||user, avatar:users[user].avatar||'', joined:users[user].joined };
-        enterApp();
-    }
-    function handleLogout(){
-        currentAdmin=null; cache = { users:null, files:null };
-        document.getElementById('mainApp').classList.add('hidden');
-        document.getElementById('loginScreen').classList.remove('hidden');
-        document.getElementById('loginUser').value=''; document.getElementById('loginPass').value='';
-    }
-    function enterApp(){
-        document.getElementById('loginScreen').classList.add('hidden');
-        document.getElementById('mainApp').classList.remove('hidden');
-        renderAdminHeader(); renderAdminFiles(); switchTab('files');
-    }
-    function renderAdminHeader(){
-        const box = document.getElementById('adminAvatar');
-        box.innerHTML = currentAdmin.avatar ? `<img src="${currentAdmin.avatar}" alt="" onclick="openLightbox('${currentAdmin.avatar}')">` : currentAdmin.username.charAt(0).toUpperCase();
-        document.getElementById('adminDisplay').innerHTML = (currentAdmin.display||currentAdmin.username) + ' <span class="admin-badge">ADMIN</span>';
-        document.getElementById('adminJoined').textContent = 'Tham gia: '+currentAdmin.joined;
-    }
-    function switchTab(tab){
-        document.querySelectorAll('.tab-page').forEach(p=>p.classList.add('hidden'));
-        document.getElementById('tab-'+tab).classList.remove('hidden');
-        document.querySelectorAll('.admin-tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===tab));
-        if(tab==='users') renderUsers();
-    }
-    function previewFileImage(event){
-        const file = event.target.files[0]; if(!file) return;
-        const reader = new FileReader();
-        reader.onload = function(e){
-            pendingFileImage = e.target.result;
-            document.getElementById('adFilePreview').innerHTML = `<img src="${pendingFileImage}" onclick="openLightbox('${pendingFileImage}')">`;
-        };
-        reader.readAsDataURL(file);
+    function adminLogout(){
+        document.getElementById('adminMain').classList.add('hidden');
+        document.getElementById('adminLogin').classList.remove('hidden');
+        document.getElementById('adminUser').value = '';
+        document.getElementById('adminPass').value = '';
     }
 
-    function createFile(){
-        const name = document.getElementById('adFileTitle').value.trim();
-        const desc = document.getElementById('adFileDesc').value.trim();
-        const size = document.getElementById('adFileSize').value.trim();
-        const link = document.getElementById('adFileLink').value.trim();
-        const imageUrl = document.getElementById('adFileImageUrl').value.trim();
-        if(!name){ showToast('Vui lòng nhập tên file!'); return; }
-        if(!link){ showToast('Vui lòng nhập link tải file!'); return; }
-        let image = pendingFileImage || imageUrl || '';
+    // ===== NAV =====
+    function switchPage(page){
+        document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+        document.getElementById('page-'+page).classList.remove('hidden');
+        document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active', n.dataset.page===page));
+        if(page==='files') renderFiles();
+        if(page==='users') renderUsers();
+        if(page==='history') renderHistory();
+        if(page==='addfile') resetFileForm();
+    }
+
+    // ===== STATS =====
+    function refreshAll(){
+        renderStats();
+        renderFiles();
+        renderUsers();
+        renderHistory();
+    }
+
+    function renderStats(){
         const files = getFiles();
-        files.unshift({ id:Date.now(), name, desc, size:size||'N/A', link, image });
-        saveFiles(files);
-        document.getElementById('adFileTitle').value='';
-        document.getElementById('adFileDesc').value='';
-        document.getElementById('adFileSize').value='';
-        document.getElementById('adFileLink').value='';
-        document.getElementById('adFileImageUrl').value='';
-        document.getElementById('adFileImage').value='';
-        document.getElementById('adFilePreview').innerHTML='🖼️';
-        pendingFileImage=null;
-        showToast('✅ Đã tạo file: '+name);
-        renderAdminFiles();
+        const users = getUsers();
+        const historyAll = getHistoryAll();
+        
+        let totalDownloads = 0;
+        let todayDownloads = 0;
+        const todayStr = new Date().toLocaleDateString('vi-VN');
+        
+        Object.keys(historyAll).forEach(user => {
+            const list = historyAll[user] || [];
+            totalDownloads += list.length;
+            list.forEach(h => {
+                if(h.time && h.time.includes(todayStr)) todayDownloads++;
+            });
+        });
+
+        document.getElementById('statFiles').textContent = files.length;
+        document.getElementById('statUsers').textContent = Object.keys(users).length;
+        document.getElementById('statDownloads').textContent = totalDownloads;
+        document.getElementById('statToday').textContent = todayDownloads;
     }
-    function renderAdminFiles(){
+
+    // ===== FILES =====
+    function renderFiles(){
         const list = document.getElementById('adminFileList');
-        const files = getFiles(true);
-        if(files.length===0){ list.innerHTML='<div class="empty-msg"><span class="emoji">📭</span>Chưa có file nào. Hãy tạo file đầu tiên!</div>'; return; }
+        const files = getFiles();
+        if(files.length === 0){
+            list.innerHTML = '<div class="empty-msg"><span class="emoji">📭</span>Chưa có file nào.<br>Bấm tab "Thêm" để tạo file mới.</div>';
+            return;
+        }
+        const sorted = [...files].sort((a,b)=>(b.id||0)-(a.id||0));
         const frag = document.createDocumentFragment();
-        const sorted = [...files].sort((a,b)=> (b.id||0) - (a.id||0));
         sorted.forEach(f=>{
             const card = document.createElement('div');
-            card.className='file-card';
-            const thumb = f.image ? `<img src="${f.image}" alt="" onclick="openLightbox('${f.image}')">` : '📦';
+            card.className = 'admin-file-card';
+            const imgHTML = f.image 
+                ? `<img src="${f.image}" alt="">` 
+                : `<span class="icon">📦</span>`;
             card.innerHTML = `
-                <div class="file-thumb">${thumb}</div>
-                <div class="file-info">
-                    <h3>${f.name}</h3>
+                <div class="admin-file-thumb">${imgHTML}</div>
+                <div class="admin-file-info">
+                    <h4>${f.name}</h4>
                     <p>${f.desc||'Không có mô tả'}</p>
-                    <div class="file-size">📦 ${f.size} • 🔗 ${f.link?'Có link':'Không'}</div>
+                    <span class="badge">📦 ${f.size||'N/A'}</span>
                 </div>
-                <button class="btn-danger" onclick="deleteFile(${f.id})">Xóa</button>`;
-            frag.appendChild(card);
-        });
-        list.innerHTML='';
-        list.appendChild(frag);
-    }
-    function deleteFile(fileId){
-        if(!confirm('Bạn có chắc muốn xóa file này?')) return;
-        let files = getFiles();
-        files = files.filter(f=>f.id!==fileId);
-        saveFiles(files);
-        showToast('Đã xóa file!');
-        renderAdminFiles();
-    }
-
-    function renderUsers(){
-        const users = getUsers(true);
-        const list = document.getElementById('userList');
-        const entries = Object.entries(users);
-        entries.sort((a,b)=>{
-            const aRole = a[1].role==='admin'?0:1;
-            const bRole = b[1].role==='admin'?0:1;
-            if(aRole!==bRole) return aRole-bRole;
-            const aTime = a[1].lastSeen ? new Date(a[1].lastSeen).getTime() : 0;
-            const bTime = b[1].lastSeen ? new Date(b[1].lastSeen).getTime() : 0;
-            return bTime-aTime;
-        });
-        const now = Date.now();
-        let onlineCount = 0;
-        entries.forEach(([_,u])=>{ if(u.lastSeen && (now - new Date(u.lastSeen).getTime()) < 5*60*1000) onlineCount++; });
-        document.getElementById('statTotal').textContent = entries.length + ' tài khoản';
-        document.getElementById('statOnline').textContent = '● ' + onlineCount + ' online';
-        if(entries.length===0){ list.innerHTML='<div class="empty-msg"><span class="emoji">👥</span>Chưa có tài khoản nào.</div>'; return; }
-        const frag = document.createDocumentFragment();
-        entries.forEach(([username,u])=>{
-            const isOnline = u.lastSeen && (now - new Date(u.lastSeen).getTime()) < 5*60*1000;
-            const history = getHistory(username);
-            const avatar = u.avatar ? `<img src="${u.avatar}" alt="" onclick="openLightbox('${u.avatar}')">` : username.charAt(0).toUpperCase();
-            const roleClass = u.role==='admin' ? 'role-admin' : 'role-user';
-            const roleText = u.role==='admin' ? 'ADMIN' : 'USER';
-            const lastSeenText = u.lastSeen ? new Date(u.lastSeen).toLocaleString('vi-VN') : 'Chưa đăng nhập';
-            const card = document.createElement('div');
-            card.className='user-card';
-            card.innerHTML = `
-                <div class="user-avatar">${avatar}</div>
-                <div class="user-info">
-                    <h3>${u.display||username}<span class="status-dot ${isOnline?'':'status-offline'}"></span><span class="role-badge ${roleClass}">${roleText}</span></h3>
-                    <div class="u-name">@${username}</div>
-                    <div class="u-meta">
-                        <span>📅 ${u.joined||'-'}</span>
-                        <span>📥 ${history.length} lượt tải</span>
-                        <span>🕐 ${lastSeenText}</span>
-                    </div>
+                <div class="admin-file-actions">
+                    <button class="icon-btn edit" onclick="editFile(${f.id})" title="Sửa">✏️</button>
+                    <button class="icon-btn del" onclick="deleteFile(${f.id})" title="Xóa">🗑️</button>
                 </div>`;
             frag.appendChild(card);
         });
-        list.innerHTML='';
+        list.innerHTML = '';
         list.appendChild(frag);
     }
 
-    // ===== SAO LƯU / KHÔI PHỤC =====
-    function backupData(){
-        const data = {
-            users: JSON.parse(localStorage.getItem(KEY_USERS)||'{}'),
-            files: JSON.parse(localStorage.getItem(KEY_FILES)||'[]'),
-            history: JSON.parse(localStorage.getItem(KEY_HISTORY)||'{}'),
-            exportedAt: new Date().toISOString(),
-            app: 'SHOP SAMM X DELTA'
-        };
-        const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'sammxdelta_backup_' + new Date().toISOString().slice(0,10) + '.json';
-        document.body.appendChild(a); a.click();
-        document.body.removeChild(a); URL.revokeObjectURL(url);
-        showToast('Đã sao lưu dữ liệu!');
-    }
+    function saveFile(){
+        const name = document.getElementById('fileInputName').value.trim();
+        const desc = document.getElementById('fileInputDesc').value.trim();
+        const size = document.getElementById('fileInputSize').value.trim();
+        const image = document.getElementById('fileInputImage').value.trim();
+        const link = document.getElementById('fileInputLink').value.trim();
+        const editId = document.getElementById('editFileId').value;
 
-    function restoreData(event){
-        const file = event.target.files[0]; if(!file) return;
-        const reader = new FileReader();
-        reader.onload = function(e){
-            try {
-                const data = JSON.parse(e.target.result);
-                if(!data.users && !data.files && !data.history){ showToast('File không hợp lệ!'); return; }
-                if(data.users) localStorage.setItem(KEY_USERS, JSON.stringify(data.users));
-                if(data.files) localStorage.setItem(KEY_FILES, JSON.stringify(data.files));
-                if(data.history) localStorage.setItem(KEY_HISTORY, JSON.stringify(data.history));
-                cache = { users:null, files:null };
-                showToast('Đã khôi phục dữ liệu!');
-                if(currentAdmin){ renderAdminFiles(); renderUsers(); }
-            } catch(err){
-                showToast('File không hợp lệ!');
+        if(!name){ showToast('Vui lòng nhập tên file!', 'error'); return; }
+
+        const files = getFiles();
+        if(editId){
+            const idx = files.findIndex(f=>f.id == editId);
+            if(idx !== -1){
+                files[idx] = { ...files[idx], name, desc, size, image, link };
+                showToast('Đã cập nhật file!');
             }
-            event.target.value = '';
-        };
-        reader.readAsText(file);
+        } else {
+            const newId = files.length ? Math.max(...files.map(f=>f.id||0)) + 1 : 1;
+            files.push({ id: newId, name, desc, size, image, link, createdAt: new Date().toISOString() });
+            showToast('Đã thêm file mới!');
+        }
+        saveFiles(files);
+        resetFileForm();
+        renderFiles();
+        renderStats();
+        switchPage('files');
     }
 
-    let storageTimer = null;
+    function editFile(id){
+        const files = getFiles();
+        const f = files.find(x=>x.id === id);
+        if(!f) return;
+        document.getElementById('editFileId').value = f.id;
+        document.getElementById('fileInputName').value = f.name || '';
+        document.getElementById('fileInputDesc').value = f.desc || '';
+        document.getElementById('fileInputSize').value = f.size || '';
+        document.getElementById('fileInputImage').value = f.image || '';
+        document.getElementById('fileInputLink').value = f.link || '';
+        document.getElementById('formTitle').textContent = '✏️ Sửa File #' + f.id;
+        switchPage('addfile');
+    }
+
+    function deleteFile(id){
+        if(!confirm('Bạn có chắc muốn xóa file này?')) return;
+        let files = getFiles();
+        files = files.filter(f=>f.id !== id);
+        saveFiles(files);
+        renderFiles();
+        renderStats();
+        showToast('Đã xóa file!');
+    }
+
+    function resetFileForm(){
+        editingFileId = null;
+        document.getElementById('editFileId').value = '';
+        document.getElementById('fileInputName').value = '';
+        document.getElementById('fileInputDesc').value = '';
+        document.getElementById('fileInputSize').value = '';
+        document.getElementById('fileInputImage').value = '';
+        document.getElementById('fileInputLink').value = '';
+        document.getElementById('formTitle').textContent = '➕ Thêm File Mới';
+    }
+
+    // ===== USERS =====
+    function renderUsers(){
+        const list = document.getElementById('adminUserList');
+        const users = getUsers();
+        const historyAll = getHistoryAll();
+        const keys = Object.keys(users);
+        if(keys.length === 0){
+            list.innerHTML = '<div class="empty-msg"><span class="emoji">👥</span>Chưa có người dùng nào.</div>';
+            return;
+        }
+        const frag = document.createDocumentFragment();
+        keys.forEach(username => {
+            const u = users[username];
+            const downloads = (historyAll[username]||[]).length;
+            const item = document.createElement('div');
+            item.className = 'user-item';
+            item.innerHTML = `
+                <div class="user-info">
+                    <div class="u-name">${u.display || username} <span style="color:#c09090;font-weight:400;">@${username}</span></div>
+                    <div class="u-sub">📅 Tham gia: ${u.joined || 'N/A'}</div>
+                    <div class="u-downloads">📥 Đã tải: ${downloads} file</div>
+                </div>
+                <button class="icon-btn del" onclick="deleteUser('${username}')" title="Xóa user">🗑️</button>`;
+            frag.appendChild(item);
+        });
+        list.innerHTML = '';
+        list.appendChild(frag);
+    }
+
+    function deleteUser(username){
+        if(!confirm(`Xóa user "${username}"? Toàn bộ lịch sử của user cũng sẽ bị xóa.`)) return;
+        const users = getUsers();
+        delete users[username];
+        saveUsers(users);
+        const hist = getHistoryAll();
+        delete hist[username];
+        saveHistoryAll(hist);
+        renderUsers();
+        renderStats();
+        showToast('Đã xóa user!');
+    }
+
+    // ===== HISTORY =====
+    function renderHistory(){
+        const list = document.getElementById('adminHistoryList');
+        const historyAll = getHistoryAll();
+        const allItems = [];
+        Object.keys(historyAll).forEach(username => {
+            (historyAll[username]||[]).forEach(h => {
+                allItems.push({ ...h, username });
+            });
+        });
+        // Sort by time desc
+        allItems.sort((a,b) => new Date(b.time) - new Date(a.time));
+        
+        if(allItems.length === 0){
+            list.innerHTML = '<div class="empty-msg"><span class="emoji">📜</span>Chưa có lịch sử tải file nào.</div>';
+            return;
+        }
+        const frag = document.createDocumentFragment();
+        allItems.slice(0, 100).forEach(h => {
+            const item = document.createElement('div');
+            item.className = 'history-item';
+            item.innerHTML = `
+                <div>
+                    <div class="h-name">${h.name}</div>
+                    <div class="h-user">👤 @${h.username}</div>
+                    <div class="h-time">🕐 ${h.time}</div>
+                </div>
+                <div class="h-status">✔ ${h.status}</div>`;
+            frag.appendChild(item);
+        });
+        list.innerHTML = '';
+        list.appendChild(frag);
+    }
+
+    // ===== INIT =====
+    // Đảm bảo có tài khoản admin mặc định trong hệ thống users
+    (function initAdminAccount(){
+        const users = getUsers();
+        if(!users[ADMIN_USER]){
+            users[ADMIN_USER] = {
+                password: ADMIN_PASS,
+                display: 'ADMIN SAMM X MODZ',
+                avatar: 'https://files.catbox.moe/7c46nd.png',
+                role: 'admin',
+                joined: new Date().toLocaleDateString('vi-VN'),
+                lastSeen: new Date().toISOString()
+            };
+            saveUsers(users);
+        }
+    })();
+
+    // Đồng bộ dữ liệu khi có thay đổi ở tab khác
     window.addEventListener('storage', function(e){
-        if(!currentAdmin) return;
-        if(storageTimer) clearTimeout(storageTimer);
-        storageTimer = setTimeout(()=>{
-            if(e.key === KEY_USERS){ cache.users = null; renderUsers(); }
-            if(e.key === KEY_FILES){ cache.files = null; renderAdminFiles(); }
-        }, 100);
+        if(!document.getElementById('adminMain').classList.contains('hidden')){
+            if([KEY_FILES, KEY_USERS, KEY_HISTORY].includes(e.key)){
+                refreshAll();
+            }
+        }
+    });
+
+    // Cho phép Enter để đăng nhập
+    document.getElementById('adminPass').addEventListener('keypress', function(e){
+        if(e.key === 'Enter') adminLogin();
     });
 </script>
 </body>
