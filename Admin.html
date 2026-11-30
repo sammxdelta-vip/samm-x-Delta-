@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADMIN - SHOP SAMM X DELTA</title>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif;}
+    :root{
+        --gold1:#f7971e; --gold2:#ffd200;
+        --pink:#ff2e93; --purple:#7b2ff7;
+        --cyan:#00e5ff; --green:#00ffa3;
+        --red:#ff5252;
+        --border:rgba(255,255,255,0.14);
+    }
+    html,body{height:100%;}
+    body{
+        background:#05030f;color:#fff;min-height:100vh;
+        display:flex;justify-content:center;align-items:center;
+        padding:16px;overflow-x:hidden;position:relative;
+    }
+    body::before{
+        content:'';position:fixed;inset:-20%;z-index:-2;
+        background:
+            radial-gradient(circle at 15% 20%, rgba(255,82,82,0.4), transparent 40%),
+            radial-gradient(circle at 85% 15%, rgba(123,47,247,0.4), transparent 45%),
+            radial-gradient(circle at 20% 85%, rgba(255,210,0,0.35), transparent 45%),
+            radial-gradient(circle at 80% 85%, rgba(0,229,255,0.35), transparent 45%),
+            linear-gradient(135deg,#05030f,#150726,#05030f);
+        animation:aurora 20s ease-in-out infinite alternate;
+        filter:blur(40px);
+    }
+    @keyframes aurora{0%{transform:scale(1) rotate(0deg);}100%{transform:scale(1.25) rotate(-8deg);}}
+    body::after{
+        content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+        background-image:
+            radial-gradient(1.5px 1.5px at 20% 30%, rgba(255,255,255,0.9), transparent),
+            radial-gradient(1px 1px at 40% 70%, rgba(255,210,0,0.9), transparent),
+            radial-gradient(2px 2px at 60% 20%, rgba(255,82,82,0.9), transparent),
+            radial-gradient(1px 1px at 80% 50%, rgba(0,229,255,0.9), transparent);
+        background-size:200% 200%;animation:stars 25s linear infinite;opacity:0.7;
+    }
+    @keyframes stars{0%{background-position:0% 0%;}100%{background-position:100% 100%;}}
+
+    .app-container{
+        width:100%;max-width:500px;
+        background:linear-gradient(160deg,rgba(25,18,50,0.82),rgba(10,6,25,0.92));
+        backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+        border-radius:34px;padding:28px;
+        box-shadow:0 35px 90px rgba(0,0,0,0.8),0 0 0 1px rgba(255,255,255,0.07),inset 0 1px 0 rgba(255,255,255,0.12),0 0 60px rgba(255,82,82,0.15);
+        border:1px solid rgba(255,82,82,0.2);
+        margin:auto;min-height:680px;max-height:94vh;overflow-y:auto;position:relative;
+    }
+    .app-container::-webkit-scrollbar{width:5px;}
+    .app-container::-webkit-scrollbar-thumb{background:linear-gradient(var(--red),var(--gold2));border-radius:5px;}
+    .hidden{display:none!important;}
+
+    /* LOGO */
+    .logo{text-align:center;margin-bottom:22px;}
+    .logo-icon{
+        font-size:42px;margin-bottom:10px;display:inline-block;
+        filter:drop-shadow(0 0 25px rgba(255,82,82,0.9));
+        animation:iconFloat 3s ease-in-out infinite;
+    }
+    @keyframes iconFloat{0%,100%{transform:translateY(0) scale(1) rotate(0deg);}50%{transform:translateY(-6px) scale(1.1) rotate(6deg);}}
+    .logo h1{
+        font-size:25px;
+        background:linear-gradient(90deg,var(--red),var(--gold2),var(--pink),var(--cyan),var(--red));
+        background-size:300% auto;
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+        font-weight:900;letter-spacing:1.5px;animation:shine 5s linear infinite;
+    }
+    @keyframes shine{to{background-position:300% center;}}
+    .logo p{font-size:12px;color:#9b96b8;margin-top:6px;letter-spacing:0.8px;}
+
+    .form-group{margin-bottom:14px;}
+    .form-group label{display:block;font-size:12.5px;color:#b8b3d1;margin-bottom:7px;font-weight:700;letter-spacing:0.3px;}
+    .form-group input,.form-group textarea{
+        width:100%;padding:13px 15px;border-radius:15px;
+        border:1px solid var(--border);background:rgba(255,255,255,0.04);
+        color:#fff;font-size:14px;outline:none;transition:all .3s;font-family:inherit;
+    }
+    .form-group input:focus,.form-group textarea:focus{
+        border-color:var(--gold2);background:rgba(255,210,0,0.07);
+        box-shadow:0 0 0 4px rgba(255,210,0,0.12),0 0 25px rgba(255,210,0,0.2);
+    }
+    .form-group textarea{resize:vertical;min-height:60px;}
+    .form-group input::placeholder,.form-group textarea::placeholder{color:#5f5a7a;}
+
+    .btn{
+        width:100%;padding:14px;border-radius:15px;border:none;
+        font-size:14.5px;font-weight:800;cursor:pointer;
+        transition:all .3s;margin-top:6px;letter-spacing:0.5px;
+    }
+    .btn-primary{
+        background:linear-gradient(90deg,var(--red),var(--pink),var(--purple));
+        background-size:200% auto;color:#fff;
+        box-shadow:0 10px 30px rgba(255,82,82,0.4);
+        animation:btnShift 4s linear infinite;
+    }
+    @keyframes btnShift{to{background-position:200% center;}}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 15px 40px rgba(255,82,82,0.6);}
+    .btn-secondary{background:rgba(255,255,255,0.1);color:#fff;border:1px solid var(--border);}
+    .btn-secondary:hover{background:rgba(255,255,255,0.16);}
+    .btn-danger{
+        background:rgba(255,82,82,0.15);color:var(--red);
+        border:1px solid rgba(255,82,82,0.4);
+        padding:9px 13px;font-size:12px;width:auto;margin-top:0;
+    }
+    .btn-danger:hover{background:rgba(255,82,82,0.3);}
+
+    .toast{
+        position:fixed;bottom:34px;left:50%;transform:translateX(-50%);
+        background:linear-gradient(90deg,var(--red),var(--gold2));
+        color:#fff;padding:15px 30px;border-radius:16px;
+        font-weight:900;font-size:14px;
+        box-shadow:0 12px 45px rgba(255,82,82,0.6);
+        z-index:1000;animation:toastIn .4s cubic-bezier(.34,1.56,.64,1);
+        display:flex;align-items:center;gap:9px;
+    }
+    @keyframes toastIn{from{opacity:0;transform:translate(-50%,36px) scale(.85);}to{opacity:1;transform:translate(-50%,0) scale(1);}}
+    .error-msg{color:#ff6b6b;font-size:12.5px;margin-top:6px;text-align:center;min-height:18px;}
+
+    /* Admin header */
+    .admin-header{
+        display:flex;align-items:center;gap:13px;padding:14px;
+        background:linear-gradient(135deg,rgba(255,82,82,0.15),rgba(255,210,0,0.1));
+        border:1px solid rgba(255,82,82,0.35);
+        border-radius:20px;margin-bottom:20px;
+        box-shadow:0 8px 28px rgba(255,82,82,0.2);
+    }
+    .admin-avatar{
+        width:58px;height:58px;border-radius:50%;
+        background:linear-gradient(135deg,var(--red),var(--gold2));
+        display:flex;justify-content:center;align-items:center;
+        font-size:25px;font-weight:900;color:#fff;
+        overflow:hidden;flex-shrink:0;
+        border:2px solid rgba(255,255,255,0.3);
+        box-shadow:0 0 28px rgba(255,82,82,0.5);
+    }
+    .admin-avatar img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;}
+    .admin-meta{flex:1;min-width:0;}
+    .admin-meta h3{font-size:15px;margin-bottom:3px;display:flex;align-items:center;gap:6px;}
+    .admin-meta p{font-size:11px;color:#9b96b8;}
+    .admin-badge{
+        display:inline-block;background:linear-gradient(90deg,var(--red),var(--gold2));
+        color:#fff;padding:2px 9px;border-radius:20px;
+        font-size:10px;font-weight:900;
+    }
+
+    /* Tabs */
+    .admin-tabs{
+        display:flex;gap:6px;margin-bottom:20px;
+        background:rgba(255,255,255,0.04);border-radius:16px;padding:6px;
+        border:1px solid var(--border);
+        position:sticky;top:0;z-index:10;backdrop-filter:blur(20px);
+    }
+    .admin-tab{
+        flex:1;padding:11px 8px;border-radius:12px;
+        font-size:12px;font-weight:800;cursor:pointer;
+        color:#8b86a8;transition:all .3s;text-align:center;
+        white-space:nowrap;user-select:none;
+    }
+    .admin-tab.active{
+        background:linear-gradient(135deg,var(--red),var(--pink));
+        color:#fff;box-shadow:0 6px 20px rgba(255,82,82,0.45);
+    }
+    .admin-tab:hover:not(.active){color:#fff;background:rgba(255,255,255,0.08);}
+
+    .upload-preview{
+        width:74px;height:74px;border-radius:16px;
+        background:rgba(255,255,255,0.08);
+        border:1px dashed rgba(255,255,255,0.3);
+        display:flex;justify-content:center;align-items:center;
+        overflow:hidden;margin-top:9px;font-size:28px;color:#666;transition:all .3s;
+    }
+    .upload-preview:hover{border-color:var(--gold2);box-shadow:0 0 20px rgba(255,210,0,0.3);}
+    .upload-preview img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;}
+    .file-input-label{
+        display:block;text-align:center;padding:11px;
+        border-radius:12px;background:rgba(255,255,255,0.08);
+        border:1px dashed rgba(255,255,255,0.3);
+        cursor:pointer;font-size:13px;color:var(--gold2);
+        font-weight:800;transition:all .3s;
+    }
+    .file-input-label:hover{background:rgba(255,255,255,0.15);border-color:var(--gold2);}
+    input[type="file"]{display:none;}
+
+    .file-list{display:flex;flex-direction:column;gap:11px;margin-top:10px;}
+    .file-card{
+        background:linear-gradient(145deg,rgba(255,255,255,0.07),rgba(255,255,255,0.02));
+        border:1px solid var(--border);border-radius:16px;padding:13px;
+        display:flex;gap:12px;align-items:center;transition:all .3s;
+    }
+    .file-card:hover{border-color:rgba(255,82,82,0.45);transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,0.4);}
+    .file-thumb{
+        width:54px;height:54px;border-radius:13px;flex-shrink:0;
+        background:linear-gradient(135deg,var(--red),var(--gold2));
+        display:flex;justify-content:center;align-items:center;
+        font-size:22px;overflow:hidden;border:2px solid rgba(255,255,255,0.15);
+    }
+    .file-thumb img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;}
+    .file-info{flex:1;min-width:0;}
+    .file-info h3{font-size:13px;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .file-info p{font-size:11px;color:#9b96b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .file-info .file-size{font-size:10px;color:var(--gold2);font-weight:800;margin-top:3px;}
+    .empty-msg{text-align:center;color:#6b6685;font-size:13px;padding:40px 0;}
+    .empty-msg .emoji{font-size:44px;display:block;margin-bottom:12px;opacity:0.7;}
+    .section-title{font-size:14px;margin:22px 0 10px;color:var(--gold2);font-weight:800;letter-spacing:0.5px;}
+
+    /* Users */
+    .user-list{display:flex;flex-direction:column;gap:10px;max-height:520px;overflow-y:auto;padding-right:4px;}
+    .user-list::-webkit-scrollbar{width:5px;}
+    .user-list::-webkit-scrollbar-thumb{background:linear-gradient(var(--red),var(--gold2));border-radius:5px;}
+    .user-card{
+        background:linear-gradient(145deg,rgba(255,255,255,0.07),rgba(255,255,255,0.02));
+        border:1px solid var(--border);border-radius:16px;padding:13px;
+        display:flex;gap:12px;align-items:center;transition:all .3s;
+    }
+    .user-card:hover{border-color:rgba(0,229,255,0.45);transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,0.4);}
+    .user-avatar{
+        width:52px;height:52px;border-radius:50%;flex-shrink:0;
+        background:linear-gradient(135deg,var(--purple),var(--cyan));
+        display:flex;justify-content:center;align-items:center;
+        font-size:21px;font-weight:900;color:#fff;overflow:hidden;
+        border:2px solid rgba(255,255,255,0.2);
+        box-shadow:0 0 20px rgba(0,229,255,0.35);
+    }
+    .user-avatar img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;}
+    .user-info{flex:1;min-width:0;}
+    .user-info h3{
+        font-size:13.5px;margin-bottom:2px;font-weight:800;
+        display:flex;align-items:center;gap:6px;
+        overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    }
+    .user-info .u-name{font-size:11px;color:#9b96b8;margin-bottom:3px;}
+    .user-info .u-meta{font-size:10.5px;color:#7b7695;display:flex;flex-wrap:wrap;gap:8px;margin-top:3px;}
+    .status-dot{
+        width:8px;height:8px;border-radius:50%;
+        background:var(--green);box-shadow:0 0 10px var(--green);
+        display:inline-block;animation:dotPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes dotPulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+    .status-offline{background:#5f5a7a;box-shadow:none;animation:none;}
+    .role-badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:9.5px;font-weight:900;}
+    .role-user{background:rgba(0,229,255,0.15);color:var(--cyan);border:1px solid rgba(0,229,255,0.3);}
+    .role-admin{background:rgba(255,82,82,0.15);color:var(--red);border:1px solid rgba(255,82,82,0.4);}
+
+    /* Lightbox */
+    .lightbox{
+        position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.95);
+        backdrop-filter:blur(18px);display:flex;justify-content:center;align-items:center;
+        padding:20px;cursor:zoom-out;animation:fadeIn .3s;
+    }
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+    .lightbox img{
+        max-width:96vw;max-height:90vh;border-radius:22px;
+        box-shadow:0 28px 110px rgba(0,0,0,0.95),0 0 0 1px rgba(255,82,82,0.4);
+        object-fit:contain;animation:zoomIn .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes zoomIn{from{transform:scale(.75);opacity:0;}to{transform:scale(1);opacity:1;}}
+    .lightbox-close{
+        position:absolute;top:20px;right:20px;width:50px;height:50px;border-radius:50%;
+        background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);
+        color:#fff;font-size:24px;cursor:pointer;display:flex;justify-content:center;align-items:center;transition:all .3s;
+    }
+    .lightbox-close:hover{background:rgba(255,82,82,0.8);transform:rotate(90deg);}
+
+    .stat-badge{
+        display:inline-flex;align-items:center;gap:5px;
+        background:rgba(255,255,255,0.06);padding:5px 12px;border-radius:20px;
+        font-size:11.5px;font-weight:700;color:#b8b3d1;border:1px solid var(--border);
+    }
+</style>
+</head>
+<body>
+<div class="app-container" id="app">
+
+    <!-- LOGIN ADMIN -->
+    <div id="loginScreen">
+        <div class="logo">
+            <div class="logo-icon">⚙️</div>
+            <h1>ADMIN PANEL</h1>
+            <p>✦ SHOP SAMM X DELTA - Quản trị ✦</p>
+        </div>
+        <div class="form-group"><label>Tên đăng nhập Admin</label><input type="text" id="loginUser" placeholder="admin"></div>
+        <div class="form-group"><label>Mật khẩu</label><input type="password" id="loginPass" placeholder="••••"></div>
+        <div class="error-msg" id="loginError"></div>
+        <button class="btn btn-primary" onclick="handleLogin()">🔓 ĐĂNG NHẬP ADMIN</button>
+        <p style="text-align:center;font-size:11px;color:#666;margin-top:16px;">Chỉ tài khoản có quyền Admin mới truy cập được</p>
+    </div>
+
+    <!-- ADMIN MAIN -->
+    <div id="mainApp" class="hidden">
+        <div class="admin-header">
+            <div class="admin-avatar" id="adminAvatar">A</div>
+            <div class="admin-meta">
+                <h3 id="adminDisplay">Admin <span class="admin-badge">ADMIN</span></h3>
+                <p id="adminJoined">Tham gia: -</p>
+            </div>
+            <button class="btn btn-secondary" style="width:auto;padding:9px 13px;font-size:12px;margin:0;" onclick="handleLogout()">Đăng xuất</button>
+        </div>
+
+        <div class="admin-tabs">
+            <div class="admin-tab active" data-tab="files" onclick="switchTab('files')">📦 Tạo FILE</div>
+            <div class="admin-tab" data-tab="users" onclick="switchTab('users')">👥 Người dùng</div>
+        </div>
+
+        <!-- TAB FILES -->
+        <div id="tab-files" class="tab-page">
+            <h2 class="section-title">➕ Tạo FILE mới</h2>
+            <div class="form-group"><label>Tên file *</label><input type="text" id="adFileTitle" placeholder="VD: Delta_Setup_v2.5.zip"></div>
+            <div class="form-group"><label>Mô tả file</label><textarea id="adFileDesc" placeholder="Mô tả ngắn về file..."></textarea></div>
+            <div class="form-group"><label>Kích thước (VD: 45.2 MB)</label><input type="text" id="adFileSize" placeholder="45.2 MB"></div>
+            <div class="form-group"><label>Link tải file (https://...) *</label><input type="text" id="adFileLink" placeholder="https://drive.google.com/..."></div>
+            <div class="form-group">
+                <label>Ảnh đại diện file (từ thư viện ảnh)</label>
+                <label class="file-input-label" for="adFileImage">📷 Chọn ảnh từ thư viện</label>
+                <input type="file" id="adFileImage" accept="image/*" onchange="previewFileImage(event)">
+                <div class="upload-preview" id="adFilePreview">🖼️</div>
+            </div>
+            <div class="form-group"><label>Hoặc nhập link ảnh (https://...)</label><input type="text" id="adFileImageUrl" placeholder="https://example.com/image.jpg"></div>
+            <button class="btn btn-primary" onclick="createFile()">➕ TẠO FILE</button>
+            <h2 class="section-title">📦 Danh sách FILE đã tạo</h2>
+            <div class="file-list" id="adminFileList"></div>
+        </div>
+
+        <!-- TAB USERS -->
+        <div id="tab-users" class="tab-page hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+                <h2 class="section-title" style="margin:0;">👥 Tất cả tài khoản</h2>
+                <div style="display:flex;gap:6px;">
+                    <span class="stat-badge" id="statTotal">0 tài khoản</span>
+                    <span class="stat-badge" id="statOnline" style="color:#00ffa3;">● 0 online</span>
+                </div>
+            </div>
+            <div class="user-list" id="userList"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentAdmin = null;
+    let pendingFileImage = null;
+    const KEY_USERS = 'sammxdelta_users';
+    const KEY_FILES = 'sammxdelta_files';
+    const KEY_HISTORY = 'sammxdelta_history';
+
+    function getUsers(){ return JSON.parse(localStorage.getItem(KEY_USERS)||'{}'); }
+    function saveUsers(u){ localStorage.setItem(KEY_USERS, JSON.stringify(u)); }
+    function getFiles(){
+        const f = localStorage.getItem(KEY_FILES);
+        if(!f){ localStorage.setItem(KEY_FILES,'[]'); return []; }
+        return JSON.parse(f);
+    }
+    function saveFiles(files){ localStorage.setItem(KEY_FILES, JSON.stringify(files)); }
+    function getHistory(username){
+        const all = JSON.parse(localStorage.getItem(KEY_HISTORY)||'{}');
+        return all[username]||[];
+    }
+
+    function initAdmin(){
+        const users = getUsers();
+        if(!users['admin']){
+            users['admin'] = { password:'1234', display:'Quản Trị Viên', avatar:'', role:'admin', joined:new Date().toLocaleDateString('vi-VN'), lastSeen:new Date().toISOString() };
+            saveUsers(users);
+        }
+    }
+    initAdmin();
+
+    function showToast(msg){
+        const old = document.querySelector('.toast'); if(old) old.remove();
+        const t = document.createElement('div');
+        t.className='toast'; t.innerHTML='<span>✓</span> '+msg;
+        document.body.appendChild(t); setTimeout(()=>t.remove(),2500);
+    }
+    function openLightbox(src){
+        if(!src) return;
+        const lb = document.createElement('div');
+        lb.className='lightbox';
+        lb.onclick = (e)=>{ if(e.target===lb||e.target.classList.contains('lightbox-close')) lb.remove(); };
+        lb.innerHTML = `<button class="lightbox-close">✕</button><img src="${src}" alt="preview">`;
+        document.body.appendChild(lb);
+    }
+
+    // ===== LOGIN =====
+    function handleLogin(){
+        const user = document.getElementById('loginUser').value.trim();
+        const pass = document.getElementById('loginPass').value;
+        const err = document.getElementById('loginError');
+        if(!user||!pass){ err.textContent='Vui lòng nhập đầy đủ thông tin!'; return; }
+        const users = getUsers();
+        if(!users[user]||users[user].password!==pass){ err.textContent='Sai tên đăng nhập hoặc mật khẩu!'; return; }
+        if(users[user].role!=='admin'){ err.textContent='Tài khoản này không có quyền Admin!'; return; }
+        err.textContent='';
+        users[user].lastSeen = new Date().toISOString();
+        saveUsers(users);
+        currentAdmin = { username:user, display:users[user].display||user, avatar:users[user].avatar||'', joined:users[user].joined };
+        enterApp();
+    }
+    function handleLogout(){
+        currentAdmin=null;
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('loginScreen').classList.remove('hidden');
+        document.getElementById('loginUser').value=''; document.getElementById('loginPass').value='';
+    }
+    function enterApp(){
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('mainApp').classList.remove('hidden');
+        renderAdminHeader(); renderAdminFiles(); renderUsers(); switchTab('files');
+    }
+    function renderAdminHeader(){
+        const box = document.getElementById('adminAvatar');
+        box.innerHTML = currentAdmin.avatar ? `<img src="${currentAdmin.avatar}" alt="" onclick="openLightbox('${currentAdmin.avatar}')">` : currentAdmin.username.charAt(0).toUpperCase();
+        document.getElementById('adminDisplay').innerHTML = (currentAdmin.display||currentAdmin.username) + ' <span class="admin-badge">ADMIN</span>';
+        document.getElementById('adminJoined').textContent = 'Tham gia: '+currentAdmin.joined;
+    }
+    function switchTab(tab){
+        document.querySelectorAll('.tab-page').forEach(p=>p.classList.add('hidden'));
+        document.getElementById('tab-'+tab).classList.remove('hidden');
+        document.querySelectorAll('.admin-tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===tab));
+        if(tab==='users') renderUsers();
+    }
+    function previewFileImage(event){
+        const file = event.target.files[0]; if(!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e){
+            pendingFileImage = e.target.result;
+            document.getElementById('adFilePreview').innerHTML = `<img src="${pendingFileImage}" onclick="openLightbox('${pendingFileImage}')">`;
+        };
+        reader.readAsDataURL(file);
+    }
+    function createFile(){
+        const name = document.getElementById('adFileTitle').value.trim();
+        const desc = document.getElementById('adFileDesc').value.trim();
+        const size = document.getElementById('adFileSize').value.trim();
+        const link = document.getElementById('adFileLink').value.trim();
+        const imageUrl = document.getElementById('adFileImageUrl').value.trim();
+        if(!name){ showToast('Vui lòng nhập tên file!'); return; }
+        if(!link){ showToast('Vui lòng nhập link tải file!'); return; }
+        let image = pendingFileImage || imageUrl || '';
+        const files = getFiles();
+        files.unshift({ id:Date.now(), name, desc, size:size||'N/A', link, image });
+        saveFiles(files);
+        document.getElementById('adFileTitle').value='';
+        document.getElementById('adFileDesc').value='';
+        document.getElementById('adFileSize').value='';
+        document.getElementById('adFileLink').value='';
+        document.getElementById('adFileImageUrl').value='';
+        document.getElementById('adFileImage').value='';
+        document.getElementById('adFilePreview').innerHTML='🖼️';
+        pendingFileImage=null;
+        showToast('✅ Đã tạo file: '+name);
+        renderAdminFiles();
+    }
+    function renderAdminFiles(){
+        const list = document.getElementById('adminFileList');
+        const files = getFiles();
+        list.innerHTML='';
+        if(files.length===0){ list.innerHTML='<div class="empty-msg"><span class="emoji">📭</span>Chưa có file nào. Hãy tạo file đầu tiên!</div>'; return; }
+        files.forEach(f=>{
+            const card = document.createElement('div');
+            card.className='file-card';
+            const thumb = f.image ? `<img src="${f.image}" alt="" onclick="openLightbox('${f.image}')">` : '📦';
+            card.innerHTML = `
+                <div class="file-thumb">${thumb}</div>
+                <div class="file-info">
+                    <h3>${f.name}</h3>
+                    <p>${f.desc||'Không có mô tả'}</p>
+                    <div class="file-size">📦 ${f.size} • 🔗 ${f.link?'Có link':'Không'}</div>
+                </div>
+                <button class="btn-danger" onclick="deleteFile(${f.id})">Xóa</button>`;
+            list.appendChild(card);
+        });
+    }
+    function deleteFile(fileId){
+        if(!confirm('Bạn có chắc muốn xóa file này?')) return;
+        let files = getFiles();
+        files = files.filter(f=>f.id!==fileId);
+        saveFiles(files);
+        showToast('Đã xóa file!');
+        renderAdminFiles();
+    }
+    function renderUsers(){
+        const users = getUsers();
+        const list = document.getElementById('userList');
+        const entries = Object.entries(users);
+        entries.sort((a,b)=>{
+            const aRole = a[1].role==='admin'?0:1;
+            const bRole = b[1].role==='admin'?0:1;
+            if(aRole!==bRole) return aRole-bRole;
+            const aTime = a[1].lastSeen ? new Date(a[1].lastSeen).getTime() : 0;
+            const bTime = b[1].lastSeen ? new Date(b[1].lastSeen).getTime() : 0;
+            return bTime-aTime;
+        });
+        const now = Date.now();
+        let onlineCount = 0;
+        entries.forEach(([_,u])=>{ if(u.lastSeen && (now - new Date(u.lastSeen).getTime()) < 5*60*1000) onlineCount++; });
+        document.getElementById('statTotal').textContent = entries.length + ' tài khoản';
+        document.getElementById('statOnline').textContent = '● ' + onlineCount + ' online';
+        list.innerHTML='';
+        if(entries.length===0){ list.innerHTML='<div class="empty-msg"><span class="emoji">👥</span>Chưa có tài khoản nào.</div>'; return; }
+        entries.forEach(([username,u])=>{
+            const isOnline = u.lastSeen && (now - new Date(u.lastSeen).getTime()) < 5*60*1000;
+            const history = getHistory(username);
+            const avatar = u.avatar ? `<img src="${u.avatar}" alt="" onclick="openLightbox('${u.avatar}')">` : username.charAt(0).toUpperCase();
+            const roleClass = u.role==='admin' ? 'role-admin' : 'role-user';
+            const roleText = u.role==='admin' ? 'ADMIN' : 'USER';
+            const lastSeenText = u.lastSeen ? new Date(u.lastSeen).toLocaleString('vi-VN') : 'Chưa đăng nhập';
+            const card = document.createElement('div');
+            card.className='user-card';
+            card.innerHTML = `
+                <div class="user-avatar">${avatar}</div>
+                <div class="user-info">
+                    <h3>${u.display||username}<span class="status-dot ${isOnline?'':'status-offline'}"></span><span class="role-badge ${roleClass}">${roleText}</span></h3>
+                    <div class="u-name">@${username}</div>
+                    <div class="u-meta">
+                        <span>📅 ${u.joined||'-'}</span>
+                        <span>📥 ${history.length} lượt tải</span>
+                        <span>🕐 ${lastSeenText}</span>
+                    </div>
+                </div>`;
+            list.appendChild(card);
+        });
+    }
+</script>
+</body>
+</html>
