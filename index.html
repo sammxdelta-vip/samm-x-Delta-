@@ -15,52 +15,50 @@
     body{
         background:#1a0505;color:#fff;min-height:100vh;
         display:flex;justify-content:center;align-items:center;
-        padding:16px;overflow-x:hidden;position:relative;
+        padding:16px 8px;overflow-x:hidden;position:relative;
     }
-    /* Video nền phủ sáng - không nền đen */
+    /* Video nền phủ sáng */
     .bg-video{
         position:fixed;inset:0;z-index:-3;
         width:100%;height:100%;object-fit:cover;
-        filter:brightness(0.6) saturate(1.4);
+        filter:brightness(0.5) saturate(1.4);
     }
     .bg-overlay{
         position:fixed;inset:0;z-index:-2;
-        background:linear-gradient(160deg,rgba(60,0,0,0.5),rgba(20,0,0,0.55),rgba(60,0,0,0.5));
+        background:linear-gradient(160deg,rgba(60,0,0,0.6),rgba(20,0,0,0.7),rgba(60,0,0,0.6));
     }
 
     /* Nút nhạc */
     .music-btn{
-        position:fixed;top:18px;right:18px;z-index:999;
-        width:52px;height:52px;border-radius:50%;
+        position:fixed;top:16px;right:16px;z-index:999;
+        width:46px;height:46px;border-radius:50%;
         background:linear-gradient(135deg,var(--r1),var(--r3));
         border:2px solid rgba(255,77,77,0.6);
-        box-shadow:0 4px 18px rgba(255,26,26,0.5);
+        box-shadow:0 4px 15px rgba(255,26,26,0.5);
         display:flex;justify-content:center;align-items:center;
-        cursor:pointer;font-size:22px;color:#fff;
+        cursor:pointer;font-size:20px;color:#fff;
         transition:transform .15s;user-select:none;
     }
-    .music-btn:hover{transform:scale(1.08);}
-    .music-btn.playing{box-shadow:0 0 0 6px rgba(255,26,26,0.15),0 4px 18px rgba(255,26,26,0.6);}
+    .music-btn.playing{box-shadow:0 0 0 5px rgba(255,26,26,0.2),0 4px 15px rgba(255,26,26,0.6);}
     .music-btn .music-icon{display:block;line-height:1;}
-    .music-btn .music-wave{display:none;gap:2px;align-items:flex-end;height:18px;}
+    .music-btn .music-wave{display:none;gap:2px;align-items:flex-end;height:16px;}
     .music-btn.playing .music-icon{display:none;}
     .music-btn.playing .music-wave{display:flex;}
     .music-wave span{width:3px;background:#fff;border-radius:2px;animation:wave 0.8s ease-in-out infinite;}
-    .music-wave span:nth-child(1){height:8px;animation-delay:0s;}
-    .music-wave span:nth-child(2){height:16px;animation-delay:0.2s;}
-    .music-wave span:nth-child(3){height:10px;animation-delay:0.4s;}
-    .music-wave span:nth-child(4){height:14px;animation-delay:0.1s;}
+    .music-wave span:nth-child(1){height:7px;animation-delay:0s;}
+    .music-wave span:nth-child(2){height:14px;animation-delay:0.2s;}
+    .music-wave span:nth-child(3){height:9px;animation-delay:0.4s;}
+    .music-wave span:nth-child(4){height:12px;animation-delay:0.1s;}
     @keyframes wave{0%,100%{transform:scaleY(0.4);}50%{transform:scaleY(1);}}
 
     .app-container{
-        width:100%;max-width:780px;
-        background:linear-gradient(160deg,rgba(45,0,0,0.75),rgba(25,0,0,0.85));
-        backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-        border-radius:28px;padding:24px;
-        box-shadow:0 20px 60px rgba(0,0,0,0.7),0 0 0 1px rgba(255,26,26,0.2),
-            inset 0 1px 0 rgba(255,77,77,0.12);
-        border:1px solid rgba(255,26,26,0.35);
-        margin:auto;min-height:660px;max-height:94vh;overflow-y:auto;
+        width:100%;max-width:680px; /* Thu hẹp lại một chút cho mobile đẹp hơn */
+        background:linear-gradient(160deg,rgba(45,0,0,0.75),rgba(20,0,0,0.85));
+        backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+        border-radius:24px;padding:16px; /* Giảm padding cho rộng rãi */
+        box-shadow:0 20px 60px rgba(0,0,0,0.7),0 0 0 1px rgba(255,26,26,0.2);
+        border:1px solid rgba(255,26,26,0.3);
+        margin:auto;min-height:600px;max-height:96vh;overflow-y:auto;
     }
     .app-container::-webkit-scrollbar{width:4px;}
     .app-container::-webkit-scrollbar-thumb{background:linear-gradient(var(--r1),var(--gold));border-radius:4px;}
@@ -69,27 +67,25 @@
     /* XÁC THỰC */
     .verify-screen{
         display:flex;flex-direction:column;justify-content:center;align-items:center;
-        min-height:560px;padding:20px 0;text-align:center;
+        min-height:500px;padding:20px 0;text-align:center;
     }
     .verify-icon{
-        width:110px;height:110px;border-radius:50%;
+        width:100px;height:100px;border-radius:50%;
         background:linear-gradient(135deg,var(--r1),var(--r3));
         display:flex;justify-content:center;align-items:center;
-        font-size:52px;margin-bottom:24px;
+        font-size:46px;margin-bottom:20px;
         box-shadow:0 0 40px rgba(255,26,26,0.6);
     }
     .verify-title{
-        font-size:22px;font-weight:900;margin-bottom:8px;
+        font-size:20px;font-weight:900;margin-bottom:8px;
         background:linear-gradient(90deg,var(--r1),var(--gold),var(--r2));
         -webkit-background-clip:text;-webkit-text-fill-color:transparent;
     }
-    .verify-sub{font-size:13px;color:#d0a0a0;margin-bottom:28px;line-height:1.6;max-width:380px;}
-    .verify-sub b{color:var(--r2);}
-    .progress-box{width:100%;max-width:400px;margin-bottom:18px;}
+    .verify-sub{font-size:13px;color:#d0a0a0;margin-bottom:24px;line-height:1.6;max-width:380px;}
+    .progress-box{width:100%;max-width:360px;margin-bottom:16px;}
     .progress-bar{
-        width:100%;height:14px;border-radius:10px;
-        background:rgba(255,26,26,0.15);
-        border:1px solid rgba(255,26,26,0.35);
+        width:100%;height:12px;border-radius:10px;
+        background:rgba(255,26,26,0.15);border:1px solid rgba(255,26,26,0.35);
         overflow:hidden;
     }
     .progress-fill{
@@ -98,12 +94,9 @@
         border-radius:10px;transition:width .15s ease;
         box-shadow:0 0 12px rgba(255,26,26,0.7);
     }
-    .progress-text{
-        display:flex;justify-content:space-between;align-items:center;
-        margin-top:10px;font-size:12.5px;color:#d0a0a0;
-    }
-    .progress-percent{font-size:18px;font-weight:900;color:var(--r2);font-variant-numeric:tabular-nums;}
-    .verify-steps{margin-top:18px;width:100%;max-width:400px;text-align:left;font-size:12px;color:#c09090;}
+    .progress-text{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:#d0a0a0;}
+    .progress-percent{font-size:16px;font-weight:900;color:var(--r2);}
+    .verify-steps{margin-top:16px;width:100%;max-width:360px;text-align:left;font-size:11.5px;color:#c09090;}
     .verify-step{
         padding:8px 12px;margin-bottom:5px;
         background:rgba(255,26,26,0.08);border-radius:10px;
@@ -114,26 +107,26 @@
     .verify-step.active{color:var(--gold);background:rgba(255,210,0,0.1);border-color:rgba(255,210,0,0.4);}
 
     /* LOGO */
-    .logo{text-align:center;margin-bottom:18px;}
+    .logo{text-align:center;margin-bottom:16px;}
     .logo-avatar{
-        width:60px;height:60px;border-radius:50%;
+        width:56px;height:56px;border-radius:50%;
         margin:0 auto 8px;overflow:hidden;
-        border:2px solid var(--r1);box-shadow:0 0 18px rgba(255,26,26,0.6);
+        border:2px solid var(--r1);box-shadow:0 0 15px rgba(255,26,26,0.6);
     }
     .logo-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
     .logo h1{
-        font-size:24px;
+        font-size:22px;
         background:linear-gradient(90deg,var(--r1),var(--gold),var(--r2));
         -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-        font-weight:900;letter-spacing:1.2px;
+        font-weight:900;letter-spacing:1px;
     }
-    .logo p{font-size:12px;color:#c09090;margin-top:5px;}
+    .logo p{font-size:11px;color:#c09090;margin-top:4px;}
 
     /* FORM */
-    .form-group{margin-bottom:14px;}
-    .form-group label{display:block;font-size:12.5px;color:#d0a0a0;margin-bottom:6px;font-weight:700;}
+    .form-group{margin-bottom:12px;}
+    .form-group label{display:block;font-size:12px;color:#d0a0a0;margin-bottom:6px;font-weight:700;}
     .form-group input{
-        width:100%;padding:13px 15px;border-radius:13px;border:1px solid var(--border);
+        width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);
         background:rgba(255,26,26,0.06);color:#fff;font-size:14px;outline:none;
         transition:border-color .2s;
     }
@@ -141,222 +134,228 @@
     .form-group input::placeholder{color:#8a5555;}
 
     .btn{
-        width:100%;padding:14px;border-radius:13px;border:none;
-        font-size:15px;font-weight:800;cursor:pointer;
+        width:100%;padding:13px;border-radius:12px;border:none;
+        font-size:14.5px;font-weight:800;cursor:pointer;
         transition:transform .15s;letter-spacing:0.5px;
     }
     .btn-primary{
         background:linear-gradient(90deg,var(--r3),var(--r1),var(--r2));
-        color:#fff;box-shadow:0 5px 18px rgba(255,26,26,0.4);
+        color:#fff;box-shadow:0 5px 15px rgba(255,26,26,0.4);
     }
-    .btn-primary:hover{transform:translateY(-1px);}
-    .btn-primary:active{transform:translateY(0);}
+    .btn-primary:active{transform:scale(0.98);}
     .btn-secondary{background:rgba(255,26,26,0.12);color:#fff;border:1px solid var(--border);}
-    .btn-secondary:hover{background:rgba(255,26,26,0.2);}
 
-    .switch-form{text-align:center;margin-top:16px;font-size:13px;color:#c09090;}
+    .switch-form{text-align:center;margin-top:14px;font-size:12.5px;color:#c09090;}
     .switch-form a{color:var(--r2);cursor:pointer;font-weight:800;text-decoration:none;}
-    .switch-form a:hover{text-decoration:underline;}
 
-    /* NAV */
+    /* NAV - ĐÃ SỬA LẠI GỌN GÀNG KHÔNG RỚT DÒNG */
     .nav-bar{
-        display:flex;background:rgba(255,26,26,0.08);border-radius:16px;
-        padding:6px;margin-bottom:18px;border:1px solid var(--border);gap:4px;
+        display:grid;
+        grid-template-columns: repeat(4, 1fr);
+        background:rgba(255,26,26,0.1);
+        border-radius:14px;
+        padding:5px;margin-bottom:16px;
+        border:1px solid var(--border);gap:4px;
         position:sticky;top:0;z-index:10;
+        backdrop-filter:blur(10px);
     }
     .nav-item{
-        padding:11px 5px;border-radius:12px;font-size:11.5px;font-weight:800;
-        cursor:pointer;color:#c09090;transition:all .15s;text-align:center;flex:1;
-        user-select:none;
+        padding:8px 2px;border-radius:10px;font-size:11px;font-weight:800;
+        cursor:pointer;color:#d0a0a0;transition:all .15s;text-align:center;
+        user-select:none;display:flex;flex-direction:column;align-items:center;gap:4px;
     }
+    .nav-item .nav-icon{font-size:16px;}
     .nav-item.active{
         background:linear-gradient(135deg,var(--r1),var(--r3));
-        color:#fff;box-shadow:0 3px 12px rgba(255,26,26,0.5);
+        color:#fff;box-shadow:0 3px 10px rgba(255,26,26,0.5);
     }
-    .nav-item:hover:not(.active){color:#fff;background:rgba(255,26,26,0.12);}
+    .nav-item.active .nav-icon{transform:scale(1.1);}
 
     .page{animation:fadeIn .2s ease;}
     @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
 
-    /* SAMM X MODZ - ĐẶT TRÊN CÙNG */
+    /* SAMM X MODZ BANNER */
     .modz-banner{
         background:linear-gradient(145deg,rgba(255,26,26,0.2),rgba(255,26,26,0.06));
         border:1px solid rgba(255,26,26,0.45);
-        border-radius:20px;padding:18px;margin-bottom:16px;
-        display:flex;align-items:center;gap:14px;
+        border-radius:16px;padding:14px;margin-bottom:14px;
+        display:flex;align-items:center;gap:12px;
     }
     .modz-banner-avatar{
-        width:70px;height:70px;border-radius:50%;flex-shrink:0;
-        overflow:hidden;border:3px solid var(--r1);
-        box-shadow:0 0 20px rgba(255,26,26,0.6);
-        cursor:pointer;transition:transform .2s;
+        width:60px;height:60px;border-radius:50%;flex-shrink:0;
+        overflow:hidden;border:2px solid var(--r1);
+        box-shadow:0 0 15px rgba(255,26,26,0.5);
+        cursor:pointer;
     }
-    .modz-banner-avatar:hover{transform:scale(1.05);}
     .modz-banner-avatar img{width:100%;height:100%;object-fit:cover;}
     .modz-banner-info{flex:1;min-width:0;}
     .modz-banner-name{
-        font-size:17px;font-weight:900;margin-bottom:3px;
+        font-size:16px;font-weight:900;margin-bottom:2px;
         background:linear-gradient(90deg,var(--r1),var(--gold));
         -webkit-background-clip:text;-webkit-text-fill-color:transparent;
     }
-    .modz-banner-role{font-size:11.5px;color:#d0a0a0;margin-bottom:8px;}
-    .modz-banner-desc{font-size:12px;color:#e0b0b0;line-height:1.5;margin-bottom:8px;}
+    .modz-banner-role{font-size:10.5px;color:#d0a0a0;margin-bottom:6px;}
+    .modz-banner-desc{font-size:11px;color:#e0b0b0;line-height:1.4;margin-bottom:8px;}
     .zalo-tag{
         display:inline-flex;align-items:center;gap:5px;
         background:rgba(0,255,163,0.15);color:var(--green);
-        padding:5px 12px;border-radius:16px;
-        font-size:12px;font-weight:800;
+        padding:4px 10px;border-radius:12px;
+        font-size:11px;font-weight:800;
         border:1px solid rgba(0,255,163,0.4);
-        cursor:pointer;transition:all .15s;
+        cursor:pointer;
     }
-    .zalo-tag:hover{background:rgba(0,255,163,0.25);transform:scale(1.03);}
 
     /* ABOUT */
     .about-box{
         background:linear-gradient(145deg,rgba(255,26,26,0.15),rgba(255,26,26,0.04));
         border:1px solid rgba(255,26,26,0.35);
-        border-radius:18px;padding:16px;margin-bottom:18px;
+        border-radius:16px;padding:14px;margin-bottom:16px;
     }
-    .about-box h3{
-        font-size:14.5px;margin-bottom:8px;color:var(--r2);font-weight:900;
-        display:flex;align-items:center;gap:7px;
-    }
-    .about-box p{font-size:12.5px;color:#e0b0b0;line-height:1.6;}
+    .about-box h3{font-size:13.5px;margin-bottom:6px;color:var(--r2);font-weight:900;display:flex;align-items:center;gap:6px;}
+    .about-box p{font-size:12px;color:#e0b0b0;line-height:1.5;}
     .about-box .tag{
         display:inline-block;background:rgba(255,26,26,0.18);
-        color:var(--r2);padding:3px 10px;border-radius:14px;
-        font-size:10.5px;font-weight:800;margin-top:8px;margin-right:4px;
+        color:var(--r2);padding:2px 8px;border-radius:10px;
+        font-size:10px;font-weight:800;margin-top:8px;margin-right:4px;
         border:1px solid rgba(255,26,26,0.3);
     }
 
-    /* FILE - ẢNH TO + NÚT DƯỚI ẢNH */
-    .file-list{display:flex;flex-direction:column;gap:14px;}
+    /* FILE - ẢNH SIÊU TO KHÔNG BỊ CẮT */
+    .file-list{display:flex;flex-direction:column;gap:16px;}
     .file-card{
-        background:linear-gradient(145deg,rgba(255,26,26,0.12),rgba(255,26,26,0.03));
-        border:1px solid var(--border);border-radius:18px;padding:14px;
-        transition:border-color .2s,transform .2s;
+        background:linear-gradient(145deg,rgba(255,26,26,0.1),rgba(255,26,26,0.02));
+        border:1px solid var(--border);border-radius:16px;padding:12px;
+        transition:border-color .2s;
     }
-    .file-card:hover{border-color:rgba(255,26,26,0.6);transform:translateY(-2px);}
+    .file-card:hover{border-color:rgba(255,26,26,0.6);}
+    
+    /* Khung ảnh: Dùng nền mờ (blur) và ảnh chính nằm trong (contain) để không mất chi tiết */
     .file-image-big{
-        width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
-        background:linear-gradient(135deg,var(--r3),var(--r1),var(--gold));
+        width:100%;
+        aspect-ratio: 3/4; /* Tỷ lệ dọc chuẩn cho nhân vật Free Fire */
+        border-radius:12px;overflow:hidden;
+        position:relative;
         display:flex;justify-content:center;align-items:center;
-        font-size:60px;margin-bottom:12px;
         border:2px solid rgba(255,77,77,0.4);
         cursor:pointer;
+        background:#0a0505;
     }
-    .file-image-big img{width:100%;height:100%;object-fit:cover;}
-    .file-info h3{font-size:15px;margin-bottom:4px;font-weight:800;}
+    /* Ảnh mờ làm nền cho khung */
+    .file-image-big .img-bg{
+        position:absolute;inset:0;
+        width:100%;height:100%;
+        object-fit:cover;
+        filter:blur(10px) brightness(0.3);
+        z-index:1;
+    }
+    /* Ảnh chính sắc nét, hiển thị toàn bộ */
+    .file-image-big .img-main{
+        position:relative;
+        z-index:2;
+        width:100%;height:100%;
+        object-fit:contain; /* HIỂN THỊ TRỌN VẸN ẢNH */
+        padding:10px;
+    }
+    .file-image-big .icon-fallback{
+        font-size:60px;z-index:2;
+    }
+    
+    .file-info h3{font-size:15px;margin:10px 0 4px;font-weight:800;}
     .file-info p{font-size:12px;color:#c09090;margin-bottom:6px;line-height:1.4;}
     .file-size{
         font-size:11px;color:var(--gold);font-weight:800;
         display:inline-block;background:rgba(255,210,0,0.15);
-        padding:3px 10px;border-radius:14px;margin-bottom:10px;
+        padding:3px 10px;border-radius:12px;margin-bottom:10px;
     }
     .btn-download{
         width:100%;background:linear-gradient(135deg,var(--r1),var(--r3));
-        color:#fff;border:none;padding:12px;border-radius:13px;
-        font-weight:900;font-size:14px;cursor:pointer;
-        transition:transform .15s;box-shadow:0 5px 18px rgba(255,26,26,0.5);
+        color:#fff;border:none;padding:12px;border-radius:12px;
+        font-weight:900;font-size:14.5px;cursor:pointer;
+        transition:transform .15s;box-shadow:0 5px 15px rgba(255,26,26,0.5);
+        display:flex;justify-content:center;align-items:center;gap:8px;
     }
-    .btn-download:hover{transform:scale(1.02);}
-    .btn-download:active{transform:scale(0.98);}
+    .btn-download:active{transform:scale(0.97);}
 
     /* TOOL BOT CHAT */
     .tool-intro{
         background:linear-gradient(145deg,rgba(0,229,255,0.1),rgba(0,229,255,0.03));
         border:1px solid rgba(0,229,255,0.35);
-        border-radius:18px;padding:16px;margin-bottom:16px;
+        border-radius:16px;padding:14px;margin-bottom:14px;
     }
-    .tool-intro h3{font-size:15px;color:#00e5ff;font-weight:900;margin-bottom:8px;display:flex;align-items:center;gap:7px;}
-    .tool-intro p{font-size:12.5px;color:#b0d0d8;line-height:1.6;}
-    .tool-suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+    .tool-intro h3{font-size:14.5px;color:#00e5ff;font-weight:900;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+    .tool-intro p{font-size:12px;color:#b0d0d8;line-height:1.5;}
+    .tool-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
     .suggest-btn{
         background:rgba(0,229,255,0.12);color:#00e5ff;
         border:1px solid rgba(0,229,255,0.35);
-        padding:8px 14px;border-radius:16px;
-        font-size:12px;font-weight:800;cursor:pointer;
-        transition:all .15s;
+        padding:6px 12px;border-radius:14px;
+        font-size:11.5px;font-weight:800;cursor:pointer;
     }
-    .suggest-btn:hover{background:rgba(0,229,255,0.22);transform:scale(1.03);}
-
     .chat-box{
-        background:rgba(20,0,0,0.5);
-        border:1px solid rgba(0,229,255,0.3);
-        border-radius:18px;padding:14px;margin-top:14px;
+        background:rgba(20,0,0,0.5);border:1px solid rgba(0,229,255,0.3);
+        border-radius:16px;padding:12px;
     }
     .chat-messages{
-        max-height:400px;overflow-y:auto;
+        max-height:350px;overflow-y:auto;
         display:flex;flex-direction:column;gap:10px;
         padding-right:4px;margin-bottom:12px;
     }
     .chat-messages::-webkit-scrollbar{width:4px;}
     .chat-messages::-webkit-scrollbar-thumb{background:#00e5ff;border-radius:4px;}
     .msg{
-        padding:10px 14px;border-radius:14px;
-        font-size:13px;line-height:1.5;max-width:85%;
-        word-wrap:break-word;animation:msgIn .2s ease;
+        padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.5;
+        max-width:85%;word-wrap:break-word;animation:msgIn .2s ease;
     }
     @keyframes msgIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
     .msg-bot{
         background:linear-gradient(135deg,rgba(0,229,255,0.2),rgba(0,229,255,0.08));
-        border:1px solid rgba(0,229,255,0.4);
-        color:#e0f8ff;align-self:flex-start;
-        border-bottom-left-radius:4px;
+        border:1px solid rgba(0,229,255,0.4);color:#e0f8ff;
+        align-self:flex-start;border-bottom-left-radius:4px;
     }
     .msg-user{
         background:linear-gradient(135deg,var(--r1),var(--r3));
-        color:#fff;align-self:flex-end;
-        border-bottom-right-radius:4px;
+        color:#fff;align-self:flex-end;border-bottom-right-radius:4px;
         box-shadow:0 3px 10px rgba(255,26,26,0.4);
     }
-    .msg-bot .bot-name{
-        font-size:10.5px;color:#00e5ff;font-weight:900;
-        display:block;margin-bottom:3px;
-    }
-    .chat-input-row{display:flex;gap:8px;}
+    .msg-bot .bot-name{font-size:10px;color:#00e5ff;font-weight:900;display:block;margin-bottom:2px;}
+    .chat-input-row{display:flex;gap:6px;}
     .chat-input{
-        flex:1;padding:11px 14px;border-radius:12px;
-        border:1px solid rgba(0,229,255,0.3);
-        background:rgba(0,229,255,0.05);color:#fff;
-        font-size:13px;outline:none;
+        flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(0,229,255,0.3);
+        background:rgba(0,229,255,0.05);color:#fff;font-size:13px;outline:none;
     }
     .chat-input:focus{border-color:#00e5ff;}
-    .chat-input::placeholder{color:#6a9a9a;}
     .chat-send{
         background:linear-gradient(135deg,#00e5ff,#0088aa);
-        color:#fff;border:none;padding:11px 18px;border-radius:12px;
+        color:#fff;border:none;padding:0 16px;border-radius:10px;
         font-weight:900;font-size:13px;cursor:pointer;
-        transition:transform .15s;
     }
-    .chat-send:hover{transform:scale(1.05);}
 
     /* ACCOUNT */
     .avatar{
-        width:90px;height:90px;border-radius:50%;
+        width:80px;height:80px;border-radius:50%;
         background:linear-gradient(135deg,var(--r1),var(--r3));
         display:flex;justify-content:center;align-items:center;
-        font-size:38px;font-weight:900;color:#fff;
-        margin:0 auto 16px;overflow:hidden;
+        font-size:32px;font-weight:900;color:#fff;
+        margin:0 auto 14px;overflow:hidden;
         border:3px solid rgba(255,77,77,0.5);
-        box-shadow:0 0 30px rgba(255,26,26,0.5);
+        box-shadow:0 0 25px rgba(255,26,26,0.5);
         cursor:pointer;
     }
     .avatar img{width:100%;height:100%;object-fit:cover;}
-    .account-info{text-align:center;margin-bottom:20px;}
-    .account-info h2{font-size:20px;margin-bottom:4px;}
-    .account-info p{font-size:12px;color:#c09090;}
+    .account-info{text-align:center;margin-bottom:18px;}
+    .account-info h2{font-size:18px;margin-bottom:4px;}
+    .account-info p{font-size:11.5px;color:#c09090;}
     .info-row{
         display:flex;justify-content:space-between;
-        padding:13px 16px;background:rgba(255,26,26,0.06);
-        border-radius:13px;margin-bottom:9px;font-size:13px;
+        padding:12px 14px;background:rgba(255,26,26,0.06);
+        border-radius:12px;margin-bottom:8px;font-size:13px;
         border:1px solid var(--border);
     }
     .info-row span:first-child{color:#c09090;}
     .info-row span:last-child{font-weight:800;color:var(--r2);}
 
     /* HISTORY */
-    .history-list{display:flex;flex-direction:column;gap:8px;max-height:380px;overflow-y:auto;padding-right:2px;}
+    .history-list{display:flex;flex-direction:column;gap:8px;max-height:350px;overflow-y:auto;padding-right:2px;}
     .history-list::-webkit-scrollbar{width:3px;}
     .history-list::-webkit-scrollbar-thumb{background:linear-gradient(var(--r1),var(--gold));border-radius:3px;}
     .history-item{
@@ -368,42 +367,43 @@
     .history-item .h-time{font-size:10px;color:#c09090;margin-top:2px;}
     .history-item .h-status{
         font-size:10px;color:var(--green);font-weight:800;
-        background:rgba(0,255,163,0.12);padding:3px 9px;border-radius:14px;
+        background:rgba(0,255,163,0.12);padding:3px 9px;border-radius:12px;
     }
-    .empty-msg{text-align:center;color:#8a5555;font-size:12.5px;padding:35px 0;}
-    .empty-msg .emoji{font-size:36px;display:block;margin-bottom:10px;opacity:0.6;}
+    .empty-msg{text-align:center;color:#8a5555;font-size:12.5px;padding:30px 0;}
+    .empty-msg .emoji{font-size:36px;display:block;margin-bottom:8px;opacity:0.6;}
 
-    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;}
     @media(max-width:620px){ .two-col{grid-template-columns:1fr;} }
     .col-box{
         background:rgba(255,26,26,0.05);border:1px solid var(--border);
-        border-radius:18px;padding:14px;min-height:180px;
+        border-radius:16px;padding:12px;min-height:180px;
     }
     .col-title{
-        font-size:13.5px;font-weight:900;margin-bottom:12px;
+        font-size:13px;font-weight:900;margin-bottom:10px;
         color:var(--r2);display:flex;align-items:center;gap:6px;
-        padding-bottom:9px;border-bottom:1px solid rgba(255,26,26,0.2);
+        padding-bottom:8px;border-bottom:1px solid rgba(255,26,26,0.2);
     }
 
     .toast{
-        position:fixed;bottom:30px;left:50%;transform:translateX(-50%);
+        position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
         background:linear-gradient(90deg,var(--r3),var(--r1));
-        color:#fff;padding:13px 26px;border-radius:14px;font-weight:800;font-size:13px;
-        box-shadow:0 10px 35px rgba(255,26,26,0.6);z-index:1000;
-        animation:toastIn .3s ease;display:flex;align-items:center;gap:8px;
+        color:#fff;padding:12px 24px;border-radius:12px;font-weight:800;font-size:13px;
+        box-shadow:0 8px 30px rgba(255,26,26,0.6);z-index:1000;
+        animation:toastIn .3s ease;display:flex;align-items:center;gap:8px;white-space:nowrap;
     }
     @keyframes toastIn{from{opacity:0;transform:translate(-50%,20px);}to{opacity:1;transform:translate(-50%,0);}}
     .error-msg{color:#ff4d4d;font-size:12px;margin-top:5px;text-align:center;min-height:16px;}
 
+    /* LIGHTBOX */
     .lightbox{
         position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.95);
-        display:flex;justify-content:center;align-items:center;padding:20px;cursor:zoom-out;
+        display:flex;justify-content:center;align-items:center;padding:10px;cursor:zoom-out;
     }
-    .lightbox img{max-width:96vw;max-height:90vh;border-radius:18px;object-fit:contain;}
+    .lightbox img{max-width:100%;max-height:100vh;border-radius:10px;object-fit:contain;}
     .lightbox-close{
-        position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;
+        position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;
         background:rgba(255,26,26,0.4);border:1px solid rgba(255,26,26,0.6);
-        color:#fff;font-size:22px;cursor:pointer;display:flex;
+        color:#fff;font-size:20px;cursor:pointer;display:flex;
         justify-content:center;align-items:center;
     }
 </style>
@@ -476,20 +476,21 @@
     <!-- APP CHÍNH -->
     <div id="mainApp" class="hidden">
         <div class="logo" style="margin-bottom:12px;">
-            <div class="logo-avatar" style="width:44px;height:44px;"><img src="https://files.catbox.moe/7c46nd.png" alt="logo"></div>
+            <div class="logo-avatar" style="width:40px;height:40px;"><img src="https://files.catbox.moe/7c46nd.png" alt="logo"></div>
             <h1>SHOP SAMM X DELTA</h1>
         </div>
 
+        <!-- NAV ĐÃ SỬA GỌN GÀNG -->
         <div class="nav-bar">
-            <div class="nav-item active" data-page="home" onclick="switchPage('home')">🏠 Trang chủ</div>
-            <div class="nav-item" data-page="tool" onclick="switchPage('tool')">🤖 Tool</div>
-            <div class="nav-item" data-page="account" onclick="switchPage('account')">👤 Tài khoản</div>
-            <div class="nav-item" data-page="history" onclick="switchPage('history')">📜 Lịch sử</div>
+            <div class="nav-item active" data-page="home" onclick="switchPage('home')"><span class="nav-icon">🏠</span>Trang chủ</div>
+            <div class="nav-item" data-page="tool" onclick="switchPage('tool')"><span class="nav-icon">🤖</span>Tool</div>
+            <div class="nav-item" data-page="account" onclick="switchPage('account')"><span class="nav-icon">👤</span>Tài khoản</div>
+            <div class="nav-item" data-page="history" onclick="switchPage('history')"><span class="nav-icon">📜</span>Lịch sử</div>
         </div>
 
         <!-- TRANG CHỦ -->
         <div id="page-home" class="page">
-            <!-- SAMM X MODZ BANNER TRÊN CÙNG -->
+            <!-- SAMM X MODZ BANNER -->
             <div class="modz-banner">
                 <div class="modz-banner-avatar" onclick="openLightbox('https://files.catbox.moe/7c46nd.png')">
                     <img src="https://files.catbox.moe/7c46nd.png" alt="SAMM X MODZ">
@@ -510,11 +511,10 @@
                     <span class="tag">✓ Miễn phí</span>
                     <span class="tag">✓ An toàn</span>
                     <span class="tag">✓ Cập nhật 24/7</span>
-                    <span class="tag">✓ Hỗ trợ nhiệt tình</span>
                 </div>
             </div>
 
-            <h2 style="font-size:15px;margin-bottom:14px;color:var(--r2);">📥 Tải FILE</h2>
+            <h2 style="font-size:15px;margin-bottom:12px;color:var(--r2);">📥 Tải FILE</h2>
             <div class="file-list" id="fileList"></div>
         </div>
 
@@ -522,7 +522,7 @@
         <div id="page-tool" class="page hidden">
             <div class="tool-intro">
                 <h3>🤖 Tool Bot SAMM X MODZ</h3>
-                <p>Xin chào! Tôi là Tool Bot của <b>SAMM X MODZ</b>. Bạn cần gì cứ liên hệ SAMM X MODZ nha. Tôi có thể giới thiệu app, liên hệ Zalo, và giải toán cộng trừ nhân chia.</p>
+                <p>Xin chào! Tôi là Tool Bot của <b>SAMM X MODZ</b>. Bạn cần gì cứ liên hệ SAMM X MODZ nha. Tôi có thể giới thiệu app, liên hệ Zalo, và giải toán.</p>
                 <div class="tool-suggestions">
                     <button class="suggest-btn" onclick="quickAsk('liên hệ')">📱 Liên hệ</button>
                     <button class="suggest-btn" onclick="quickAsk('giới thiệu')">✨ Giới thiệu</button>
@@ -549,12 +549,12 @@
             <div class="info-row"><span>Tên đăng nhập</span><span id="accName">-</span></div>
             <div class="info-row"><span>Ngày tham gia</span><span id="accJoined">-</span></div>
             <div class="info-row"><span>Tổng lượt tải</span><span id="accDownloads">0</span></div>
-            <button class="btn btn-secondary" style="margin-top:18px;" onclick="handleLogout()">🚪 Đăng xuất</button>
+            <button class="btn btn-secondary" style="margin-top:16px;" onclick="handleLogout()">🚪 Đăng xuất</button>
         </div>
 
         <!-- LỊCH SỬ -->
         <div id="page-history" class="page hidden">
-            <h2 style="font-size:15px;margin-bottom:14px;color:var(--r2);">📜 Lịch sử & Tài khoản</h2>
+            <h2 style="font-size:15px;margin-bottom:12px;color:var(--r2);">📜 Lịch sử & Tài khoản</h2>
             <div class="two-col">
                 <div class="col-box">
                     <div class="col-title">📜 Lịch sử tải file</div>
@@ -568,7 +568,7 @@
                         </div>
                         <div class="modz-banner-name" style="font-size:15px;">SAMM X MODZ</div>
                         <div class="modz-banner-role">✦ Founder & Admin ✦</div>
-                        <div class="zalo-tag" style="margin-top:10px;" onclick="contactZalo()">📱 Zalo 🇻🇳84355757211</div>
+                        <div class="zalo-tag" style="margin-top:8px;" onclick="contactZalo()">📱 Zalo 🇻🇳84355757211</div>
                     </div>
                 </div>
             </div>
@@ -701,18 +701,13 @@
         }, 300);
     }
 
-    // Tính toán cộng trừ nhân chia
     function tryCalculate(text){
-        // Tìm biểu thức số học
         const clean = text.replace(/[^0-9+\-*/().\s]/g, '').trim();
         if(!clean) return null;
-        // Phải có ít nhất 1 phép tính
         if(!/[+\-*/]/.test(clean)) return null;
-        // Phải có ít nhất 2 số
         const nums = clean.match(/\d+(\.\d+)?/g);
         if(!nums || nums.length < 2) return null;
         try {
-            // Kiểm tra an toàn: chỉ cho phép số và toán tử
             if(!/^[0-9+\-*/().\s]+$/.test(clean)) return null;
             const result = Function('"use strict"; return (' + clean + ')')();
             if(typeof result === 'number' && isFinite(result)){
@@ -724,41 +719,23 @@
 
     function botReply(text){
         const lower = text.toLowerCase().trim();
-
-        // 1. Tính toán trước
         const calc = tryCalculate(text);
         if(calc) return `🧮 Kết quả: <b>${calc}</b>`;
-
-        // 2. Liên hệ
-        if(lower.includes('liên hệ') || lower.includes('contact') || lower.includes('zalo') || lower.includes('sđt') || lower.includes('số điện')){
+        if(lower.includes('liên hệ') || lower.includes('contact') || lower.includes('zalo')){
             return `📱 Bạn có thể liên hệ <b>SAMM X MODZ</b> qua Zalo:<br><b style="color:#00ffa3;font-size:15px;">🇻🇳 ${ZALO}</b><br><br>Ấn vào đây để mở Zalo: <a href="https://zalo.me/${ZALO}" target="_blank" style="color:#00e5ff;">zalo.me/${ZALO}</a>`;
         }
-
-        // 3. Giới thiệu app
-        if(lower.includes('giới thiệu app') || lower.includes('app là gì') || lower.includes('shop samm') || lower.includes('samm x delta') || (lower.includes('giới thiệu') && lower.includes('app'))){
-            return `🔥 <b>Giới thiệu SHOP SAMM X DELTA</b><br><br>Chào mừng bạn đến với <b>SHOP SAMM X DELTA</b> — nền tảng chia sẻ file, tool, mod và tài nguyên cao cấp hàng đầu!<br><br>👑 <b>Người tạo ra:</b> SAMM X MODZ<br>📱 <b>Liên hệ:</b> Zalo 🇻🇳${ZALO}<br><br>✓ Miễn phí<br>✓ An toàn<br>✓ Cập nhật 24/7<br>✓ Hỗ trợ nhiệt tình`;
+        if(lower.includes('giới thiệu app') || lower.includes('samm x delta')){
+            return `🔥 <b>Giới thiệu SHOP SAMM X DELTA</b><br><br>Chào mừng bạn đến với <b>SHOP SAMM X DELTA</b> — nền tảng chia sẻ file, tool, mod cao cấp!<br><br>👑 <b>Người tạo:</b> SAMM X MODZ<br>📱 <b>Liên hệ:</b> Zalo 🇻🇳${ZALO}`;
         }
-
-        // 4. Giới thiệu (chung)
-        if(lower.includes('giới thiệu') || lower.includes('bạn là ai') || lower.includes('bot là gì')){
-            return `🤖 Tôi là <b>Tool Bot SAMM X MODZ</b>.<br><br>Bạn cần gì cứ liên hệ <b>SAMM X MODZ</b> nha bạn!<br><br>📱 Zalo: <b style="color:#00ffa3;">🇻🇳 ${ZALO}</b><br><br>Tôi có thể:<br>• Giới thiệu app<br>• Cho bạn Zalo liên hệ<br>• Giải toán cộng trừ nhân chia`;
+        if(lower.includes('giới thiệu') || lower.includes('bạn là ai')){
+            return `🤖 Tôi là <b>Tool Bot SAMM X MODZ</b>.<br><br>Bạn cần gì cứ liên hệ <b>SAMM X MODZ</b> nha bạn!<br><br>📱 Zalo: <b style="color:#00ffa3;">🇻🇳 ${ZALO}</b>`;
         }
-
-        // 5. Chào hỏi
-        if(lower.includes('chào') || lower.includes('hello') || lower.includes('hi') || lower === 'hi' || lower === 'hello'){
-            return `👋 Chào bạn! Tôi là <b>Tool Bot SAMM X MODZ</b>.<br><br>Bạn cần gì cứ liên hệ <b>SAMM X MODZ</b> nha bạn!<br>📱 Zalo: <b>🇻🇳 ${ZALO}</b>`;
+        if(lower.includes('chào') || lower.includes('hello') || lower === 'hi'){
+            return `👋 Chào bạn! Tôi là <b>Tool Bot SAMM X MODZ</b>.<br><br>Bạn cần gì cứ liên hệ <b>SAMM X MODZ</b> nha!<br>📱 Zalo: <b>🇻🇳 ${ZALO}</b>`;
         }
-
-        // 6. Cảm ơn
-        if(lower.includes('cảm ơn') || lower.includes('thank')){
-            return `🙏 Không có gì bạn! Cần gì cứ liên hệ <b>SAMM X MODZ</b> qua Zalo <b>🇻🇳 ${ZALO}</b> nha!`;
-        }
-
-        // 7. Không hiểu
         return `❓ Từ ngữ này <b>SAMM X MODZ</b> chưa cập nhập.<br><br>Bạn cần gì cứ liên hệ <b>SAMM X MODZ</b> qua Zalo:<br><b style="color:#00ffa3;">🇻🇳 ${ZALO}</b>`;
     }
 
-    // Khởi tạo chat
     function initChat(){
         const box = document.getElementById('chatMessages');
         if(box.children.length === 0){
@@ -881,7 +858,7 @@
         if(page==='tool') initChat();
     }
 
-    // ===== FILE - ẢNH TO, NÚT DƯỚI =====
+    // ===== FILE - ĐÃ SỬA LỖI CẮT ẢNH =====
     function renderFiles(){
         const list = document.getElementById('fileList');
         const files = getFiles(true);
@@ -894,11 +871,22 @@
         sorted.forEach(f=>{
             const card = document.createElement('div');
             card.className='file-card';
-            const img = f.image
-                ? `<img src="${f.image}" alt="" onclick="openLightbox('${f.image}')">`
-                : '📦';
+            
+            // Sử dụng ảnh mờ làm nền (img-bg) và ảnh chính (img-main) để không bị cắt
+            let imgHTML = '';
+            if (f.image) {
+                imgHTML = `
+                    <img src="${f.image}" class="img-bg" alt="">
+                    <img src="${f.image}" class="img-main" alt="" onclick="openLightbox('${f.image}')">
+                `;
+            } else {
+                imgHTML = `<span class="icon-fallback">📦</span>`;
+            }
+
             card.innerHTML = `
-                <div class="file-image-big">${img}</div>
+                <div class="file-image-big">
+                    ${imgHTML}
+                </div>
                 <div class="file-info">
                     <h3>${f.name}</h3>
                     <p>${f.desc||'Không có mô tả'}</p>
