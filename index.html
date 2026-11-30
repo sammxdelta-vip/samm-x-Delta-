@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOP SAMM X DELTA</title>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif;}
+    :root{
+        --gold1:#f7971e; --gold2:#ffd200;
+        --pink:#ff2e93; --purple:#7b2ff7;
+        --cyan:#00e5ff; --green:#00ffa3;
+        --border:rgba(255,255,255,0.14);
+    }
+    html,body{height:100%;}
+    body{
+        background:#05030f;color:#fff;min-height:100vh;
+        display:flex;justify-content:center;align-items:center;
+        padding:16px;overflow-x:hidden;position:relative;
+    }
+    body::before{
+        content:'';position:fixed;inset:-20%;z-index:-2;
+        background:
+            radial-gradient(circle at 15% 20%, rgba(255,46,147,0.45), transparent 40%),
+            radial-gradient(circle at 85% 15%, rgba(0,229,255,0.35), transparent 45%),
+            radial-gradient(circle at 20% 85%, rgba(123,47,247,0.4), transparent 45%),
+            radial-gradient(circle at 80% 85%, rgba(255,210,0,0.35), transparent 45%),
+            linear-gradient(135deg,#05030f,#0d0620,#05030f);
+        animation:aurora 20s ease-in-out infinite alternate;
+        filter:blur(40px);
+    }
+    @keyframes aurora{0%{transform:scale(1) rotate(0deg);}100%{transform:scale(1.25) rotate(8deg);}}
+    body::after{
+        content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+        background-image:
+            radial-gradient(1.5px 1.5px at 20% 30%, rgba(255,255,255,0.9), transparent),
+            radial-gradient(1px 1px at 40% 70%, rgba(255,210,0,0.9), transparent),
+            radial-gradient(2px 2px at 60% 20%, rgba(0,229,255,0.9), transparent),
+            radial-gradient(1px 1px at 80% 50%, rgba(255,46,147,0.9), transparent),
+            radial-gradient(1.5px 1.5px at 90% 80%, rgba(255,255,255,0.8), transparent),
+            radial-gradient(1px 1px at 30% 90%, rgba(123,47,247,0.9), transparent);
+        background-size:200% 200%;animation:stars 25s linear infinite;opacity:0.7;
+    }
+    @keyframes stars{0%{background-position:0% 0%;}100%{background-position:100% 100%;}}
+
+    .app-container{
+        width:100%;max-width:480px;
+        background:linear-gradient(160deg,rgba(25,18,50,0.82),rgba(10,6,25,0.92));
+        backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+        border-radius:34px;padding:28px;
+        box-shadow:0 35px 90px rgba(0,0,0,0.8),0 0 0 1px rgba(255,255,255,0.07),inset 0 1px 0 rgba(255,255,255,0.12),0 0 60px rgba(123,47,247,0.15);
+        border:1px solid rgba(255,210,0,0.15);
+        margin:auto;min-height:680px;max-height:94vh;overflow-y:auto;position:relative;
+    }
+    .app-container::-webkit-scrollbar{width:5px;}
+    .app-container::-webkit-scrollbar-thumb{background:linear-gradient(var(--pink),var(--cyan));border-radius:5px;}
+    .hidden{display:none!important;}
+
+    .logo{text-align:center;margin-bottom:26px;}
+    .logo-icon{
+        font-size:44px;margin-bottom:10px;display:inline-block;
+        filter:drop-shadow(0 0 25px rgba(255,210,0,0.9));
+        animation:iconFloat 3s ease-in-out infinite;
+    }
+    @keyframes iconFloat{0%,100%{transform:translateY(0) scale(1) rotate(0deg);}50%{transform:translateY(-6px) scale(1.1) rotate(-6deg);}}
+    .logo h1{
+        font-size:25px;
+        background:linear-gradient(90deg,var(--gold1),var(--gold2),var(--pink),var(--cyan),var(--gold1));
+        background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+        font-weight:900;letter-spacing:1.5px;animation:shine 5s linear infinite;
+        filter:drop-shadow(0 0 20px rgba(255,210,0,0.4));
+    }
+    @keyframes shine{to{background-position:300% center;}}
+    .logo p{font-size:12px;color:#9b96b8;margin-top:6px;letter-spacing:0.8px;}
+
+    .form-group{margin-bottom:15px;}
+    .form-group label{display:block;font-size:12.5px;color:#b8b3d1;margin-bottom:7px;font-weight:700;letter-spacing:0.3px;}
+    .form-group input{
+        width:100%;padding:14px 16px;border-radius:15px;border:1px solid var(--border);
+        background:rgba(255,255,255,0.04);color:#fff;font-size:14px;outline:none;transition:all .3s;
+    }
+    .form-group input:focus{
+        border-color:var(--cyan);background:rgba(0,229,255,0.06);
+        box-shadow:0 0 0 4px rgba(0,229,255,0.12),0 0 25px rgba(0,229,255,0.25);
+    }
+    .form-group input::placeholder{color:#5f5a7a;}
+
+    .btn{
+        width:100%;padding:15px;border-radius:15px;border:none;
+        font-size:15px;font-weight:800;cursor:pointer;
+        transition:all .3s;margin-top:6px;letter-spacing:0.6px;position:relative;overflow:hidden;
+    }
+    .btn-primary{
+        background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));
+        background-size:200% auto;color:#fff;
+        box-shadow:0 10px 30px rgba(255,46,147,0.4);
+        animation:btnShift 4s linear infinite;
+    }
+    @keyframes btnShift{to{background-position:200% center;}}
+    .btn-primary::before{
+        content:'';position:absolute;inset:0;
+        background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);
+        transform:translateX(-100%);transition:transform .7s;
+    }
+    .btn-primary:hover::before{transform:translateX(100%);}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 15px 40px rgba(255,46,147,0.6);}
+    .btn-secondary{background:rgba(255,255,255,0.08);color:#fff;border:1px solid var(--border);}
+    .btn-secondary:hover{background:rgba(255,255,255,0.15);transform:translateY(-1px);}
+
+    .switch-form{text-align:center;margin-top:18px;font-size:13px;color:#9b96b8;}
+    .switch-form a{color:var(--cyan);cursor:pointer;font-weight:800;text-decoration:none;}
+    .switch-form a:hover{text-decoration:underline;}
+
+    .nav-bar{
+        display:flex;justify-content:space-around;
+        background:rgba(255,255,255,0.04);border-radius:20px;padding:7px;margin-bottom:22px;
+        border:1px solid var(--border);gap:4px;
+        position:sticky;top:0;z-index:10;backdrop-filter:blur(20px);
+    }
+    .nav-item{
+        padding:12px 8px;border-radius:14px;font-size:12px;font-weight:800;
+        cursor:pointer;color:#8b86a8;transition:all .3s;text-align:center;flex:1;
+        white-space:nowrap;user-select:none;
+    }
+    .nav-item.active{
+        background:linear-gradient(135deg,var(--pink),var(--purple));
+        color:#fff;box-shadow:0 6px 20px rgba(255,46,147,0.5);transform:translateY(-1px);
+    }
+    .nav-item:hover:not(.active){color:#fff;background:rgba(255,255,255,0.08);}
+
+    .page{animation:fadeUp .4s cubic-bezier(.34,1.56,.64,1);}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+    .file-list{display:flex;flex-direction:column;gap:14px;}
+    .file-card{
+        background:linear-gradient(145deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02));
+        border:1px solid var(--border);border-radius:20px;padding:15px;
+        display:flex;gap:14px;align-items:center;
+        transition:all .35s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;
+    }
+    .file-card::before{
+        content:'';position:absolute;inset:0;
+        background:linear-gradient(90deg,transparent,rgba(0,229,255,0.15),transparent);
+        transform:translateX(-100%);transition:transform .7s;pointer-events:none;
+    }
+    .file-card:hover::before{transform:translateX(100%);}
+    .file-card:hover{
+        border-color:rgba(0,229,255,0.5);transform:translateY(-4px) scale(1.01);
+        box-shadow:0 18px 44px rgba(0,0,0,0.45),0 0 30px rgba(0,229,255,0.25);
+    }
+    .file-thumb{
+        width:68px;height:68px;border-radius:16px;flex-shrink:0;
+        background:linear-gradient(135deg,var(--pink),var(--purple),var(--cyan));
+        display:flex;justify-content:center;align-items:center;
+        font-size:30px;overflow:hidden;border:2px solid rgba(255,255,255,0.2);
+        cursor:pointer;transition:all .3s;position:relative;box-shadow:0 6px 20px rgba(0,0,0,0.35);
+    }
+    .file-thumb:hover{transform:scale(1.08);box-shadow:0 0 28px rgba(0,229,255,0.6);}
+    .file-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+    .file-thumb:hover img{transform:scale(1.15);}
+    .file-info{flex:1;min-width:0;}
+    .file-info h3{font-size:15px;margin-bottom:4px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .file-info p{font-size:11.5px;color:#9b96b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .file-size{
+        font-size:11px;color:var(--gold2);font-weight:800;margin-top:6px;
+        display:inline-flex;align-items:center;gap:4px;
+        background:rgba(255,210,0,0.12);padding:3px 10px;border-radius:20px;
+    }
+    .btn-download{
+        background:linear-gradient(135deg,var(--gold1),var(--gold2));
+        color:#1a1a2e;border:none;padding:12px 18px;border-radius:14px;
+        font-weight:900;font-size:12.5px;cursor:pointer;white-space:nowrap;
+        transition:all .3s;flex-shrink:0;box-shadow:0 6px 20px rgba(255,180,0,0.4);
+    }
+    .btn-download:hover{transform:scale(1.08);box-shadow:0 8px 26px rgba(255,180,0,0.65);}
+    .btn-download:active{transform:scale(0.96);}
+
+    .avatar{
+        width:105px;height:105px;border-radius:50%;
+        background:linear-gradient(135deg,var(--pink),var(--purple),var(--cyan));
+        display:flex;justify-content:center;align-items:center;
+        font-size:46px;font-weight:900;color:#fff;
+        margin:0 auto 18px;overflow:hidden;
+        border:3px solid rgba(255,255,255,0.25);
+        box-shadow:0 0 45px rgba(255,46,147,0.5),0 0 0 8px rgba(123,47,247,0.1);
+        cursor:pointer;transition:all .3s;position:relative;
+    }
+    .avatar::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px dashed rgba(0,229,255,0.35);animation:rotate 14s linear infinite;}
+    @keyframes rotate{to{transform:rotate(360deg);}}
+    .avatar:hover{transform:scale(1.06);}
+    .avatar img{width:100%;height:100%;object-fit:cover;}
+    .account-info{text-align:center;margin-bottom:24px;}
+    .account-info h2{font-size:22px;margin-bottom:5px;}
+    .account-info p{font-size:12.5px;color:#9b96b8;}
+
+    .info-row{
+        display:flex;justify-content:space-between;align-items:center;
+        padding:15px 18px;background:rgba(255,255,255,0.045);
+        border-radius:16px;margin-bottom:11px;font-size:13.5px;
+        border:1px solid var(--border);transition:all .25s;
+    }
+    .info-row:hover{background:rgba(255,255,255,0.09);border-color:rgba(0,229,255,0.35);transform:translateX(4px);}
+    .info-row span:first-child{color:#9b96b8;}
+    .info-row span:last-child{font-weight:800;color:var(--cyan);}
+
+    .history-list{display:flex;flex-direction:column;gap:11px;max-height:460px;overflow-y:auto;padding-right:4px;}
+    .history-list::-webkit-scrollbar{width:5px;}
+    .history-list::-webkit-scrollbar-thumb{background:linear-gradient(var(--pink),var(--cyan));border-radius:5px;}
+    .history-item{
+        background:rgba(255,255,255,0.045);border:1px solid var(--border);
+        border-radius:15px;padding:14px 17px;display:flex;justify-content:space-between;align-items:center;transition:all .3s;
+    }
+    .history-item:hover{background:rgba(255,255,255,0.09);border-color:rgba(0,255,163,0.4);transform:translateX(4px);}
+    .history-item .h-name{font-size:13.5px;font-weight:800;}
+    .history-item .h-time{font-size:11px;color:#9b96b8;margin-top:3px;}
+    .history-item .h-status{
+        font-size:11px;color:var(--green);font-weight:800;
+        background:rgba(0,255,163,0.12);padding:5px 12px;border-radius:20px;
+        border:1px solid rgba(0,255,163,0.3);
+    }
+    .empty-msg{text-align:center;color:#6b6685;font-size:14px;padding:55px 0;}
+    .empty-msg .emoji{font-size:48px;display:block;margin-bottom:14px;opacity:0.7;}
+
+    .toast{
+        position:fixed;bottom:34px;left:50%;transform:translateX(-50%);
+        background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));
+        color:#fff;padding:15px 30px;border-radius:16px;font-weight:900;font-size:14px;
+        box-shadow:0 12px 45px rgba(255,46,147,0.6);z-index:1000;
+        animation:toastIn .4s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:9px;
+    }
+    @keyframes toastIn{from{opacity:0;transform:translate(-50%,36px) scale(.85);}to{opacity:1;transform:translate(-50%,0) scale(1);}}
+    .error-msg{color:#ff6b6b;font-size:12.5px;margin-top:6px;text-align:center;min-height:18px;}
+
+    .lightbox{
+        position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.95);
+        backdrop-filter:blur(18px);display:flex;justify-content:center;align-items:center;
+        padding:20px;cursor:zoom-out;animation:fadeIn .3s;
+    }
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+    .lightbox img{
+        max-width:96vw;max-height:90vh;border-radius:22px;
+        box-shadow:0 28px 110px rgba(0,0,0,0.95),0 0 0 1px rgba(0,229,255,0.4);
+        object-fit:contain;animation:zoomIn .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes zoomIn{from{transform:scale(.75);opacity:0;}to{transform:scale(1);opacity:1;}}
+    .lightbox-close{
+        position:absolute;top:20px;right:20px;width:50px;height:50px;border-radius:50%;
+        background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);
+        color:#fff;font-size:24px;cursor:pointer;display:flex;justify-content:center;align-items:center;transition:all .3s;
+    }
+    .lightbox-close:hover{background:rgba(255,46,147,0.8);transform:rotate(90deg);}
+</style>
+</head>
+<body>
+<div class="app-container">
+
+    <!-- AUTH -->
+    <div id="authScreen">
+        <div class="logo">
+            <div class="logo-icon">🛒</div>
+            <h1>SHOP SAMM X DELTA</h1>
+            <p>✦ Nền tảng tải file cao cấp ✦</p>
+        </div>
+
+        <div id="loginForm">
+            <div class="form-group"><label>Tên đăng nhập</label><input type="text" id="loginUser" placeholder="Nhập tên đăng nhập..."></div>
+            <div class="form-group"><label>Mật khẩu</label><input type="password" id="loginPass" placeholder="Nhập mật khẩu..."></div>
+            <div class="error-msg" id="loginError"></div>
+            <button class="btn btn-primary" onclick="handleLogin()">🔓 ĐĂNG NHẬP</button>
+            <div class="switch-form">Chưa có tài khoản? <a onclick="toggleAuth('register')">Đăng ký ngay</a></div>
+        </div>
+
+        <div id="registerForm" class="hidden">
+            <div class="form-group"><label>Tên đăng nhập</label><input type="text" id="regUser" placeholder="Tạo tên đăng nhập..."></div>
+            <div class="form-group"><label>Tên hiển thị</label><input type="text" id="regDisplay" placeholder="Tên hiển thị của bạn..."></div>
+            <div class="form-group"><label>Mật khẩu</label><input type="password" id="regPass" placeholder="Tạo mật khẩu..."></div>
+            <div class="form-group"><label>Xác nhận mật khẩu</label><input type="password" id="regPass2" placeholder="Nhập lại mật khẩu..."></div>
+            <div class="error-msg" id="regError"></div>
+            <button class="btn btn-primary" onclick="handleRegister()">✨ ĐĂNG KÝ</button>
+            <div class="switch-form">Đã có tài khoản? <a onclick="toggleAuth('login')">Đăng nhập</a></div>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div id="mainApp" class="hidden">
+        <div class="logo" style="margin-bottom:16px;"><h1>SHOP SAMM X DELTA</h1></div>
+
+        <div class="nav-bar">
+            <div class="nav-item active" data-page="home" onclick="switchPage('home')">🏠 Trang chủ</div>
+            <div class="nav-item" data-page="account" onclick="switchPage('account')">👤 Tài khoản</div>
+            <div class="nav-item" data-page="history" onclick="switchPage('history')">📜 Lịch sử</div>
+        </div>
+
+        <div id="page-home" class="page">
+            <h2 style="font-size:16px;margin-bottom:14px;">📥 Tải FILE</h2>
+            <div class="file-list" id="fileList"></div>
+        </div>
+
+        <div id="page-account" class="page hidden">
+            <div class="avatar" id="avatarBox" onclick="openAvatar()">U</div>
+            <div class="account-info">
+                <h2 id="accDisplay">username</h2>
+                <p>✦ Thành viên SHOP SAMM X DELTA ✦</p>
+            </div>
+            <div class="info-row"><span>Tên đăng nhập</span><span id="accName">-</span></div>
+            <div class="info-row"><span>Ngày tham gia</span><span id="accJoined">-</span></div>
+            <div class="info-row"><span>Tổng lượt tải</span><span id="accDownloads">0</span></div>
+            <button class="btn btn-secondary" style="margin-top:20px;" onclick="handleLogout()">🚪 Đăng xuất</button>
+        </div>
+
+        <div id="page-history" class="page hidden">
+            <h2 style="font-size:16px;margin-bottom:14px;">📜 Lịch sử tải file</h2>
+            <div class="history-list" id="historyList"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentUser = null;
+    const KEY_USERS = 'sammxdelta_users';
+    const KEY_FILES = 'sammxdelta_files';
+    const KEY_HISTORY = 'sammxdelta_history';
+
+    // ===== CHỈ LẤY USER THƯỜNG, KHÔNG LẤY ADMIN =====
+    function getUsers(){
+        const all = JSON.parse(localStorage.getItem(KEY_USERS)||'{}');
+        // Lọc bỏ tài khoản admin để index không bao giờ thấy
+        const filtered = {};
+        Object.keys(all).forEach(k=>{
+            if(all[k].role !== 'admin') filtered[k] = all[k];
+        });
+        return filtered;
+    }
+    function getUsersAll(){ return JSON.parse(localStorage.getItem(KEY_USERS)||'{}'); }
+    function saveUsers(u){ localStorage.setItem(KEY_USERS, JSON.stringify(u)); }
+    function getFiles(){
+        const f = localStorage.getItem(KEY_FILES);
+        if(!f){ localStorage.setItem(KEY_FILES,'[]'); return []; }
+        return JSON.parse(f);
+    }
+    function getHistory(username){
+        const all = JSON.parse(localStorage.getItem(KEY_HISTORY)||'{}');
+        return all[username]||[];
+    }
+    function saveHistory(username, history){
+        const all = JSON.parse(localStorage.getItem(KEY_HISTORY)||'{}');
+        all[username] = history;
+        localStorage.setItem(KEY_HISTORY, JSON.stringify(all));
+    }
+    function touchLogin(username){
+        const all = getUsersAll();
+        if(all[username]){ all[username].lastSeen = new Date().toISOString(); saveUsers(all); }
+    }
+
+    function showToast(msg){
+        const old = document.querySelector('.toast'); if(old) old.remove();
+        const t = document.createElement('div');
+        t.className='toast'; t.innerHTML='<span>✓</span> '+msg;
+        document.body.appendChild(t); setTimeout(()=>t.remove(),2500);
+    }
+    function toggleAuth(mode){
+        document.getElementById('loginError').textContent='';
+        document.getElementById('regError').textContent='';
+        document.getElementById('loginForm').classList.toggle('hidden', mode!=='login');
+        document.getElementById('registerForm').classList.toggle('hidden', mode!=='register');
+    }
+    function openLightbox(src){
+        if(!src) return;
+        const lb = document.createElement('div');
+        lb.className='lightbox';
+        lb.onclick = (e)=>{ if(e.target===lb||e.target.classList.contains('lightbox-close')) lb.remove(); };
+        lb.innerHTML = `<button class="lightbox-close">✕</button><img src="${src}" alt="preview">`;
+        document.body.appendChild(lb);
+    }
+    function openAvatar(){ if(currentUser && currentUser.avatar) openLightbox(currentUser.avatar); }
+
+    // ===== AUTH (CHỈ USER) =====
+    function handleLogin(){
+        const user = document.getElementById('loginUser').value.trim();
+        const pass = document.getElementById('loginPass').value;
+        const err = document.getElementById('loginError');
+        if(!user||!pass){ err.textContent='Vui lòng nhập đầy đủ thông tin!'; return; }
+        const users = getUsers();
+        if(!users[user]||users[user].password!==pass){ err.textContent='Sai tên đăng nhập hoặc mật khẩu!'; return; }
+        err.textContent='';
+        touchLogin(user);
+        currentUser = { username:user, display:users[user].display||user, avatar:users[user].avatar||'', joined:users[user].joined };
+        enterApp();
+    }
+    function handleRegister(){
+        const user = document.getElementById('regUser').value.trim();
+        const display = document.getElementById('regDisplay').value.trim();
+        const pass = document.getElementById('regPass').value;
+        const pass2 = document.getElementById('regPass2').value;
+        const err = document.getElementById('regError');
+        if(!user||!pass||!pass2){ err.textContent='Vui lòng nhập đầy đủ thông tin!'; return; }
+        if(user.length<3){ err.textContent='Tên đăng nhập phải có ít nhất 3 ký tự!'; return; }
+        if(user.toLowerCase()==='admin'){ err.textContent='Tên này bị cấm sử dụng!'; return; }
+        if(pass.length<4){ err.textContent='Mật khẩu phải có ít nhất 4 ký tự!'; return; }
+        if(pass!==pass2){ err.textContent='Mật khẩu xác nhận không khớp!'; return; }
+        const all = getUsersAll();
+        if(all[user]){ err.textContent='Tên đăng nhập đã tồn tại!'; return; }
+        all[user] = { password:pass, display:display||user, avatar:'', role:'user', joined:new Date().toLocaleDateString('vi-VN'), lastSeen:new Date().toISOString() };
+        saveUsers(all);
+        showToast('Đăng ký thành công!');
+        toggleAuth('login');
+        document.getElementById('loginUser').value=user;
+        document.getElementById('regUser').value=''; document.getElementById('regDisplay').value='';
+        document.getElementById('regPass').value=''; document.getElementById('regPass2').value='';
+    }
+    function handleLogout(){
+        currentUser=null;
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('authScreen').classList.remove('hidden');
+        document.getElementById('loginUser').value=''; document.getElementById('loginPass').value='';
+        switchPage('home');
+    }
+    function enterApp(){
+        document.getElementById('authScreen').classList.add('hidden');
+        document.getElementById('mainApp').classList.remove('hidden');
+        renderFiles(); renderAccount(); renderHistory();
+        switchPage('home');
+    }
+    function switchPage(page){
+        document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+        document.getElementById('page-'+page).classList.remove('hidden');
+        document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active', n.dataset.page===page));
+        if(page==='account') renderAccount();
+        if(page==='history') renderHistory();
+    }
+
+    function renderFiles(){
+        const list = document.getElementById('fileList');
+        const files = getFiles();
+        list.innerHTML='';
+        if(files.length===0){
+            list.innerHTML='<div class="empty-msg"><span class="emoji">📭</span>Chưa có file nào.<br>Vui lòng chờ Admin tạo file!</div>';
+            return;
+        }
+        files.forEach(f=>{
+            const card = document.createElement('div');
+            card.className='file-card';
+            const thumb = f.image
+                ? `<img src="${f.image}" alt="" onclick="event.stopPropagation();openLightbox('${f.image}')">`
+                : '📦';
+            card.innerHTML = `
+                <div class="file-thumb">${thumb}</div>
+                <div class="file-info">
+                    <h3>${f.name}</h3>
+                    <p>${f.desc||'Không có mô tả'}</p>
+                    <div class="file-size">📦 ${f.size||'N/A'}</div>
+                </div>
+                <button class="btn-download" onclick="downloadFile(${f.id})">Tải</button>`;
+            list.appendChild(card);
+        });
+    }
+    function downloadFile(fileId){
+        if(!currentUser) return;
+        const files = getFiles();
+        const file = files.find(f=>f.id===fileId);
+        if(!file) return;
+        if(file.link && file.link.startsWith('http')){ window.open(file.link,'_blank'); }
+        else {
+            const content = `SHOP SAMM X DELTA\nFile: ${file.name}\nMô tả: ${file.desc}\nKích thước: ${file.size}\nNgười tải: ${currentUser.username}\nThời gian: ${new Date().toLocaleString('vi-VN')}`;
+            const blob = new Blob([content],{type:'text/plain'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href=url; a.download=file.name+'.txt';
+            document.body.appendChild(a); a.click();
+            document.body.removeChild(a); URL.revokeObjectURL(url);
+        }
+        const history = getHistory(currentUser.username);
+        history.unshift({ fileId:file.id, name:file.name, time:new Date().toLocaleString('vi-VN'), status:'Thành công' });
+        saveHistory(currentUser.username, history);
+        renderHistory();
+        showToast('Đã tải: '+file.name);
+    }
+
+    function renderAccount(){
+        if(!currentUser) return;
+        const users = getUsers();
+        const u = users[currentUser.username];
+        const history = getHistory(currentUser.username);
+        const avatarBox = document.getElementById('avatarBox');
+        avatarBox.innerHTML = currentUser.avatar
+            ? `<img src="${currentUser.avatar}" alt="">`
+            : currentUser.username.charAt(0).toUpperCase();
+        document.getElementById('accDisplay').textContent = currentUser.display||currentUser.username;
+        document.getElementById('accName').textContent = currentUser.username;
+        document.getElementById('accJoined').textContent = u?u.joined:currentUser.joined;
+        document.getElementById('accDownloads').textContent = history.length;
+    }
+
+    function renderHistory(){
+        if(!currentUser) return;
+        const history = getHistory(currentUser.username);
+        const list = document.getElementById('historyList');
+        list.innerHTML='';
+        if(history.length===0){
+            list.innerHTML='<div class="empty-msg"><span class="emoji">📜</span>Chưa có lịch sử tải file nào.</div>';
+            return;
+        }
+        history.forEach(h=>{
+            const item = document.createElement('div');
+            item.className='history-item';
+            item.innerHTML = `
+                <div><div class="h-name">${h.name}</div><div class="h-time">${h.time}</div></div>
+                <div class="h-status">✔ ${h.status}</div>`;
+            list.appendChild(item);
+        });
+    }
+</script>
+</body>
+</html>
