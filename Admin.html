@@ -25,7 +25,8 @@
             radial-gradient(circle at 20% 85%, rgba(255,77,77,0.35), transparent 45%),
             radial-gradient(circle at 80% 85%, rgba(255,26,26,0.3), transparent 45%),
             linear-gradient(135deg,#0a0000,#1f0000,#0a0000);
-        animation:aurora 18s ease-in-out infinite alternate;filter:blur(45px);
+        animation:aurora 18s ease-in-out infinite alternate;
+        filter:blur(45px);
     }
     @keyframes aurora{0%{transform:scale(1) rotate(0deg);}100%{transform:scale(1.25) rotate(-6deg);}}
     body::after{
@@ -53,9 +54,18 @@
     .app-container::-webkit-scrollbar-thumb{background:linear-gradient(var(--red1),var(--gold));border-radius:5px;}
     .hidden{display:none!important;}
 
+    /* LOGO với avatar SAMM X MODZ */
     .logo{text-align:center;margin-bottom:20px;}
-    .logo-icon{font-size:42px;margin-bottom:8px;display:inline-block;filter:drop-shadow(0 0 25px rgba(255,26,26,0.9));animation:iconFloat 3s ease-in-out infinite;}
-    @keyframes iconFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-6px) scale(1.1) rotate(5deg);}}
+    .logo-avatar{
+        width:64px;height:64px;border-radius:50%;
+        margin:0 auto 10px;overflow:hidden;
+        border:2px solid var(--red1);
+        box-shadow:0 0 25px rgba(255,26,26,0.8);
+        animation:iconFloat 3s ease-in-out infinite;
+        display:block;
+    }
+    .logo-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+    @keyframes iconFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-6px) scale(1.08) rotate(3deg);}}
     .logo h1{
         font-size:25px;
         background:linear-gradient(90deg,var(--red1),var(--gold),var(--red2),var(--red1));
@@ -254,7 +264,7 @@
     <!-- LOGIN ADMIN -->
     <div id="loginScreen">
         <div class="logo">
-            <div class="logo-icon">⚙️</div>
+            <div class="logo-avatar"><img src="https://files.catbox.moe/7c46nd.png" alt="logo"></div>
             <h1>ADMIN PANEL</h1>
             <p>✦ SHOP SAMM X DELTA - Quản trị ✦</p>
         </div>
@@ -358,6 +368,7 @@
         document.body.appendChild(lb);
     }
 
+    // ===== LOGIN =====
     function handleLogin(){
         const user = document.getElementById('loginUser').value.trim();
         const pass = document.getElementById('loginPass').value;
@@ -405,7 +416,7 @@
         reader.readAsDataURL(file);
     }
 
-    // ===== TẠO FILE - HIỆN NGAY KHÔNG CẦN TAB =====
+    // ===== TẠO FILE - HIỆN NGAY =====
     function createFile(){
         const name = document.getElementById('adFileTitle').value.trim();
         const desc = document.getElementById('adFileDesc').value.trim();
@@ -418,7 +429,6 @@
         const files = getFiles();
         files.unshift({ id:Date.now(), name, desc, size:size||'N/A', link, image });
         saveFiles(files);
-        // Reset form
         document.getElementById('adFileTitle').value='';
         document.getElementById('adFileDesc').value='';
         document.getElementById('adFileSize').value='';
@@ -428,7 +438,6 @@
         document.getElementById('adFilePreview').innerHTML='🖼️';
         pendingFileImage=null;
         showToast('✅ Đã tạo file: '+name);
-        // CẬP NHẬT NGAY danh sách file (không cần chuyển tab)
         renderAdminFiles();
     }
     function renderAdminFiles(){
@@ -460,6 +469,8 @@
         showToast('Đã xóa file!');
         renderAdminFiles();
     }
+
+    // ===== USERS =====
     function renderUsers(){
         const users = getUsers();
         const list = document.getElementById('userList');
@@ -503,10 +514,24 @@
         });
     }
 
-    // Tự động cập nhật danh sách user mỗi 3 giây
-    setInterval(()=>{
-        if(currentAdmin) renderUsers();
-    }, 3000);
+    // ===== CẬP NHẬT KHI localStorage THAY ĐỔI (KHÔNG LAG) =====
+    // Debounce để tránh render liên tục khi có nhiều thay đổi cùng lúc
+    let debounceTimer = null;
+    function debouncedUpdate(key){
+        if(debounceTimer) clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(()=>{
+            if(!currentAdmin) return;
+            if(key === KEY_USERS) renderUsers();
+            if(key === KEY_FILES) renderAdminFiles();
+        }, 150);
+    }
+
+    window.addEventListener('storage', function(e){
+        if(!currentAdmin) return;
+        if(e.key === KEY_USERS || e.key === KEY_FILES){
+            debouncedUpdate(e.key);
+        }
+    });
 </script>
 </body>
 </html>
