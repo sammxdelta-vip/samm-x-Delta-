@@ -8,11 +8,8 @@
     *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif;}
     :root{
         --red1:#ff1a1a; --red2:#ff4d4d; --red3:#c40000;
-        --dark1:#0a0000; --dark2:#150000; --dark3:#1f0000;
-        --gold:#ffd200; --cyan:#00e5ff;
-        --glass:rgba(255,26,26,0.06);
+        --gold:#ffd200; --cyan:#00e5ff; --green:#00ffa3;
         --border:rgba(255,26,26,0.25);
-        --glow:rgba(255,26,26,0.5);
     }
     html,body{height:100%;}
     body{
@@ -20,7 +17,6 @@
         display:flex;justify-content:center;align-items:center;
         padding:16px;overflow-x:hidden;position:relative;
     }
-    /* Nền đỏ aurora */
     body::before{
         content:'';position:fixed;inset:-20%;z-index:-2;
         background:
@@ -33,7 +29,6 @@
         filter:blur(45px);
     }
     @keyframes aurora{0%{transform:scale(1) rotate(0deg);}100%{transform:scale(1.25) rotate(6deg);}}
-    /* Sao đỏ */
     body::after{
         content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
         background-image:
@@ -61,14 +56,18 @@
     .app-container::-webkit-scrollbar-thumb{background:linear-gradient(var(--red1),var(--gold));border-radius:5px;}
     .hidden{display:none!important;}
 
-    /* LOGO */
+    /* ===== LOGO ===== */
     .logo{text-align:center;margin-bottom:22px;}
-    .logo-icon{
-        font-size:44px;margin-bottom:8px;display:inline-block;
-        filter:drop-shadow(0 0 25px rgba(255,26,26,0.9));
+    .logo-avatar{
+        width:64px;height:64px;border-radius:50%;
+        margin:0 auto 10px;overflow:hidden;
+        border:2px solid var(--red1);
+        box-shadow:0 0 25px rgba(255,26,26,0.8);
         animation:iconFloat 3s ease-in-out infinite;
+        display:block;
     }
-    @keyframes iconFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-6px) scale(1.1) rotate(-5deg);}}
+    .logo-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+    @keyframes iconFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-6px) scale(1.08) rotate(-3deg);}}
     .logo h1{
         font-size:26px;
         background:linear-gradient(90deg,var(--red1),var(--gold),var(--red2),var(--red1));
@@ -79,7 +78,6 @@
     @keyframes shine{to{background-position:300% center;}}
     .logo p{font-size:12px;color:#b08888;margin-top:6px;letter-spacing:0.8px;}
 
-    /* FORM */
     .form-group{margin-bottom:15px;}
     .form-group label{display:block;font-size:12.5px;color:#c9a0a0;margin-bottom:7px;font-weight:700;}
     .form-group input{
@@ -118,7 +116,6 @@
     .switch-form a{color:var(--red2);cursor:pointer;font-weight:800;text-decoration:none;}
     .switch-form a:hover{text-decoration:underline;}
 
-    /* NAV */
     .nav-bar{
         display:flex;justify-content:space-around;
         background:rgba(255,26,26,0.05);border-radius:20px;padding:7px;margin-bottom:22px;
@@ -139,7 +136,7 @@
     .page{animation:fadeUp .4s cubic-bezier(.34,1.56,.64,1);}
     @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
 
-    /* ===== ABOUT / GIỚI THIỆU APP ===== */
+    /* ===== ABOUT ===== */
     .about-box{
         background:linear-gradient(145deg,rgba(255,26,26,0.12),rgba(255,26,26,0.03));
         border:1px solid rgba(255,26,26,0.35);
@@ -156,9 +153,7 @@
         font-size:15px;margin-bottom:8px;color:var(--red2);font-weight:900;
         display:flex;align-items:center;gap:8px;position:relative;
     }
-    .about-box p{
-        font-size:12.5px;color:#d4a8a8;line-height:1.6;position:relative;
-    }
+    .about-box p{font-size:12.5px;color:#d4a8a8;line-height:1.6;position:relative;}
     .about-box .tag{
         display:inline-block;background:rgba(255,26,26,0.15);
         color:var(--red2);padding:3px 10px;border-radius:20px;
@@ -166,18 +161,14 @@
         border:1px solid rgba(255,26,26,0.3);position:relative;
     }
 
-    /* ===== LAYOUT 2 CỘT: LỊCH SỬ + TÀI KHOẢN SAMM X MODZ ===== */
-    .two-col{
-        display:grid;grid-template-columns:1fr 1fr;gap:16px;
-        align-items:start;
-    }
+    /* ===== 2 CỘT ===== */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
     @media(max-width:640px){ .two-col{grid-template-columns:1fr;} }
 
     .col-box{
         background:rgba(255,26,26,0.04);
         border:1px solid var(--border);
-        border-radius:20px;padding:16px;
-        min-height:200px;
+        border-radius:20px;padding:16px;min-height:200px;
     }
     .col-title{
         font-size:14px;font-weight:900;margin-bottom:14px;
@@ -186,9 +177,7 @@
     }
 
     /* Tài khoản SAMM X MODZ */
-    .modz-card{
-        text-align:center;padding:6px 0;
-    }
+    .modz-card{text-align:center;padding:6px 0;}
     .modz-avatar{
         width:96px;height:96px;border-radius:50%;
         margin:0 auto 14px;overflow:hidden;
@@ -207,12 +196,8 @@
         background:linear-gradient(90deg,var(--red1),var(--gold));
         -webkit-background-clip:text;-webkit-text-fill-color:transparent;
     }
-    .modz-role{
-        font-size:11px;color:#b08888;margin-bottom:12px;
-    }
-    .modz-info{
-        display:flex;flex-direction:column;gap:7px;text-align:left;
-    }
+    .modz-role{font-size:11px;color:#b08888;margin-bottom:12px;}
+    .modz-info{display:flex;flex-direction:column;gap:7px;text-align:left;}
     .modz-info-row{
         display:flex;justify-content:space-between;align-items:center;
         font-size:11.5px;padding:8px 11px;
@@ -267,7 +252,7 @@
     .btn-download:hover{transform:scale(1.08);box-shadow:0 8px 24px rgba(255,26,26,0.8);}
     .btn-download:active{transform:scale(0.96);}
 
-    /* Account page (user hiện tại) */
+    /* Account */
     .avatar{
         width:100px;height:100px;border-radius:50%;
         background:linear-gradient(135deg,var(--red1),var(--red3));
@@ -350,7 +335,7 @@
     <!-- AUTH -->
     <div id="authScreen">
         <div class="logo">
-            <div class="logo-icon">🔥</div>
+            <div class="logo-avatar"><img src="https://files.catbox.moe/7c46nd.png" alt="logo"></div>
             <h1>SHOP SAMM X DELTA</h1>
             <p>✦ Nền tảng tải file cao cấp ✦</p>
         </div>
@@ -377,7 +362,7 @@
     <!-- MAIN -->
     <div id="mainApp" class="hidden">
         <div class="logo" style="margin-bottom:14px;">
-            <div class="logo-icon" style="font-size:34px;">🔥</div>
+            <div class="logo-avatar" style="width:48px;height:48px;"><img src="https://files.catbox.moe/7c46nd.png" alt="logo"></div>
             <h1>SHOP SAMM X DELTA</h1>
         </div>
 
@@ -389,7 +374,6 @@
 
         <!-- HOME -->
         <div id="page-home" class="page">
-            <!-- Giới thiệu app -->
             <div class="about-box">
                 <h3>🔥 Giới thiệu SHOP SAMM X DELTA</h3>
                 <p>Chào mừng bạn đến với <b>SHOP SAMM X DELTA</b> — nền tảng chia sẻ file, tool, mod và tài nguyên cao cấp hàng đầu. Tất cả file đều được kiểm duyệt bởi đội ngũ Admin, đảm bảo an toàn, chất lượng và cập nhật liên tục.</p>
@@ -418,18 +402,16 @@
             <button class="btn btn-secondary" style="margin-top:20px;" onclick="handleLogout()">🚪 Đăng xuất</button>
         </div>
 
-        <!-- HISTORY - LAYOUT 2 CỘT: LỊCH SỬ + SAMM X MODZ -->
+        <!-- HISTORY + SAMM X MODZ -->
         <div id="page-history" class="page hidden">
             <h2 style="font-size:16px;margin-bottom:14px;color:var(--red2);">📜 Lịch sử & Tài khoản</h2>
 
             <div class="two-col">
-                <!-- Cột trái: lịch sử tải file -->
                 <div class="col-box">
                     <div class="col-title">📜 Lịch sử tải file</div>
                     <div class="history-list" id="historyList"></div>
                 </div>
 
-                <!-- Cột phải: tài khoản SAMM X MODZ -->
                 <div class="col-box">
                     <div class="col-title">👑 Tài khoản SAMM X MODZ</div>
                     <div class="modz-card">
@@ -507,7 +489,6 @@
     }
     function openAvatar(){ if(currentUser && currentUser.avatar) openLightbox(currentUser.avatar); }
 
-    // ===== AUTH =====
     function handleLogin(){
         const user = document.getElementById('loginUser').value.trim();
         const pass = document.getElementById('loginPass').value;
@@ -562,7 +543,6 @@
         if(page==='history') renderHistory();
     }
 
-    // ===== RENDER FILE (HIỆN NGAY, KHÔNG CẦN TAB) =====
     function renderFiles(){
         const list = document.getElementById('fileList');
         const files = getFiles();
@@ -571,7 +551,6 @@
             list.innerHTML='<div class="empty-msg"><span class="emoji">📭</span>Chưa có file nào.<br>Vui lòng chờ Admin tạo file!</div>';
             return;
         }
-        // Sắp xếp file mới nhất lên đầu
         files.sort((a,b)=> (b.id||0) - (a.id||0));
         files.forEach(f=>{
             const card = document.createElement('div');
@@ -647,10 +626,13 @@
         });
     }
 
-    // Tự động cập nhật file mỗi 2 giây (để thấy file mới ngay khi admin tạo)
-    setInterval(()=>{
-        if(currentUser) renderFiles();
-    }, 2000);
+    // Cập nhật khi localStorage thay đổi (không lag)
+    window.addEventListener('storage', function(e){
+        if(!currentUser) return;
+        if(e.key === KEY_FILES) renderFiles();
+        if(e.key === KEY_HISTORY) renderHistory();
+        if(e.key === KEY_USERS) renderAccount();
+    });
 </script>
 </body>
 </html>
