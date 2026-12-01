@@ -11,7 +11,6 @@
     .app-container{width:100%;max-width:760px;background:linear-gradient(160deg,rgba(45,0,0,0.8),rgba(20,0,0,0.9));border-radius:24px;padding:16px;border:1px solid rgba(255,26,26,0.3);min-height:600px;max-height:96vh;overflow-y:auto;}
     .hidden{display:none!important;}
 
-    /* LOGIN */
     .admin-login{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:520px;text-align:center;}
     .admin-icon{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--r1));display:flex;justify-content:center;align-items:center;font-size:46px;margin-bottom:20px;box-shadow:0 0 40px rgba(255,210,0,0.6);}
     .admin-title{font-size:22px;font-weight:900;margin-bottom:8px;color:var(--gold);}
@@ -28,7 +27,6 @@
     .btn-danger{background:linear-gradient(135deg,#ff1a1a,#8a0000);color:#fff;}
     .error-msg{color:#ff4d4d;font-size:12px;margin-top:5px;min-height:16px;}
 
-    /* HEADER & NAV */
     .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(255,210,0,0.3);}
     .admin-header h1{font-size:16px;color:var(--gold);}
     .logout-btn{background:rgba(255,26,26,0.15);border:1px solid var(--border);color:#fff;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;}
@@ -37,7 +35,6 @@
     .nav-item{padding:10px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;color:#d0a0a0;text-align:center;}
     .nav-item.active{background:linear-gradient(135deg,var(--gold),var(--r1));color:#1a0505;}
 
-    /* FILE LIST */
     .admin-file-list{display:flex;flex-direction:column;gap:10px;}
     .admin-file-card{background:rgba(255,26,26,0.06);border:1px solid var(--border);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;}
     .admin-file-thumb{width:60px;height:80px;border-radius:10px;overflow:hidden;flex-shrink:0;background:#0a0505;display:flex;justify-content:center;align-items:center;}
@@ -54,7 +51,6 @@
 <body>
 
 <div class="app-container">
-    <!-- ĐĂNG NHẬP ADMIN -->
     <div id="adminLogin">
         <div class="admin-login">
             <div class="admin-icon">👑</div>
@@ -67,7 +63,6 @@
         </div>
     </div>
 
-    <!-- ADMIN MAIN -->
     <div id="adminMain" class="hidden">
         <div class="admin-header">
             <h1>QUẢN TRỊ VIÊN</h1>
@@ -80,7 +75,6 @@
             <div class="nav-item" data-page="users" onclick="switchPage('users')">👥 Người Dùng</div>
         </div>
 
-        <!-- PAGE: FILES -->
         <div id="page-files" class="page">
             <h2 style="font-size:15px;color:var(--gold);margin-bottom:12px;">📦 Danh Sách File Trên Server</h2>
             <div class="admin-file-list" id="adminFileList">
@@ -88,7 +82,6 @@
             </div>
         </div>
 
-        <!-- PAGE: ADD FILE -->
         <div id="page-addfile" class="page hidden">
             <h2 style="font-size:15px;color:var(--gold);margin-bottom:12px;" id="formTitle">➕ Thêm File Mới</h2>
             <div class="form-box">
@@ -102,7 +95,6 @@
             </div>
         </div>
 
-        <!-- PAGE: USERS -->
         <div id="page-users" class="page hidden">
             <h2 style="font-size:15px;color:var(--gold);margin-bottom:12px;">👥 Danh Sách Người Dùng</h2>
             <div id="adminUserList">
@@ -112,19 +104,20 @@
     </div>
 </div>
 
-<!-- THƯ VIỆN FIREBASE -->
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 
 <script>
+    // CẤU HÌNH FIREBASE MỚI NHẤT CỦA BẠN
     const firebaseConfig = {
         apiKey: "AIzaSyDJvnVSF6Ga9QuqiI8G3IrNUINt--D9XnQ",
         authDomain: "samm-x-delta.firebaseapp.com",
+        databaseURL: "https://samm-x-delta-default-rtdb.asia-southeast1.firebasedatabase.app",
         projectId: "samm-x-delta",
         storageBucket: "samm-x-delta.firebasestorage.app",
         messagingSenderId: "767258335464",
-        appId: "1:767258335464:web:e7d793586602247098515d",
-        measurementId: "G-PCXD1MPZNW"
+        appId: "1:767258335464:web:ca9792f962201b5b98515d",
+        measurementId: "G-W99TSMVX43"
     };
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
@@ -157,7 +150,6 @@
         if(page === 'users') renderUsers();
     }
 
-    // TẢI FILE LÊN FIREBASE
     function saveFile(){
         const name = document.getElementById('fileInputName').value.trim();
         const desc = document.getElementById('fileInputDesc').value.trim();
@@ -208,7 +200,6 @@
         document.getElementById('fileInputLink').value = '';
     }
 
-    // RENDER FILES
     function renderFiles(){
         const list = document.getElementById('adminFileList');
         db.collection("files").orderBy("id", "desc").onSnapshot((snapshot) => {
@@ -234,7 +225,6 @@
         });
     }
 
-    // RENDER USERS
     function renderUsers(){
         const list = document.getElementById('adminUserList');
         db.collection("users").get().then((snapshot) => {
