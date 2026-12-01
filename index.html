@@ -237,7 +237,7 @@
             <div class="form-group"><label>Tên đăng nhập</label><input type="text" id="loginUser" placeholder="Nhập tên đăng nhập..."></div>
             <div class="form-group"><label>Mật khẩu</label><input type="password" id="loginPass" placeholder="Nhập mật khẩu..."></div>
             <div class="error-msg" id="loginError"></div>
-            <button class="btn btn-primary" onclick="handleLogin()">🔓 ĐĂNG NHẬP</button>
+            <button class="btn btn-primary" onclick="handleLogin()" id="btnLogin">🔓 ĐĂNG NHẬP</button>
             <div class="switch-form">Chưa có tài khoản? <a onclick="toggleAuth('register')">Đăng ký ngay</a></div>
         </div>
         <div id="registerForm" class="hidden">
@@ -246,7 +246,7 @@
             <div class="form-group"><label>Mật khẩu</label><input type="password" id="regPass" placeholder="Tạo mật khẩu..."></div>
             <div class="form-group"><label>Xác nhận mật khẩu</label><input type="password" id="regPass2" placeholder="Nhập lại mật khẩu..."></div>
             <div class="error-msg" id="regError"></div>
-            <button class="btn btn-primary" onclick="handleRegister()">✨ ĐĂNG KÝ</button>
+            <button class="btn btn-primary" onclick="handleRegister()" id="btnReg">✨ ĐĂNG KÝ</button>
             <div class="switch-form">Đã có tài khoản? <a onclick="toggleAuth('login')">Đăng nhập</a></div>
         </div>
     </div>
@@ -349,6 +349,11 @@
     </div>
 </div>
 
+<!-- 1. TẢI THƯ VIỆN FIREBASE TRƯỚC -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<!-- 2. CODE XỬ LÝ SAU -->
 <script>
     // CẤU HÌNH FIREBASE CỦA BẠN
     const firebaseConfig = {
@@ -365,8 +370,6 @@
 
     let currentUser = null;
     let globalFiles = []; 
-    const KEY_USERS = 'sammxdelta_users';
-    const KEY_HISTORY = 'sammxdelta_history';
 
     // NHẠC
     const bgMusic = document.getElementById('bgMusic');
@@ -463,74 +466,77 @@
             }
             renderFiles();
         }, (error) => {
+            console.error("Lỗi Firebase:", error);
             list.innerHTML = '<div class="empty-msg"><span class="emoji">⚠️</span>Lỗi kết nối máy chủ!<br>Vui lòng kiểm tra lại cài đặt Firebase.</div>';
         });
     }
 
-    // HELPERS
-    function getUsers(){ return JSON.parse(localStorage.getItem(KEY_USERS)||'{}'); }
-    function saveUsers(u){ localStorage.setItem(KEY_USERS, JSON.stringify(u)); }
-    function getHistory(username){
-        const all = JSON.parse(localStorage.getItem(KEY_HISTORY)||'{}');
-        return all[username]||[];
-    }
-    function saveHistory(username, history){
-        const all = JSON.parse(localStorage.getItem(KEY_HISTORY)||'{}');
-        all[username] = history;
-        localStorage.setItem(KEY_HISTORY, JSON.stringify(all));
-    }
-    
-    function showToast(msg){
-        const old = document.querySelector('.toast'); if(old) old.remove();
-        const t = document.createElement('div');
-        t.className='toast'; t.innerHTML='<span>✓</span> '+msg;
-        document.body.appendChild(t); setTimeout(()=>t.remove(),2200);
-    }
-    function toggleAuth(mode){
-        document.getElementById('loginError').textContent='';
-        document.getElementById('regError').textContent='';
-        document.getElementById('loginForm').classList.toggle('hidden', mode!=='login');
-        document.getElementById('registerForm').classList.toggle('hidden', mode!=='register');
-    }
-    function openLightbox(src){
-        if(!src) return;
-        const lb = document.createElement('div');
-        lb.className='lightbox';
-        lb.onclick = (e)=>{ if(e.target===lb||e.target.classList.contains('lightbox-close')) lb.remove(); };
-        lb.innerHTML = `<button class="lightbox-close">✕</button><img src="${src}" alt="preview">`;
-        document.body.appendChild(lb);
-    }
-    function openAvatar(){ if(currentUser && currentUser.avatar) openLightbox(currentUser.avatar); }
-
-    // AUTH
+    // AUTH (CHUYỂN LÊN FIREBASE)
     function handleLogin(){
         const user = document.getElementById('loginUser').value.trim();
         const pass = document.getElementById('loginPass').value;
         const err = document.getElementById('loginError');
+        const btn = document.getElementById('btnLogin');
+        
         if(!user||!pass){ err.textContent='Vui lòng nhập đầy đủ thông tin!'; return; }
-        const users = getUsers();
-        if(!users[user]||users[user].password!==pass){ err.textContent='Sai tên đăng nhập hoặc mật khẩu!'; return; }
-        err.textContent='';
-        currentUser = { username:user, display:users[user].display||user, avatar:users[user].avatar||'', joined:users[user].joined };
-        runVerification(()=>{ enterApp(); });
+        
+        btn.textContent = 'Đang đăng nhập...'; btn.disabled = true;
+
+        db.collection("users").doc(user).get().then((doc) => {
+            btn.textContent = '🔓 ĐĂNG NHẬP'; btn.disabled = false;
+            if (!doc.exists) {
+                err.textContent='Sai tên đăng nhập hoặc mật khẩu!'; return;
+            }
+            const data = doc.data();
+            if(data.password !== pass) {
+                err.textContent='Sai tên đăng nhập hoặc mật khẩu!'; return;
+            }
+            err.textContent='';
+            currentUser = { username:user, display:data.display||user, avatar:data.avatar||'', joined:data.joined };
+            runVerification(()=>{ enterApp(); });
+        }).catch((error) => {
+            btn.textContent = '🔓 ĐĂNG NHẬP'; btn.disabled = false;
+            err.textContent='Lỗi kết nối máy chủ!';
+        });
     }
+
     function handleRegister(){
         const user = document.getElementById('regUser').value.trim();
         const display = document.getElementById('regDisplay').value.trim();
         const pass = document.getElementById('regPass').value;
         const pass2 = document.getElementById('regPass2').value;
         const err = document.getElementById('regError');
+        const btn = document.getElementById('btnReg');
+
         if(!user||!pass||!pass2){ err.textContent='Vui lòng nhập đầy đủ thông tin!'; return; }
         if(user.length<3){ err.textContent='Tên đăng nhập phải có ít nhất 3 ký tự!'; return; }
         if(pass.length<4){ err.textContent='Mật khẩu phải có ít nhất 4 ký tự!'; return; }
         if(pass!==pass2){ err.textContent='Mật khẩu xác nhận không khớp!'; return; }
-        const users = getUsers();
-        if(users[user]){ err.textContent='Tên đăng nhập đã tồn tại!'; return; }
-        users[user] = { password:pass, display:display||user, avatar:'', joined:new Date().toLocaleDateString('vi-VN') };
-        saveUsers(users);
-        showToast('Đăng ký thành công!');
-        toggleAuth('login');
+
+        btn.textContent = 'Đang xử lý...'; btn.disabled = true;
+
+        db.collection("users").doc(user).get().then((doc) => {
+            if (doc.exists) {
+                btn.textContent = '✨ ĐĂNG KÝ'; btn.disabled = false;
+                err.textContent='Tên đăng nhập đã tồn tại!'; return;
+            }
+            const newUser = { 
+                password: pass, 
+                display: display || user, 
+                avatar: '', 
+                joined: new Date().toLocaleDateString('vi-VN') 
+            };
+            return db.collection("users").doc(user).set(newUser);
+        }).then(() => {
+            btn.textContent = '✨ ĐĂNG KÝ'; btn.disabled = false;
+            showToast('Đăng ký thành công!');
+            toggleAuth('login');
+        }).catch((error) => {
+            btn.textContent = '✨ ĐĂNG KÝ'; btn.disabled = false;
+            err.textContent='Lỗi kết nối máy chủ!';
+        });
     }
+
     function handleLogout(){
         currentUser=null;
         document.getElementById('mainApp').classList.add('hidden');
@@ -538,14 +544,18 @@
         document.getElementById('loginUser').value=''; document.getElementById('loginPass').value='';
         switchPage('home');
     }
+    
     function enterApp(){
         document.getElementById('authScreen').classList.add('hidden');
         document.getElementById('verifyScreen').classList.add('hidden');
         document.getElementById('mainApp').classList.remove('hidden');
         loadFilesFromServer();
-        renderAccount(); renderHistory(); initChat();
+        renderAccount(); 
+        renderHistory(); 
+        initChat();
         switchPage('home');
     }
+    
     function switchPage(page){
         document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
         document.getElementById('page-'+page).classList.remove('hidden');
@@ -590,6 +600,7 @@
         list.appendChild(frag);
     }
 
+    // TẢI FILE & LƯU LỊCH SỬ LÊN FIREBASE
     function downloadFile(fileId){
         if(!currentUser) return;
         const file = globalFiles.find(f=>f.id===fileId);
@@ -602,44 +613,84 @@
             return;
         }
         
-        const history = getHistory(currentUser.username);
-        history.unshift({ fileId:file.id, name:file.name, time:new Date().toLocaleString('vi-VN'), status:'Thành công' });
-        saveHistory(currentUser.username, history);
-        renderHistory();
+        // Lưu lịch sử lên Firestore
+        db.collection("users").doc(currentUser.username).collection("history").add({
+            fileId: file.id,
+            name: file.name,
+            time: new Date().toLocaleString('vi-VN'),
+            timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+            status: 'Thành công'
+        }).then(() => {
+            renderHistory();
+        });
+        
         showToast('Đang chuyển hướng tải file...');
+    }
+
+    // LẤY LỊCH SỬ TỪ FIREBASE
+    function renderHistory(){
+        if(!currentUser) return;
+        const list = document.getElementById('historyList');
+        list.innerHTML = '<div class="empty-msg"><span class="emoji">⏳</span>Đang tải...</div>';
+
+        db.collection("users").doc(currentUser.username).collection("history")
+          .orderBy("timestamp", "desc").get().then((querySnapshot) => {
+            if(querySnapshot.empty) {
+                list.innerHTML='<div class="empty-msg"><span class="emoji">📜</span>Chưa có lịch sử tải file nào.</div>';
+                document.getElementById('accDownloads').textContent = "0";
+                return;
+            }
+            const frag = document.createDocumentFragment();
+            let count = 0;
+            querySnapshot.forEach((doc) => {
+                const h = doc.data();
+                count++;
+                const item = document.createElement('div');
+                item.className='history-item';
+                item.innerHTML = `
+                    <div><div class="h-name">${h.name}</div><div class="h-time">${h.time}</div></div>
+                    <div class="h-status">✔ ${h.status}</div>`;
+                frag.appendChild(item);
+            });
+            list.innerHTML='';
+            list.appendChild(frag);
+            document.getElementById('accDownloads').textContent = count;
+        }).catch(() => {
+            list.innerHTML='<div class="empty-msg"><span class="emoji">⚠️</span>Lỗi tải lịch sử.</div>';
+        });
     }
 
     function renderAccount(){
         if(!currentUser) return;
-        const history = getHistory(currentUser.username);
         const avatarBox = document.getElementById('avatarBox');
         avatarBox.innerHTML = currentUser.avatar ? `<img src="${currentUser.avatar}" alt="">` : currentUser.username.charAt(0).toUpperCase();
         document.getElementById('accDisplay').textContent = currentUser.display||currentUser.username;
         document.getElementById('accName').textContent = currentUser.username;
         document.getElementById('accJoined').textContent = currentUser.joined;
-        document.getElementById('accDownloads').textContent = history.length;
     }
 
-    function renderHistory(){
-        if(!currentUser) return;
-        const history = getHistory(currentUser.username);
-        const list = document.getElementById('historyList');
-        if(history.length===0){
-            list.innerHTML='<div class="empty-msg"><span class="emoji">📜</span>Chưa có lịch sử tải file nào.</div>';
-            return;
-        }
-        const frag = document.createDocumentFragment();
-        history.forEach(h=>{
-            const item = document.createElement('div');
-            item.className='history-item';
-            item.innerHTML = `
-                <div><div class="h-name">${h.name}</div><div class="h-time">${h.time}</div></div>
-                <div class="h-status">✔ ${h.status}</div>`;
-            frag.appendChild(item);
-        });
-        list.innerHTML='';
-        list.appendChild(frag);
+    // CÁC HÀM PHỤ
+    function showToast(msg){
+        const old = document.querySelector('.toast'); if(old) old.remove();
+        const t = document.createElement('div');
+        t.className='toast'; t.innerHTML='<span>✓</span> '+msg;
+        document.body.appendChild(t); setTimeout(()=>t.remove(),2200);
     }
+    function toggleAuth(mode){
+        document.getElementById('loginError').textContent='';
+        document.getElementById('regError').textContent='';
+        document.getElementById('loginForm').classList.toggle('hidden', mode!=='login');
+        document.getElementById('registerForm').classList.toggle('hidden', mode!=='register');
+    }
+    function openLightbox(src){
+        if(!src) return;
+        const lb = document.createElement('div');
+        lb.className='lightbox';
+        lb.onclick = (e)=>{ if(e.target===lb||e.target.classList.contains('lightbox-close')) lb.remove(); };
+        lb.innerHTML = `<button class="lightbox-close">✕</button><img src="${src}" alt="preview">`;
+        document.body.appendChild(lb);
+    }
+    function openAvatar(){ if(currentUser && currentUser.avatar) openLightbox(currentUser.avatar); }
 
     // BOT CHAT
     const ZALO = '84355757211';
@@ -693,8 +744,5 @@
         }
     }
 </script>
-<!-- Thư viện Firebase CDN -->
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 </body>
 </html>
