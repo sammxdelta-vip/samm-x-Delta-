@@ -17,7 +17,6 @@
         display:flex;justify-content:center;align-items:center;
         padding:16px 8px;overflow-x:hidden;position:relative;
     }
-    /* Video nền phủ sáng */
     .bg-video{
         position:fixed;inset:0;z-index:-3;
         width:100%;height:100%;object-fit:cover;
@@ -27,8 +26,6 @@
         position:fixed;inset:0;z-index:-2;
         background:linear-gradient(160deg,rgba(60,0,0,0.6),rgba(20,0,0,0.7),rgba(60,0,0,0.6));
     }
-
-    /* Nút nhạc */
     .music-btn{
         position:fixed;top:16px;right:16px;z-index:999;
         width:46px;height:46px;border-radius:50%;
@@ -52,10 +49,10 @@
     @keyframes wave{0%,100%{transform:scaleY(0.4);}50%{transform:scaleY(1);}}
 
     .app-container{
-        width:100%;max-width:680px; /* Thu hẹp lại một chút cho mobile đẹp hơn */
+        width:100%;max-width:680px;
         background:linear-gradient(160deg,rgba(45,0,0,0.75),rgba(20,0,0,0.85));
         backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-        border-radius:24px;padding:16px; /* Giảm padding cho rộng rãi */
+        border-radius:24px;padding:16px;
         box-shadow:0 20px 60px rgba(0,0,0,0.7),0 0 0 1px rgba(255,26,26,0.2);
         border:1px solid rgba(255,26,26,0.3);
         margin:auto;min-height:600px;max-height:96vh;overflow-y:auto;
@@ -65,347 +62,128 @@
     .hidden{display:none!important;}
 
     /* XÁC THỰC */
-    .verify-screen{
-        display:flex;flex-direction:column;justify-content:center;align-items:center;
-        min-height:500px;padding:20px 0;text-align:center;
-    }
-    .verify-icon{
-        width:100px;height:100px;border-radius:50%;
-        background:linear-gradient(135deg,var(--r1),var(--r3));
-        display:flex;justify-content:center;align-items:center;
-        font-size:46px;margin-bottom:20px;
-        box-shadow:0 0 40px rgba(255,26,26,0.6);
-    }
-    .verify-title{
-        font-size:20px;font-weight:900;margin-bottom:8px;
-        background:linear-gradient(90deg,var(--r1),var(--gold),var(--r2));
-        -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-    }
+    .verify-screen{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:500px;padding:20px 0;text-align:center;}
+    .verify-icon{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--r1),var(--r3));display:flex;justify-content:center;align-items:center;font-size:46px;margin-bottom:20px;box-shadow:0 0 40px rgba(255,26,26,0.6);}
+    .verify-title{font-size:20px;font-weight:900;margin-bottom:8px;background:linear-gradient(90deg,var(--r1),var(--gold),var(--r2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
     .verify-sub{font-size:13px;color:#d0a0a0;margin-bottom:24px;line-height:1.6;max-width:380px;}
     .progress-box{width:100%;max-width:360px;margin-bottom:16px;}
-    .progress-bar{
-        width:100%;height:12px;border-radius:10px;
-        background:rgba(255,26,26,0.15);border:1px solid rgba(255,26,26,0.35);
-        overflow:hidden;
-    }
-    .progress-fill{
-        height:100%;width:0%;
-        background:linear-gradient(90deg,var(--r3),var(--r1),var(--gold));
-        border-radius:10px;transition:width .15s ease;
-        box-shadow:0 0 12px rgba(255,26,26,0.7);
-    }
+    .progress-bar{width:100%;height:12px;border-radius:10px;background:rgba(255,26,26,0.15);border:1px solid rgba(255,26,26,0.35);overflow:hidden;}
+    .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--r3),var(--r1),var(--gold));border-radius:10px;transition:width .15s ease;box-shadow:0 0 12px rgba(255,26,26,0.7);}
     .progress-text{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:#d0a0a0;}
     .progress-percent{font-size:16px;font-weight:900;color:var(--r2);}
     .verify-steps{margin-top:16px;width:100%;max-width:360px;text-align:left;font-size:11.5px;color:#c09090;}
-    .verify-step{
-        padding:8px 12px;margin-bottom:5px;
-        background:rgba(255,26,26,0.08);border-radius:10px;
-        border:1px solid rgba(255,26,26,0.2);
-        display:flex;align-items:center;gap:8px;transition:all .3s;
-    }
+    .verify-step{padding:8px 12px;margin-bottom:5px;background:rgba(255,26,26,0.08);border-radius:10px;border:1px solid rgba(255,26,26,0.2);display:flex;align-items:center;gap:8px;transition:all .3s;}
     .verify-step.done{color:var(--green);background:rgba(0,255,163,0.1);border-color:rgba(0,255,163,0.35);}
     .verify-step.active{color:var(--gold);background:rgba(255,210,0,0.1);border-color:rgba(255,210,0,0.4);}
 
-    /* LOGO */
+    /* LOGO & FORM */
     .logo{text-align:center;margin-bottom:16px;}
-    .logo-avatar{
-        width:56px;height:56px;border-radius:50%;
-        margin:0 auto 8px;overflow:hidden;
-        border:2px solid var(--r1);box-shadow:0 0 15px rgba(255,26,26,0.6);
-    }
+    .logo-avatar{width:56px;height:56px;border-radius:50%;margin:0 auto 8px;overflow:hidden;border:2px solid var(--r1);box-shadow:0 0 15px rgba(255,26,26,0.6);}
     .logo-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
-    .logo h1{
-        font-size:22px;
-        background:linear-gradient(90deg,var(--r1),var(--gold),var(--r2));
-        -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-        font-weight:900;letter-spacing:1px;
-    }
+    .logo h1{font-size:22px;background:linear-gradient(90deg,var(--r1),var(--gold),var(--r2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:1px;}
     .logo p{font-size:11px;color:#c09090;margin-top:4px;}
 
-    /* FORM */
     .form-group{margin-bottom:12px;}
     .form-group label{display:block;font-size:12px;color:#d0a0a0;margin-bottom:6px;font-weight:700;}
-    .form-group input{
-        width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);
-        background:rgba(255,26,26,0.06);color:#fff;font-size:14px;outline:none;
-        transition:border-color .2s;
-    }
+    .form-group input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,26,26,0.06);color:#fff;font-size:14px;outline:none;transition:border-color .2s;}
     .form-group input:focus{border-color:var(--r1);}
     .form-group input::placeholder{color:#8a5555;}
 
-    .btn{
-        width:100%;padding:13px;border-radius:12px;border:none;
-        font-size:14.5px;font-weight:800;cursor:pointer;
-        transition:transform .15s;letter-spacing:0.5px;
-    }
-    .btn-primary{
-        background:linear-gradient(90deg,var(--r3),var(--r1),var(--r2));
-        color:#fff;box-shadow:0 5px 15px rgba(255,26,26,0.4);
-    }
+    .btn{width:100%;padding:13px;border-radius:12px;border:none;font-size:14.5px;font-weight:800;cursor:pointer;transition:transform .15s;letter-spacing:0.5px;}
+    .btn-primary{background:linear-gradient(90deg,var(--r3),var(--r1),var(--r2));color:#fff;box-shadow:0 5px 15px rgba(255,26,26,0.4);}
     .btn-primary:active{transform:scale(0.98);}
     .btn-secondary{background:rgba(255,26,26,0.12);color:#fff;border:1px solid var(--border);}
 
     .switch-form{text-align:center;margin-top:14px;font-size:12.5px;color:#c09090;}
     .switch-form a{color:var(--r2);cursor:pointer;font-weight:800;text-decoration:none;}
 
-    /* NAV - ĐÃ SỬA LẠI GỌN GÀNG KHÔNG RỚT DÒNG */
-    .nav-bar{
-        display:grid;
-        grid-template-columns: repeat(4, 1fr);
-        background:rgba(255,26,26,0.1);
-        border-radius:14px;
-        padding:5px;margin-bottom:16px;
-        border:1px solid var(--border);gap:4px;
-        position:sticky;top:0;z-index:10;
-        backdrop-filter:blur(10px);
-    }
-    .nav-item{
-        padding:8px 2px;border-radius:10px;font-size:11px;font-weight:800;
-        cursor:pointer;color:#d0a0a0;transition:all .15s;text-align:center;
-        user-select:none;display:flex;flex-direction:column;align-items:center;gap:4px;
-    }
+    /* NAV */
+    .nav-bar{display:grid;grid-template-columns:repeat(4, 1fr);background:rgba(255,26,26,0.1);border-radius:14px;padding:5px;margin-bottom:16px;border:1px solid var(--border);gap:4px;position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);}
+    .nav-item{padding:8px 2px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer;color:#d0a0a0;transition:all .15s;text-align:center;user-select:none;display:flex;flex-direction:column;align-items:center;gap:4px;}
     .nav-item .nav-icon{font-size:16px;}
-    .nav-item.active{
-        background:linear-gradient(135deg,var(--r1),var(--r3));
-        color:#fff;box-shadow:0 3px 10px rgba(255,26,26,0.5);
-    }
+    .nav-item.active{background:linear-gradient(135deg,var(--r1),var(--r3));color:#fff;box-shadow:0 3px 10px rgba(255,26,26,0.5);}
     .nav-item.active .nav-icon{transform:scale(1.1);}
-
     .page{animation:fadeIn .2s ease;}
     @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
 
-    /* SAMM X MODZ BANNER */
-    .modz-banner{
-        background:linear-gradient(145deg,rgba(255,26,26,0.2),rgba(255,26,26,0.06));
-        border:1px solid rgba(255,26,26,0.45);
-        border-radius:16px;padding:14px;margin-bottom:14px;
-        display:flex;align-items:center;gap:12px;
-    }
-    .modz-banner-avatar{
-        width:60px;height:60px;border-radius:50%;flex-shrink:0;
-        overflow:hidden;border:2px solid var(--r1);
-        box-shadow:0 0 15px rgba(255,26,26,0.5);
-        cursor:pointer;
-    }
+    /* SAMM X MODZ BANNER & ABOUT */
+    .modz-banner{background:linear-gradient(145deg,rgba(255,26,26,0.2),rgba(255,26,26,0.06));border:1px solid rgba(255,26,26,0.45);border-radius:16px;padding:14px;margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+    .modz-banner-avatar{width:60px;height:60px;border-radius:50%;flex-shrink:0;overflow:hidden;border:2px solid var(--r1);box-shadow:0 0 15px rgba(255,26,26,0.5);cursor:pointer;}
     .modz-banner-avatar img{width:100%;height:100%;object-fit:cover;}
     .modz-banner-info{flex:1;min-width:0;}
-    .modz-banner-name{
-        font-size:16px;font-weight:900;margin-bottom:2px;
-        background:linear-gradient(90deg,var(--r1),var(--gold));
-        -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-    }
+    .modz-banner-name{font-size:16px;font-weight:900;margin-bottom:2px;background:linear-gradient(90deg,var(--r1),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
     .modz-banner-role{font-size:10.5px;color:#d0a0a0;margin-bottom:6px;}
     .modz-banner-desc{font-size:11px;color:#e0b0b0;line-height:1.4;margin-bottom:8px;}
-    .zalo-tag{
-        display:inline-flex;align-items:center;gap:5px;
-        background:rgba(0,255,163,0.15);color:var(--green);
-        padding:4px 10px;border-radius:12px;
-        font-size:11px;font-weight:800;
-        border:1px solid rgba(0,255,163,0.4);
-        cursor:pointer;
-    }
-
-    /* ABOUT */
-    .about-box{
-        background:linear-gradient(145deg,rgba(255,26,26,0.15),rgba(255,26,26,0.04));
-        border:1px solid rgba(255,26,26,0.35);
-        border-radius:16px;padding:14px;margin-bottom:16px;
-    }
+    .zalo-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(0,255,163,0.15);color:var(--green);padding:4px 10px;border-radius:12px;font-size:11px;font-weight:800;border:1px solid rgba(0,255,163,0.4);cursor:pointer;}
+    .about-box{background:linear-gradient(145deg,rgba(255,26,26,0.15),rgba(255,26,26,0.04));border:1px solid rgba(255,26,26,0.35);border-radius:16px;padding:14px;margin-bottom:16px;}
     .about-box h3{font-size:13.5px;margin-bottom:6px;color:var(--r2);font-weight:900;display:flex;align-items:center;gap:6px;}
     .about-box p{font-size:12px;color:#e0b0b0;line-height:1.5;}
-    .about-box .tag{
-        display:inline-block;background:rgba(255,26,26,0.18);
-        color:var(--r2);padding:2px 8px;border-radius:10px;
-        font-size:10px;font-weight:800;margin-top:8px;margin-right:4px;
-        border:1px solid rgba(255,26,26,0.3);
-    }
+    .about-box .tag{display:inline-block;background:rgba(255,26,26,0.18);color:var(--r2);padding:2px 8px;border-radius:10px;font-size:10px;font-weight:800;margin-top:8px;margin-right:4px;border:1px solid rgba(255,26,26,0.3);}
 
-    /* FILE - ẢNH SIÊU TO KHÔNG BỊ CẮT */
+    /* FILE - ẢNH KHÔNG CẮT */
     .file-list{display:flex;flex-direction:column;gap:16px;}
-    .file-card{
-        background:linear-gradient(145deg,rgba(255,26,26,0.1),rgba(255,26,26,0.02));
-        border:1px solid var(--border);border-radius:16px;padding:12px;
-        transition:border-color .2s;
-    }
+    .file-card{background:linear-gradient(145deg,rgba(255,26,26,0.1),rgba(255,26,26,0.02));border:1px solid var(--border);border-radius:16px;padding:12px;transition:border-color .2s;}
     .file-card:hover{border-color:rgba(255,26,26,0.6);}
-    
-    /* Khung ảnh: Dùng nền mờ (blur) và ảnh chính nằm trong (contain) để không mất chi tiết */
-    .file-image-big{
-        width:100%;
-        aspect-ratio: 3/4; /* Tỷ lệ dọc chuẩn cho nhân vật Free Fire */
-        border-radius:12px;overflow:hidden;
-        position:relative;
-        display:flex;justify-content:center;align-items:center;
-        border:2px solid rgba(255,77,77,0.4);
-        cursor:pointer;
-        background:#0a0505;
-    }
-    /* Ảnh mờ làm nền cho khung */
-    .file-image-big .img-bg{
-        position:absolute;inset:0;
-        width:100%;height:100%;
-        object-fit:cover;
-        filter:blur(10px) brightness(0.3);
-        z-index:1;
-    }
-    /* Ảnh chính sắc nét, hiển thị toàn bộ */
-    .file-image-big .img-main{
-        position:relative;
-        z-index:2;
-        width:100%;height:100%;
-        object-fit:contain; /* HIỂN THỊ TRỌN VẸN ẢNH */
-        padding:10px;
-    }
-    .file-image-big .icon-fallback{
-        font-size:60px;z-index:2;
-    }
-    
+    .file-image-big{width:100%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;position:relative;display:flex;justify-content:center;align-items:center;border:2px solid rgba(255,77,77,0.4);cursor:pointer;background:#0a0505;}
+    .file-image-big .img-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(10px) brightness(0.3);z-index:1;}
+    .file-image-big .img-main{position:relative;z-index:2;width:100%;height:100%;object-fit:contain;padding:10px;}
+    .file-image-big .icon-fallback{font-size:60px;z-index:2;}
     .file-info h3{font-size:15px;margin:10px 0 4px;font-weight:800;}
     .file-info p{font-size:12px;color:#c09090;margin-bottom:6px;line-height:1.4;}
-    .file-size{
-        font-size:11px;color:var(--gold);font-weight:800;
-        display:inline-block;background:rgba(255,210,0,0.15);
-        padding:3px 10px;border-radius:12px;margin-bottom:10px;
-    }
-    .btn-download{
-        width:100%;background:linear-gradient(135deg,var(--r1),var(--r3));
-        color:#fff;border:none;padding:12px;border-radius:12px;
-        font-weight:900;font-size:14.5px;cursor:pointer;
-        transition:transform .15s;box-shadow:0 5px 15px rgba(255,26,26,0.5);
-        display:flex;justify-content:center;align-items:center;gap:8px;
-    }
+    .file-size{font-size:11px;color:var(--gold);font-weight:800;display:inline-block;background:rgba(255,210,0,0.15);padding:3px 10px;border-radius:12px;margin-bottom:10px;}
+    .btn-download{width:100%;background:linear-gradient(135deg,var(--r1),var(--r3));color:#fff;border:none;padding:12px;border-radius:12px;font-weight:900;font-size:14.5px;cursor:pointer;transition:transform .15s;box-shadow:0 5px 15px rgba(255,26,26,0.5);display:flex;justify-content:center;align-items:center;gap:8px;}
     .btn-download:active{transform:scale(0.97);}
 
-    /* TOOL BOT CHAT */
-    .tool-intro{
-        background:linear-gradient(145deg,rgba(0,229,255,0.1),rgba(0,229,255,0.03));
-        border:1px solid rgba(0,229,255,0.35);
-        border-radius:16px;padding:14px;margin-bottom:14px;
-    }
+    /* TOOL CHAT */
+    .tool-intro{background:linear-gradient(145deg,rgba(0,229,255,0.1),rgba(0,229,255,0.03));border:1px solid rgba(0,229,255,0.35);border-radius:16px;padding:14px;margin-bottom:14px;}
     .tool-intro h3{font-size:14.5px;color:#00e5ff;font-weight:900;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
     .tool-intro p{font-size:12px;color:#b0d0d8;line-height:1.5;}
     .tool-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
-    .suggest-btn{
-        background:rgba(0,229,255,0.12);color:#00e5ff;
-        border:1px solid rgba(0,229,255,0.35);
-        padding:6px 12px;border-radius:14px;
-        font-size:11.5px;font-weight:800;cursor:pointer;
-    }
-    .chat-box{
-        background:rgba(20,0,0,0.5);border:1px solid rgba(0,229,255,0.3);
-        border-radius:16px;padding:12px;
-    }
-    .chat-messages{
-        max-height:350px;overflow-y:auto;
-        display:flex;flex-direction:column;gap:10px;
-        padding-right:4px;margin-bottom:12px;
-    }
+    .suggest-btn{background:rgba(0,229,255,0.12);color:#00e5ff;border:1px solid rgba(0,229,255,0.35);padding:6px 12px;border-radius:14px;font-size:11.5px;font-weight:800;cursor:pointer;}
+    .chat-box{background:rgba(20,0,0,0.5);border:1px solid rgba(0,229,255,0.3);border-radius:16px;padding:12px;}
+    .chat-messages{max-height:350px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px;margin-bottom:12px;}
     .chat-messages::-webkit-scrollbar{width:4px;}
     .chat-messages::-webkit-scrollbar-thumb{background:#00e5ff;border-radius:4px;}
-    .msg{
-        padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.5;
-        max-width:85%;word-wrap:break-word;animation:msgIn .2s ease;
-    }
+    .msg{padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.5;max-width:85%;word-wrap:break-word;animation:msgIn .2s ease;}
     @keyframes msgIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
-    .msg-bot{
-        background:linear-gradient(135deg,rgba(0,229,255,0.2),rgba(0,229,255,0.08));
-        border:1px solid rgba(0,229,255,0.4);color:#e0f8ff;
-        align-self:flex-start;border-bottom-left-radius:4px;
-    }
-    .msg-user{
-        background:linear-gradient(135deg,var(--r1),var(--r3));
-        color:#fff;align-self:flex-end;border-bottom-right-radius:4px;
-        box-shadow:0 3px 10px rgba(255,26,26,0.4);
-    }
+    .msg-bot{background:linear-gradient(135deg,rgba(0,229,255,0.2),rgba(0,229,255,0.08));border:1px solid rgba(0,229,255,0.4);color:#e0f8ff;align-self:flex-start;border-bottom-left-radius:4px;}
+    .msg-user{background:linear-gradient(135deg,var(--r1),var(--r3));color:#fff;align-self:flex-end;border-bottom-right-radius:4px;box-shadow:0 3px 10px rgba(255,26,26,0.4);}
     .msg-bot .bot-name{font-size:10px;color:#00e5ff;font-weight:900;display:block;margin-bottom:2px;}
     .chat-input-row{display:flex;gap:6px;}
-    .chat-input{
-        flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(0,229,255,0.3);
-        background:rgba(0,229,255,0.05);color:#fff;font-size:13px;outline:none;
-    }
+    .chat-input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(0,229,255,0.3);background:rgba(0,229,255,0.05);color:#fff;font-size:13px;outline:none;}
     .chat-input:focus{border-color:#00e5ff;}
-    .chat-send{
-        background:linear-gradient(135deg,#00e5ff,#0088aa);
-        color:#fff;border:none;padding:0 16px;border-radius:10px;
-        font-weight:900;font-size:13px;cursor:pointer;
-    }
+    .chat-send{background:linear-gradient(135deg,#00e5ff,#0088aa);color:#fff;border:none;padding:0 16px;border-radius:10px;font-weight:900;font-size:13px;cursor:pointer;}
 
-    /* ACCOUNT */
-    .avatar{
-        width:80px;height:80px;border-radius:50%;
-        background:linear-gradient(135deg,var(--r1),var(--r3));
-        display:flex;justify-content:center;align-items:center;
-        font-size:32px;font-weight:900;color:#fff;
-        margin:0 auto 14px;overflow:hidden;
-        border:3px solid rgba(255,77,77,0.5);
-        box-shadow:0 0 25px rgba(255,26,26,0.5);
-        cursor:pointer;
-    }
+    /* ACCOUNT & HISTORY */
+    .avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--r1),var(--r3));display:flex;justify-content:center;align-items:center;font-size:32px;font-weight:900;color:#fff;margin:0 auto 14px;overflow:hidden;border:3px solid rgba(255,77,77,0.5);box-shadow:0 0 25px rgba(255,26,26,0.5);cursor:pointer;}
     .avatar img{width:100%;height:100%;object-fit:cover;}
     .account-info{text-align:center;margin-bottom:18px;}
     .account-info h2{font-size:18px;margin-bottom:4px;}
     .account-info p{font-size:11.5px;color:#c09090;}
-    .info-row{
-        display:flex;justify-content:space-between;
-        padding:12px 14px;background:rgba(255,26,26,0.06);
-        border-radius:12px;margin-bottom:8px;font-size:13px;
-        border:1px solid var(--border);
-    }
+    .info-row{display:flex;justify-content:space-between;padding:12px 14px;background:rgba(255,26,26,0.06);border-radius:12px;margin-bottom:8px;font-size:13px;border:1px solid var(--border);}
     .info-row span:first-child{color:#c09090;}
     .info-row span:last-child{font-weight:800;color:var(--r2);}
-
-    /* HISTORY */
     .history-list{display:flex;flex-direction:column;gap:8px;max-height:350px;overflow-y:auto;padding-right:2px;}
     .history-list::-webkit-scrollbar{width:3px;}
     .history-list::-webkit-scrollbar-thumb{background:linear-gradient(var(--r1),var(--gold));border-radius:3px;}
-    .history-item{
-        background:rgba(255,26,26,0.06);border:1px solid var(--border);
-        border-radius:12px;padding:10px 13px;
-        display:flex;justify-content:space-between;align-items:center;
-    }
+    .history-item{background:rgba(255,26,26,0.06);border:1px solid var(--border);border-radius:12px;padding:10px 13px;display:flex;justify-content:space-between;align-items:center;}
     .history-item .h-name{font-size:12.5px;font-weight:800;}
     .history-item .h-time{font-size:10px;color:#c09090;margin-top:2px;}
-    .history-item .h-status{
-        font-size:10px;color:var(--green);font-weight:800;
-        background:rgba(0,255,163,0.12);padding:3px 9px;border-radius:12px;
-    }
+    .history-item .h-status{font-size:10px;color:var(--green);font-weight:800;background:rgba(0,255,163,0.12);padding:3px 9px;border-radius:12px;}
     .empty-msg{text-align:center;color:#8a5555;font-size:12.5px;padding:30px 0;}
     .empty-msg .emoji{font-size:36px;display:block;margin-bottom:8px;opacity:0.6;}
-
     .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;}
     @media(max-width:620px){ .two-col{grid-template-columns:1fr;} }
-    .col-box{
-        background:rgba(255,26,26,0.05);border:1px solid var(--border);
-        border-radius:16px;padding:12px;min-height:180px;
-    }
-    .col-title{
-        font-size:13px;font-weight:900;margin-bottom:10px;
-        color:var(--r2);display:flex;align-items:center;gap:6px;
-        padding-bottom:8px;border-bottom:1px solid rgba(255,26,26,0.2);
-    }
+    .col-box{background:rgba(255,26,26,0.05);border:1px solid var(--border);border-radius:16px;padding:12px;min-height:180px;}
+    .col-title{font-size:13px;font-weight:900;margin-bottom:10px;color:var(--r2);display:flex;align-items:center;gap:6px;padding-bottom:8px;border-bottom:1px solid rgba(255,26,26,0.2);}
 
-    .toast{
-        position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
-        background:linear-gradient(90deg,var(--r3),var(--r1));
-        color:#fff;padding:12px 24px;border-radius:12px;font-weight:800;font-size:13px;
-        box-shadow:0 8px 30px rgba(255,26,26,0.6);z-index:1000;
-        animation:toastIn .3s ease;display:flex;align-items:center;gap:8px;white-space:nowrap;
-    }
+    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--r3),var(--r1));color:#fff;padding:12px 24px;border-radius:12px;font-weight:800;font-size:13px;box-shadow:0 8px 30px rgba(255,26,26,0.6);z-index:1000;animation:toastIn .3s ease;display:flex;align-items:center;gap:8px;white-space:nowrap;}
     @keyframes toastIn{from{opacity:0;transform:translate(-50%,20px);}to{opacity:1;transform:translate(-50%,0);}}
     .error-msg{color:#ff4d4d;font-size:12px;margin-top:5px;text-align:center;min-height:16px;}
 
-    /* LIGHTBOX */
-    .lightbox{
-        position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.95);
-        display:flex;justify-content:center;align-items:center;padding:10px;cursor:zoom-out;
-    }
+    .lightbox{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.95);display:flex;justify-content:center;align-items:center;padding:10px;cursor:zoom-out;}
     .lightbox img{max-width:100%;max-height:100vh;border-radius:10px;object-fit:contain;}
-    .lightbox-close{
-        position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;
-        background:rgba(255,26,26,0.4);border:1px solid rgba(255,26,26,0.6);
-        color:#fff;font-size:20px;cursor:pointer;display:flex;
-        justify-content:center;align-items:center;
-    }
+    .lightbox-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,26,26,0.4);border:1px solid rgba(255,26,26,0.6);color:#fff;font-size:20px;cursor:pointer;display:flex;justify-content:center;align-items:center;}
 </style>
 </head>
 <body>
@@ -480,7 +258,6 @@
             <h1>SHOP SAMM X DELTA</h1>
         </div>
 
-        <!-- NAV ĐÃ SỬA GỌN GÀNG -->
         <div class="nav-bar">
             <div class="nav-item active" data-page="home" onclick="switchPage('home')"><span class="nav-icon">🏠</span>Trang chủ</div>
             <div class="nav-item" data-page="tool" onclick="switchPage('tool')"><span class="nav-icon">🤖</span>Tool</div>
@@ -488,9 +265,7 @@
             <div class="nav-item" data-page="history" onclick="switchPage('history')"><span class="nav-icon">📜</span>Lịch sử</div>
         </div>
 
-        <!-- TRANG CHỦ -->
         <div id="page-home" class="page">
-            <!-- SAMM X MODZ BANNER -->
             <div class="modz-banner">
                 <div class="modz-banner-avatar" onclick="openLightbox('https://files.catbox.moe/7c46nd.png')">
                     <img src="https://files.catbox.moe/7c46nd.png" alt="SAMM X MODZ">
@@ -503,7 +278,6 @@
                 </div>
             </div>
 
-            <!-- GIỚI THIỆU APP -->
             <div class="about-box">
                 <h3>🔥 Giới thiệu SHOP SAMM X DELTA</h3>
                 <p>Chào mừng bạn đến với <b>SHOP SAMM X DELTA</b> — nền tảng chia sẻ file, tool, mod và tài nguyên cao cấp hàng đầu. Tất cả file đều được kiểm duyệt bởi đội ngũ Admin, đảm bảo an toàn và cập nhật liên tục.</p>
@@ -515,10 +289,11 @@
             </div>
 
             <h2 style="font-size:15px;margin-bottom:12px;color:var(--r2);">📥 Tải FILE</h2>
-            <div class="file-list" id="fileList"></div>
+            <div class="file-list" id="fileList">
+                <div class="empty-msg"><span class="emoji">⏳</span>Đang tải dữ liệu từ máy chủ...</div>
+            </div>
         </div>
 
-        <!-- TOOL BOT -->
         <div id="page-tool" class="page hidden">
             <div class="tool-intro">
                 <h3>🤖 Tool Bot SAMM X MODZ</h3>
@@ -539,7 +314,6 @@
             </div>
         </div>
 
-        <!-- TÀI KHOẢN -->
         <div id="page-account" class="page hidden">
             <div class="avatar" id="avatarBox" onclick="openAvatar()">U</div>
             <div class="account-info">
@@ -552,7 +326,6 @@
             <button class="btn btn-secondary" style="margin-top:16px;" onclick="handleLogout()">🚪 Đăng xuất</button>
         </div>
 
-        <!-- LỊCH SỬ -->
         <div id="page-history" class="page hidden">
             <h2 style="font-size:15px;margin-bottom:12px;color:var(--r2);">📜 Lịch sử & Tài khoản</h2>
             <div class="two-col">
@@ -577,13 +350,25 @@
 </div>
 
 <script>
-    let currentUser = null;
-    const KEY_USERS = 'sammxdelta_users';
-    const KEY_FILES = 'sammxdelta_files';
-    const KEY_HISTORY = 'sammxdelta_history';
-    let cache = { users: null, files: null, history: null };
+    // CẤU HÌNH FIREBASE CỦA BẠN
+    const firebaseConfig = {
+        apiKey: "AIzaSyDJvnVSF6Ga9QuqiI8G3IrNUINt--D9XnQ",
+        authDomain: "samm-x-delta.firebaseapp.com",
+        projectId: "samm-x-delta",
+        storageBucket: "samm-x-delta.firebasestorage.app",
+        messagingSenderId: "767258335464",
+        appId: "1:767258335464:web:e7d793586602247098515d",
+        measurementId: "G-PCXD1MPZNW"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
 
-    // ===== NHẠC =====
+    let currentUser = null;
+    let globalFiles = []; 
+    const KEY_USERS = 'sammxdelta_users';
+    const KEY_HISTORY = 'sammxdelta_history';
+
+    // NHẠC
     const bgMusic = document.getElementById('bgMusic');
     const musicBtn = document.getElementById('musicBtn');
     let musicPlaying = false;
@@ -600,13 +385,9 @@
             musicBtn.classList.remove('playing');
         } else playMusic();
     }
-    function contactZalo(){
-        const zalo = '84355757211';
-        showToast('📱 Zalo: 🇻🇳' + zalo);
-        window.open('https://zalo.me/' + zalo, '_blank');
-    }
+    function contactZalo(){ window.open('https://zalo.me/84355757211', '_blank'); }
 
-    // ===== XÁC THỰC =====
+    // XÁC THỰC
     function runVerification(callback){
         document.getElementById('authScreen').classList.add('hidden');
         document.getElementById('verifyScreen').classList.remove('hidden');
@@ -667,118 +448,38 @@
         }, 40);
     }
 
-    // ===== BOT CHAT =====
-    const ZALO = '84355757211';
-    const BOT_NAME = 'SAMM X MODZ Bot';
-
-    function addMsg(text, isUser){
-        const box = document.getElementById('chatMessages');
-        const div = document.createElement('div');
-        div.className = 'msg ' + (isUser ? 'msg-user' : 'msg-bot');
-        if(isUser){
-            div.textContent = text;
-        } else {
-            div.innerHTML = `<span class="bot-name">🤖 ${BOT_NAME}</span>${text}`;
-        }
-        box.appendChild(div);
-        box.scrollTop = box.scrollHeight;
-    }
-
-    function quickAsk(text){
-        document.getElementById('chatInput').value = text;
-        sendChat();
-    }
-
-    function sendChat(){
-        const input = document.getElementById('chatInput');
-        const text = input.value.trim();
-        if(!text) return;
-        addMsg(text, true);
-        input.value = '';
-        setTimeout(()=>{
-            const reply = botReply(text);
-            addMsg(reply, false);
-        }, 300);
-    }
-
-    function tryCalculate(text){
-        const clean = text.replace(/[^0-9+\-*/().\s]/g, '').trim();
-        if(!clean) return null;
-        if(!/[+\-*/]/.test(clean)) return null;
-        const nums = clean.match(/\d+(\.\d+)?/g);
-        if(!nums || nums.length < 2) return null;
-        try {
-            if(!/^[0-9+\-*/().\s]+$/.test(clean)) return null;
-            const result = Function('"use strict"; return (' + clean + ')')();
-            if(typeof result === 'number' && isFinite(result)){
-                return `${clean} = ${result}`;
+    // TẢI FILE TỪ MÁY CHỦ
+    function loadFilesFromServer(){
+        const list = document.getElementById('fileList');
+        list.innerHTML = '<div class="empty-msg"><span class="emoji">⏳</span>Đang tải dữ liệu từ máy chủ...</div>';
+        
+        db.collection("files").orderBy("id", "desc").onSnapshot((snapshot) => {
+            globalFiles = [];
+            snapshot.forEach((doc) => { globalFiles.push(doc.data()); });
+            
+            if(globalFiles.length === 0) {
+                list.innerHTML = '<div class="empty-msg"><span class="emoji">📭</span>Chưa có file nào trên máy chủ.<br>Vui lòng chờ Admin thêm file!</div>';
+                return;
             }
-        } catch(e){ return null; }
-        return null;
+            renderFiles();
+        }, (error) => {
+            list.innerHTML = '<div class="empty-msg"><span class="emoji">⚠️</span>Lỗi kết nối máy chủ!<br>Vui lòng kiểm tra lại cài đặt Firebase.</div>';
+        });
     }
 
-    function botReply(text){
-        const lower = text.toLowerCase().trim();
-        const calc = tryCalculate(text);
-        if(calc) return `🧮 Kết quả: <b>${calc}</b>`;
-        if(lower.includes('liên hệ') || lower.includes('contact') || lower.includes('zalo')){
-            return `📱 Bạn có thể liên hệ <b>SAMM X MODZ</b> qua Zalo:<br><b style="color:#00ffa3;font-size:15px;">🇻🇳 ${ZALO}</b><br><br>Ấn vào đây để mở Zalo: <a href="https://zalo.me/${ZALO}" target="_blank" style="color:#00e5ff;">zalo.me/${ZALO}</a>`;
-        }
-        if(lower.includes('giới thiệu app') || lower.includes('samm x delta')){
-            return `🔥 <b>Giới thiệu SHOP SAMM X DELTA</b><br><br>Chào mừng bạn đến với <b>SHOP SAMM X DELTA</b> — nền tảng chia sẻ file, tool, mod cao cấp!<br><br>👑 <b>Người tạo:</b> SAMM X MODZ<br>📱 <b>Liên hệ:</b> Zalo 🇻🇳${ZALO}`;
-        }
-        if(lower.includes('giới thiệu') || lower.includes('bạn là ai')){
-            return `🤖 Tôi là <b>Tool Bot SAMM X MODZ</b>.<br><br>Bạn cần gì cứ liên hệ <b>SAMM X MODZ</b> nha bạn!<br><br>📱 Zalo: <b style="color:#00ffa3;">🇻🇳 ${ZALO}</b>`;
-        }
-        if(lower.includes('chào') || lower.includes('hello') || lower === 'hi'){
-            return `👋 Chào bạn! Tôi là <b>Tool Bot SAMM X MODZ</b>.<br><br>Bạn cần gì cứ liên hệ <b>SAMM X MODZ</b> nha!<br>📱 Zalo: <b>🇻🇳 ${ZALO}</b>`;
-        }
-        return `❓ Từ ngữ này <b>SAMM X MODZ</b> chưa cập nhập.<br><br>Bạn cần gì cứ liên hệ <b>SAMM X MODZ</b> qua Zalo:<br><b style="color:#00ffa3;">🇻🇳 ${ZALO}</b>`;
-    }
-
-    function initChat(){
-        const box = document.getElementById('chatMessages');
-        if(box.children.length === 0){
-            addMsg(`👋 Xin chào! Tôi là <b>Tool Bot SAMM X MODZ</b>.<br><br>Bạn cần gì cứ liên hệ <b>SAMM X MODZ</b> nha bạn!<br><br>📱 Zalo: <b style="color:#00ffa3;">🇻🇳 ${ZALO}</b>`, false);
-        }
-    }
-
-    // ===== HELPERS =====
-    function getUsers(force){
-        if(!force && cache.users) return cache.users;
-        const all = JSON.parse(localStorage.getItem(KEY_USERS)||'{}');
-        const filtered = {};
-        Object.keys(all).forEach(k=>{ if(all[k].role !== 'admin') filtered[k] = all[k]; });
-        cache.users = filtered;
-        return filtered;
-    }
-    function getUsersAll(){ return JSON.parse(localStorage.getItem(KEY_USERS)||'{}'); }
-    function saveUsers(u){ localStorage.setItem(KEY_USERS, JSON.stringify(u)); cache.users = null; }
-    function getFiles(force){
-        if(!force && cache.files) return cache.files;
-        const f = localStorage.getItem(KEY_FILES);
-        if(!f){ localStorage.setItem(KEY_FILES,'[]'); cache.files = []; return []; }
-        cache.files = JSON.parse(f);
-        return cache.files;
-    }
-    function getHistory(username, force){
-        if(!force && cache.history && cache.history[username]) return cache.history[username];
+    // HELPERS
+    function getUsers(){ return JSON.parse(localStorage.getItem(KEY_USERS)||'{}'); }
+    function saveUsers(u){ localStorage.setItem(KEY_USERS, JSON.stringify(u)); }
+    function getHistory(username){
         const all = JSON.parse(localStorage.getItem(KEY_HISTORY)||'{}');
-        if(!cache.history) cache.history = {};
-        cache.history[username] = all[username]||[];
-        return cache.history[username];
+        return all[username]||[];
     }
     function saveHistory(username, history){
         const all = JSON.parse(localStorage.getItem(KEY_HISTORY)||'{}');
         all[username] = history;
         localStorage.setItem(KEY_HISTORY, JSON.stringify(all));
-        if(!cache.history) cache.history = {};
-        cache.history[username] = history;
     }
-    function touchLogin(username){
-        const all = getUsersAll();
-        if(all[username]){ all[username].lastSeen = new Date().toISOString(); saveUsers(all); }
-    }
+    
     function showToast(msg){
         const old = document.querySelector('.toast'); if(old) old.remove();
         const t = document.createElement('div');
@@ -801,16 +502,15 @@
     }
     function openAvatar(){ if(currentUser && currentUser.avatar) openLightbox(currentUser.avatar); }
 
-    // ===== AUTH =====
+    // AUTH
     function handleLogin(){
         const user = document.getElementById('loginUser').value.trim();
         const pass = document.getElementById('loginPass').value;
         const err = document.getElementById('loginError');
         if(!user||!pass){ err.textContent='Vui lòng nhập đầy đủ thông tin!'; return; }
-        const users = getUsers(true);
+        const users = getUsers();
         if(!users[user]||users[user].password!==pass){ err.textContent='Sai tên đăng nhập hoặc mật khẩu!'; return; }
         err.textContent='';
-        touchLogin(user);
         currentUser = { username:user, display:users[user].display||user, avatar:users[user].avatar||'', joined:users[user].joined };
         runVerification(()=>{ enterApp(); });
     }
@@ -822,21 +522,17 @@
         const err = document.getElementById('regError');
         if(!user||!pass||!pass2){ err.textContent='Vui lòng nhập đầy đủ thông tin!'; return; }
         if(user.length<3){ err.textContent='Tên đăng nhập phải có ít nhất 3 ký tự!'; return; }
-        if(user.toLowerCase()==='admin'){ err.textContent='Tên này bị cấm sử dụng!'; return; }
         if(pass.length<4){ err.textContent='Mật khẩu phải có ít nhất 4 ký tự!'; return; }
         if(pass!==pass2){ err.textContent='Mật khẩu xác nhận không khớp!'; return; }
-        const all = getUsersAll();
-        if(all[user]){ err.textContent='Tên đăng nhập đã tồn tại!'; return; }
-        all[user] = { password:pass, display:display||user, avatar:'', role:'user', joined:new Date().toLocaleDateString('vi-VN'), lastSeen:new Date().toISOString() };
-        saveUsers(all);
+        const users = getUsers();
+        if(users[user]){ err.textContent='Tên đăng nhập đã tồn tại!'; return; }
+        users[user] = { password:pass, display:display||user, avatar:'', joined:new Date().toLocaleDateString('vi-VN') };
+        saveUsers(users);
         showToast('Đăng ký thành công!');
         toggleAuth('login');
-        document.getElementById('loginUser').value=user;
-        document.getElementById('regUser').value=''; document.getElementById('regDisplay').value='';
-        document.getElementById('regPass').value=''; document.getElementById('regPass2').value='';
     }
     function handleLogout(){
-        currentUser=null; cache = { users:null, files:null, history:null };
+        currentUser=null;
         document.getElementById('mainApp').classList.add('hidden');
         document.getElementById('authScreen').classList.remove('hidden');
         document.getElementById('loginUser').value=''; document.getElementById('loginPass').value='';
@@ -846,7 +542,8 @@
         document.getElementById('authScreen').classList.add('hidden');
         document.getElementById('verifyScreen').classList.add('hidden');
         document.getElementById('mainApp').classList.remove('hidden');
-        renderFiles(); renderAccount(); renderHistory(); initChat();
+        loadFilesFromServer();
+        renderAccount(); renderHistory(); initChat();
         switchPage('home');
     }
     function switchPage(page){
@@ -858,21 +555,15 @@
         if(page==='tool') initChat();
     }
 
-    // ===== FILE - ĐÃ SỬA LỖI CẮT ẢNH =====
+    // HIỂN THỊ FILE
     function renderFiles(){
         const list = document.getElementById('fileList');
-        const files = getFiles(true);
-        if(files.length===0){
-            list.innerHTML='<div class="empty-msg"><span class="emoji">📭</span>Chưa có file nào.<br>Vui lòng chờ Admin tạo file!</div>';
-            return;
-        }
         const frag = document.createDocumentFragment();
-        const sorted = [...files].sort((a,b)=> (b.id||0) - (a.id||0));
-        sorted.forEach(f=>{
+        
+        globalFiles.forEach(f=>{
             const card = document.createElement('div');
             card.className='file-card';
             
-            // Sử dụng ảnh mờ làm nền (img-bg) và ảnh chính (img-main) để không bị cắt
             let imgHTML = '';
             if (f.image) {
                 imgHTML = `
@@ -901,44 +592,37 @@
 
     function downloadFile(fileId){
         if(!currentUser) return;
-        const files = getFiles();
-        const file = files.find(f=>f.id===fileId);
+        const file = globalFiles.find(f=>f.id===fileId);
         if(!file) return;
-        if(file.link && file.link.startsWith('http')){ window.open(file.link,'_blank'); }
-        else {
-            const content = `SHOP SAMM X DELTA\nFile: ${file.name}\nNgười tải: ${currentUser.username}`;
-            const blob = new Blob([content],{type:'text/plain'});
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href=url; a.download=file.name+'.txt';
-            document.body.appendChild(a); a.click();
-            document.body.removeChild(a); URL.revokeObjectURL(url);
+        
+        if(file.link && file.link.startsWith('http')){ 
+            window.open(file.link,'_blank'); 
+        } else {
+            showToast('File này chưa có link tải!');
+            return;
         }
+        
         const history = getHistory(currentUser.username);
         history.unshift({ fileId:file.id, name:file.name, time:new Date().toLocaleString('vi-VN'), status:'Thành công' });
         saveHistory(currentUser.username, history);
         renderHistory();
-        showToast('Đã tải: '+file.name);
+        showToast('Đang chuyển hướng tải file...');
     }
 
     function renderAccount(){
         if(!currentUser) return;
-        const users = getUsers();
-        const u = users[currentUser.username];
         const history = getHistory(currentUser.username);
         const avatarBox = document.getElementById('avatarBox');
-        avatarBox.innerHTML = currentUser.avatar
-            ? `<img src="${currentUser.avatar}" alt="">`
-            : currentUser.username.charAt(0).toUpperCase();
+        avatarBox.innerHTML = currentUser.avatar ? `<img src="${currentUser.avatar}" alt="">` : currentUser.username.charAt(0).toUpperCase();
         document.getElementById('accDisplay').textContent = currentUser.display||currentUser.username;
         document.getElementById('accName').textContent = currentUser.username;
-        document.getElementById('accJoined').textContent = u?u.joined:currentUser.joined;
+        document.getElementById('accJoined').textContent = currentUser.joined;
         document.getElementById('accDownloads').textContent = history.length;
     }
 
     function renderHistory(){
         if(!currentUser) return;
-        const history = getHistory(currentUser.username, true);
+        const history = getHistory(currentUser.username);
         const list = document.getElementById('historyList');
         if(history.length===0){
             list.innerHTML='<div class="empty-msg"><span class="emoji">📜</span>Chưa có lịch sử tải file nào.</div>';
@@ -957,16 +641,60 @@
         list.appendChild(frag);
     }
 
-    let storageTimer = null;
-    window.addEventListener('storage', function(e){
-        if(!currentUser) return;
-        if(storageTimer) clearTimeout(storageTimer);
-        storageTimer = setTimeout(()=>{
-            if(e.key === KEY_FILES){ cache.files = null; renderFiles(); }
-            if(e.key === KEY_HISTORY){ cache.history = null; renderHistory(); }
-            if(e.key === KEY_USERS){ cache.users = null; renderAccount(); }
-        }, 100);
-    });
+    // BOT CHAT
+    const ZALO = '84355757211';
+    const BOT_NAME = 'SAMM X MODZ Bot';
+
+    function addMsg(text, isUser){
+        const box = document.getElementById('chatMessages');
+        const div = document.createElement('div');
+        div.className = 'msg ' + (isUser ? 'msg-user' : 'msg-bot');
+        if(isUser){
+            div.textContent = text;
+        } else {
+            div.innerHTML = `<span class="bot-name">🤖 ${BOT_NAME}</span>${text}`;
+        }
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+    }
+    function quickAsk(text){ document.getElementById('chatInput').value = text; sendChat(); }
+    function sendChat(){
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if(!text) return;
+        addMsg(text, true); input.value = '';
+        setTimeout(()=>{ addMsg(botReply(text), false); }, 300);
+    }
+    function tryCalculate(text){
+        const clean = text.replace(/[^0-9+\-*/().\s]/g, '').trim();
+        if(!clean || !/[+\-*/]/.test(clean)) return null;
+        const nums = clean.match(/\d+(\.\d+)?/g);
+        if(!nums || nums.length < 2) return null;
+        try {
+            if(!/^[0-9+\-*/().\s]+$/.test(clean)) return null;
+            const result = Function('"use strict"; return (' + clean + ')')();
+            if(typeof result === 'number' && isFinite(result)) return `${clean} = ${result}`;
+        } catch(e){ return null; }
+        return null;
+    }
+    function botReply(text){
+        const lower = text.toLowerCase().trim();
+        const calc = tryCalculate(text);
+        if(calc) return `🧮 Kết quả: <b>${calc}</b>`;
+        if(lower.includes('liên hệ') || lower.includes('zalo')) return `📱 Liên hệ <b>SAMM X MODZ</b> qua Zalo:<br><b style="color:#00ffa3;">🇻🇳 ${ZALO}</b><br><br><a href="https://zalo.me/${ZALO}" target="_blank" style="color:#00e5ff;">Ấn vào đây để mở Zalo</a>`;
+        if(lower.includes('giới thiệu app') || lower.includes('shop samm')) return `🔥 <b>SHOP SAMM X DELTA</b> — Nền tảng chia sẻ file, tool, mod cao cấp!<br><br>👑 <b>Người tạo:</b> SAMM X MODZ<br>📱 <b>Zalo:</b> 🇻🇳${ZALO}`;
+        if(lower.includes('giới thiệu') || lower.includes('bạn là ai')) return `🤖 Tôi là <b>Tool Bot SAMM X MODZ</b>.<br><br>Bạn cần gì cứ liên hệ <b>SAMM X MODZ</b> nha!<br>📱 Zalo: <b>🇻🇳 ${ZALO}</b>`;
+        return `❓ Từ ngữ này <b>SAMM X MODZ</b> chưa cập nhập.<br><br>Vui lòng liên hệ Zalo:<br><b style="color:#00ffa3;">🇻🇳 ${ZALO}</b>`;
+    }
+    function initChat(){
+        const box = document.getElementById('chatMessages');
+        if(box.children.length === 0){
+            addMsg(`👋 Xin chào! Tôi là <b>Tool Bot SAMM X MODZ</b>.<br><br>Bạn cần gì cứ liên hệ <b>SAMM X MODZ</b> nha bạn!<br><br>📱 Zalo: <b style="color:#00ffa3;">🇻🇳 ${ZALO}</b>`, false);
+        }
+    }
 </script>
+<!-- Thư viện Firebase CDN -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 </body>
 </html>
