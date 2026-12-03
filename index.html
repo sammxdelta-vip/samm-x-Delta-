@@ -15,7 +15,19 @@
     body{background:#1a0505;color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px 8px;overflow-x:hidden;position:relative;}
     .bg-video{position:fixed;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;filter:brightness(0.5) saturate(1.4);}
     .bg-overlay{position:fixed;inset:0;z-index:-2;background:linear-gradient(160deg,rgba(60,0,0,0.6),rgba(20,0,0,0.7),rgba(60,0,0,0.6));}
-    
+    .music-btn{position:fixed;top:16px;right:16px;z-index:999;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--r1),var(--r3));border:2px solid rgba(255,77,77,0.6);box-shadow:0 4px 15px rgba(255,26,26,0.5);display:flex;justify-content:center;align-items:center;cursor:pointer;font-size:20px;color:#fff;transition:transform .15s;user-select:none;}
+    .music-btn.playing{box-shadow:0 0 0 5px rgba(255,26,26,0.2),0 4px 15px rgba(255,26,26,0.6);}
+    .music-btn .music-icon{display:block;line-height:1;}
+    .music-btn .music-wave{display:none;gap:2px;align-items:flex-end;height:16px;}
+    .music-btn.playing .music-icon{display:none;}
+    .music-btn.playing .music-wave{display:flex;}
+    .music-wave span{width:3px;background:#fff;border-radius:2px;animation:wave 0.8s ease-in-out infinite;}
+    .music-wave span:nth-child(1){height:7px;animation-delay:0s;}
+    .music-wave span:nth-child(2){height:14px;animation-delay:0.2s;}
+    .music-wave span:nth-child(3){height:9px;animation-delay:0.4s;}
+    .music-wave span:nth-child(4){height:12px;animation-delay:0.1s;}
+    @keyframes wave{0%,100%{transform:scaleY(0.4);}50%{transform:scaleY(1);}}
+
     .app-container{width:100%;max-width:680px;background:linear-gradient(160deg,rgba(45,0,0,0.75),rgba(20,0,0,0.85));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,0.7),0 0 0 1px rgba(255,26,26,0.2);border:1px solid rgba(255,26,26,0.3);margin:auto;min-height:600px;max-height:96vh;overflow-y:auto;}
     .app-container::-webkit-scrollbar{width:4px;}
     .app-container::-webkit-scrollbar-thumb{background:linear-gradient(var(--r1),var(--gold));border-radius:4px;}
@@ -268,16 +280,14 @@
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 
 <script>
-    // CẤU HÌNH MỚI NHẤT CỦA BẠN
+    // CẤU HÌNH FIREBASE MỚI NHẤT
     const firebaseConfig = {
         apiKey: "AIzaSyDJvnVSF6Ga9QuqiI8G3IrNUINt--D9XnQ",
         authDomain: "samm-x-delta.firebaseapp.com",
-        databaseURL: "https://samm-x-delta-default-rtdb.asia-southeast1.firebasedatabase.app",
         projectId: "samm-x-delta",
         storageBucket: "samm-x-delta.firebasestorage.app",
         messagingSenderId: "767258335464",
-        appId: "1:767258335464:web:ca9792f962201b5b98515d",
-        measurementId: "G-W99TSMVX43"
+        appId: "1:767258335464:web:ca9792f962201b5b98515d"
     };
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
@@ -307,14 +317,10 @@
     // XÁC THỰC
     function runVerification(callback){
         document.getElementById('authScreen').classList.add('hidden');
-        document.getElementById('verifyScreen').classList.remove('hidden');
-        playMusic();
-        
-        // Bỏ qua hiệu ứng xác thực cho nhanh (nếu muốn giữ thì giữ nguyên)
+        // Bỏ qua hiệu ứng xác thực cho nhanh
         setTimeout(()=>{
-            document.getElementById('verifyScreen').classList.add('hidden');
             callback();
-        }, 1000); // Đã rút ngắn thời gian
+        }, 500); 
     }
 
     // TẢI FILE TỪ MÁY CHỦ
@@ -332,6 +338,7 @@
             }
             renderFiles();
         }, (error) => {
+            console.error(error);
             list.innerHTML = '<div class="empty-msg"><span class="emoji">⚠️</span>Lỗi kết nối máy chủ!<br>Vui lòng kiểm tra lại Firebase Rules.</div>';
         });
     }
@@ -357,7 +364,8 @@
             runVerification(()=>{ enterApp(); });
         }).catch((error) => {
             btn.textContent = '🔓 ĐĂNG NHẬP'; btn.disabled = false;
-            err.textContent='Lỗi kết nối máy chủ! (Hãy kiểm tra mạng hoặc Rules)';
+            console.error(error);
+            err.textContent='Lỗi kết nối máy chủ!';
         });
     }
 
@@ -386,7 +394,8 @@
             toggleAuth('login');
         }).catch((error) => {
             btn.textContent = '✨ ĐĂNG KÝ'; btn.disabled = false;
-            err.textContent='Lỗi kết nối máy chủ! (Hãy kiểm tra mạng hoặc Rules)';
+            console.error(error);
+            err.textContent='Lỗi kết nối máy chủ!';
         });
     }
 
@@ -400,7 +409,6 @@
     
     function enterApp(){
         document.getElementById('authScreen').classList.add('hidden');
-        document.getElementById('verifyScreen').classList.add('hidden');
         document.getElementById('mainApp').classList.remove('hidden');
         loadFilesFromServer();
         renderAccount(); 
