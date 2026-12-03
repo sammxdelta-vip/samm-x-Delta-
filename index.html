@@ -12,71 +12,15 @@
         --border:rgba(255,26,26,0.3);
     }
     html,body{height:100%;}
-    body{
-        background:#1a0505;color:#fff;min-height:100vh;
-        display:flex;justify-content:center;align-items:center;
-        padding:16px 8px;overflow-x:hidden;position:relative;
-    }
-    .bg-video{
-        position:fixed;inset:0;z-index:-3;
-        width:100%;height:100%;object-fit:cover;
-        filter:brightness(0.5) saturate(1.4);
-    }
-    .bg-overlay{
-        position:fixed;inset:0;z-index:-2;
-        background:linear-gradient(160deg,rgba(60,0,0,0.6),rgba(20,0,0,0.7),rgba(60,0,0,0.6));
-    }
-    .music-btn{
-        position:fixed;top:16px;right:16px;z-index:999;
-        width:46px;height:46px;border-radius:50%;
-        background:linear-gradient(135deg,var(--r1),var(--r3));
-        border:2px solid rgba(255,77,77,0.6);
-        box-shadow:0 4px 15px rgba(255,26,26,0.5);
-        display:flex;justify-content:center;align-items:center;
-        cursor:pointer;font-size:20px;color:#fff;
-        transition:transform .15s;user-select:none;
-    }
-    .music-btn.playing{box-shadow:0 0 0 5px rgba(255,26,26,0.2),0 4px 15px rgba(255,26,26,0.6);}
-    .music-btn .music-icon{display:block;line-height:1;}
-    .music-btn .music-wave{display:none;gap:2px;align-items:flex-end;height:16px;}
-    .music-btn.playing .music-icon{display:none;}
-    .music-btn.playing .music-wave{display:flex;}
-    .music-wave span{width:3px;background:#fff;border-radius:2px;animation:wave 0.8s ease-in-out infinite;}
-    .music-wave span:nth-child(1){height:7px;animation-delay:0s;}
-    .music-wave span:nth-child(2){height:14px;animation-delay:0.2s;}
-    .music-wave span:nth-child(3){height:9px;animation-delay:0.4s;}
-    .music-wave span:nth-child(4){height:12px;animation-delay:0.1s;}
-    @keyframes wave{0%,100%{transform:scaleY(0.4);}50%{transform:scaleY(1);}}
-
-    .app-container{
-        width:100%;max-width:680px;
-        background:linear-gradient(160deg,rgba(45,0,0,0.75),rgba(20,0,0,0.85));
-        backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-        border-radius:24px;padding:16px;
-        box-shadow:0 20px 60px rgba(0,0,0,0.7),0 0 0 1px rgba(255,26,26,0.2);
-        border:1px solid rgba(255,26,26,0.3);
-        margin:auto;min-height:600px;max-height:96vh;overflow-y:auto;
-    }
+    body{background:#1a0505;color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px 8px;overflow-x:hidden;position:relative;}
+    .bg-video{position:fixed;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;filter:brightness(0.5) saturate(1.4);}
+    .bg-overlay{position:fixed;inset:0;z-index:-2;background:linear-gradient(160deg,rgba(60,0,0,0.6),rgba(20,0,0,0.7),rgba(60,0,0,0.6));}
+    
+    .app-container{width:100%;max-width:680px;background:linear-gradient(160deg,rgba(45,0,0,0.75),rgba(20,0,0,0.85));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,0.7),0 0 0 1px rgba(255,26,26,0.2);border:1px solid rgba(255,26,26,0.3);margin:auto;min-height:600px;max-height:96vh;overflow-y:auto;}
     .app-container::-webkit-scrollbar{width:4px;}
     .app-container::-webkit-scrollbar-thumb{background:linear-gradient(var(--r1),var(--gold));border-radius:4px;}
     .hidden{display:none!important;}
 
-    /* XÁC THỰC */
-    .verify-screen{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:500px;padding:20px 0;text-align:center;}
-    .verify-icon{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--r1),var(--r3));display:flex;justify-content:center;align-items:center;font-size:46px;margin-bottom:20px;box-shadow:0 0 40px rgba(255,26,26,0.6);}
-    .verify-title{font-size:20px;font-weight:900;margin-bottom:8px;background:linear-gradient(90deg,var(--r1),var(--gold),var(--r2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-    .verify-sub{font-size:13px;color:#d0a0a0;margin-bottom:24px;line-height:1.6;max-width:380px;}
-    .progress-box{width:100%;max-width:360px;margin-bottom:16px;}
-    .progress-bar{width:100%;height:12px;border-radius:10px;background:rgba(255,26,26,0.15);border:1px solid rgba(255,26,26,0.35);overflow:hidden;}
-    .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--r3),var(--r1),var(--gold));border-radius:10px;transition:width .15s ease;box-shadow:0 0 12px rgba(255,26,26,0.7);}
-    .progress-text{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:#d0a0a0;}
-    .progress-percent{font-size:16px;font-weight:900;color:var(--r2);}
-    .verify-steps{margin-top:16px;width:100%;max-width:360px;text-align:left;font-size:11.5px;color:#c09090;}
-    .verify-step{padding:8px 12px;margin-bottom:5px;background:rgba(255,26,26,0.08);border-radius:10px;border:1px solid rgba(255,26,26,0.2);display:flex;align-items:center;gap:8px;transition:all .3s;}
-    .verify-step.done{color:var(--green);background:rgba(0,255,163,0.1);border-color:rgba(0,255,163,0.35);}
-    .verify-step.active{color:var(--gold);background:rgba(255,210,0,0.1);border-color:rgba(255,210,0,0.4);}
-
-    /* LOGO & FORM */
     .logo{text-align:center;margin-bottom:16px;}
     .logo-avatar{width:56px;height:56px;border-radius:50%;margin:0 auto 8px;overflow:hidden;border:2px solid var(--r1);box-shadow:0 0 15px rgba(255,26,26,0.6);}
     .logo-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
@@ -97,7 +41,6 @@
     .switch-form{text-align:center;margin-top:14px;font-size:12.5px;color:#c09090;}
     .switch-form a{color:var(--r2);cursor:pointer;font-weight:800;text-decoration:none;}
 
-    /* NAV */
     .nav-bar{display:grid;grid-template-columns:repeat(4, 1fr);background:rgba(255,26,26,0.1);border-radius:14px;padding:5px;margin-bottom:16px;border:1px solid var(--border);gap:4px;position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);}
     .nav-item{padding:8px 2px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer;color:#d0a0a0;transition:all .15s;text-align:center;user-select:none;display:flex;flex-direction:column;align-items:center;gap:4px;}
     .nav-item .nav-icon{font-size:16px;}
@@ -106,7 +49,6 @@
     .page{animation:fadeIn .2s ease;}
     @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
 
-    /* SAMM X MODZ BANNER & ABOUT */
     .modz-banner{background:linear-gradient(145deg,rgba(255,26,26,0.2),rgba(255,26,26,0.06));border:1px solid rgba(255,26,26,0.45);border-radius:16px;padding:14px;margin-bottom:14px;display:flex;align-items:center;gap:12px;}
     .modz-banner-avatar{width:60px;height:60px;border-radius:50%;flex-shrink:0;overflow:hidden;border:2px solid var(--r1);box-shadow:0 0 15px rgba(255,26,26,0.5);cursor:pointer;}
     .modz-banner-avatar img{width:100%;height:100%;object-fit:cover;}
@@ -120,7 +62,6 @@
     .about-box p{font-size:12px;color:#e0b0b0;line-height:1.5;}
     .about-box .tag{display:inline-block;background:rgba(255,26,26,0.18);color:var(--r2);padding:2px 8px;border-radius:10px;font-size:10px;font-weight:800;margin-top:8px;margin-right:4px;border:1px solid rgba(255,26,26,0.3);}
 
-    /* FILE - ẢNH KHÔNG CẮT */
     .file-list{display:flex;flex-direction:column;gap:16px;}
     .file-card{background:linear-gradient(145deg,rgba(255,26,26,0.1),rgba(255,26,26,0.02));border:1px solid var(--border);border-radius:16px;padding:12px;transition:border-color .2s;}
     .file-card:hover{border-color:rgba(255,26,26,0.6);}
@@ -134,7 +75,6 @@
     .btn-download{width:100%;background:linear-gradient(135deg,var(--r1),var(--r3));color:#fff;border:none;padding:12px;border-radius:12px;font-weight:900;font-size:14.5px;cursor:pointer;transition:transform .15s;box-shadow:0 5px 15px rgba(255,26,26,0.5);display:flex;justify-content:center;align-items:center;gap:8px;}
     .btn-download:active{transform:scale(0.97);}
 
-    /* TOOL CHAT */
     .tool-intro{background:linear-gradient(145deg,rgba(0,229,255,0.1),rgba(0,229,255,0.03));border:1px solid rgba(0,229,255,0.35);border-radius:16px;padding:14px;margin-bottom:14px;}
     .tool-intro h3{font-size:14.5px;color:#00e5ff;font-weight:900;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
     .tool-intro p{font-size:12px;color:#b0d0d8;line-height:1.5;}
@@ -154,7 +94,6 @@
     .chat-input:focus{border-color:#00e5ff;}
     .chat-send{background:linear-gradient(135deg,#00e5ff,#0088aa);color:#fff;border:none;padding:0 16px;border-radius:10px;font-weight:900;font-size:13px;cursor:pointer;}
 
-    /* ACCOUNT & HISTORY */
     .avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--r1),var(--r3));display:flex;justify-content:center;align-items:center;font-size:32px;font-weight:900;color:#fff;margin:0 auto 14px;overflow:hidden;border:3px solid rgba(255,77,77,0.5);box-shadow:0 0 25px rgba(255,26,26,0.5);cursor:pointer;}
     .avatar img{width:100%;height:100%;object-fit:cover;}
     .account-info{text-align:center;margin-bottom:18px;}
@@ -203,30 +142,6 @@
 </div>
 
 <div class="app-container">
-
-    <!-- XÁC THỰC -->
-    <div id="verifyScreen" class="hidden">
-        <div class="verify-screen">
-            <div class="verify-icon">🔐</div>
-            <div class="verify-title">Xác thực thiết bị</div>
-            <div class="verify-sub">Hệ thống đang kiểm tra thiết bị của bạn.<br>Vui lòng <b>không đóng tab</b>.</div>
-            <div class="progress-box">
-                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-                <div class="progress-text">
-                    <span id="progressStep">Đang khởi tạo...</span>
-                    <span class="progress-percent" id="progressPercent">0%</span>
-                </div>
-            </div>
-            <div class="verify-steps">
-                <div class="verify-step" id="step1"><span class="step-icon">⏳</span> Kiểm tra thông tin thiết bị</div>
-                <div class="verify-step" id="step2"><span class="step-icon">⏳</span> Xác minh dấu vân tay trình duyệt</div>
-                <div class="verify-step" id="step3"><span class="step-icon">⏳</span> Kết nối máy chủ bảo mật</div>
-                <div class="verify-step" id="step4"><span class="step-icon">⏳</span> Hoàn tất xác thực</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ĐĂNG NHẬP -->
     <div id="authScreen">
         <div class="logo">
             <div class="logo-avatar"><img src="https://files.catbox.moe/7c46nd.png" alt="logo"></div>
@@ -251,7 +166,6 @@
         </div>
     </div>
 
-    <!-- APP CHÍNH -->
     <div id="mainApp" class="hidden">
         <div class="logo" style="margin-bottom:12px;">
             <div class="logo-avatar" style="width:40px;height:40px;"><img src="https://files.catbox.moe/7c46nd.png" alt="logo"></div>
@@ -354,7 +268,7 @@
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 
 <script>
-    // CẤU HÌNH FIREBASE MỚI NHẤT CỦA BẠN
+    // CẤU HÌNH MỚI NHẤT CỦA BẠN
     const firebaseConfig = {
         apiKey: "AIzaSyDJvnVSF6Ga9QuqiI8G3IrNUINt--D9XnQ",
         authDomain: "samm-x-delta.firebaseapp.com",
@@ -395,60 +309,12 @@
         document.getElementById('authScreen').classList.add('hidden');
         document.getElementById('verifyScreen').classList.remove('hidden');
         playMusic();
-
-        const fill = document.getElementById('progressFill');
-        const percentEl = document.getElementById('progressPercent');
-        const stepEl = document.getElementById('progressStep');
-        const steps = [
-            { el:'step1', text:'Kiểm tra thông tin thiết bị', done:'Đã kiểm tra thiết bị' },
-            { el:'step2', text:'Xác minh dấu vân tay trình duyệt', done:'Đã xác minh trình duyệt' },
-            { el:'step3', text:'Kết nối máy chủ bảo mật', done:'Đã kết nối máy chủ' },
-            { el:'step4', text:'Hoàn tất xác thực', done:'Xác thực hoàn tất' }
-        ];
-        let progress = 0;
-        steps.forEach(s=>{
-            const el = document.getElementById(s.el);
-            el.className = 'verify-step';
-            el.innerHTML = `<span class="step-icon">⏳</span> ${s.text}`;
-        });
-        const interval = setInterval(()=>{
-            let speed = progress < 30 ? 1.5 : progress < 70 ? 1 : progress < 90 ? 0.8 : 0.5;
-            progress += speed;
-            if(progress > 100) progress = 100;
-            fill.style.width = progress + '%';
-            percentEl.textContent = Math.floor(progress) + '%';
-            let stepIndex = 0;
-            if(progress >= 25) stepIndex = 1;
-            if(progress >= 55) stepIndex = 2;
-            if(progress >= 85) stepIndex = 3;
-            for(let i=0; i<steps.length; i++){
-                const el = document.getElementById(steps[i].el);
-                if(i < stepIndex){
-                    el.className = 'verify-step done';
-                    el.innerHTML = `<span class="step-icon">✓</span> ${steps[i].done}`;
-                } else if(i === stepIndex){
-                    el.className = 'verify-step active';
-                    el.innerHTML = `<span class="step-icon">⚡</span> ${steps[i].text}...`;
-                }
-            }
-            if(progress < 25) stepEl.textContent = 'Đang kiểm tra thiết bị...';
-            else if(progress < 55) stepEl.textContent = 'Đang xác minh trình duyệt...';
-            else if(progress < 85) stepEl.textContent = 'Đang kết nối máy chủ...';
-            else if(progress < 100) stepEl.textContent = 'Sắp hoàn tất...';
-            else stepEl.textContent = 'Hoàn tất!';
-            if(progress >= 100){
-                clearInterval(interval);
-                steps.forEach(s=>{
-                    const el = document.getElementById(s.el);
-                    el.className = 'verify-step done';
-                    el.innerHTML = `<span class="step-icon">✓</span> ${s.done}`;
-                });
-                setTimeout(()=>{
-                    document.getElementById('verifyScreen').classList.add('hidden');
-                    callback();
-                }, 700);
-            }
-        }, 40);
+        
+        // Bỏ qua hiệu ứng xác thực cho nhanh (nếu muốn giữ thì giữ nguyên)
+        setTimeout(()=>{
+            document.getElementById('verifyScreen').classList.add('hidden');
+            callback();
+        }, 1000); // Đã rút ngắn thời gian
     }
 
     // TẢI FILE TỪ MÁY CHỦ
@@ -491,7 +357,7 @@
             runVerification(()=>{ enterApp(); });
         }).catch((error) => {
             btn.textContent = '🔓 ĐĂNG NHẬP'; btn.disabled = false;
-            err.textContent='Lỗi kết nối máy chủ!';
+            err.textContent='Lỗi kết nối máy chủ! (Hãy kiểm tra mạng hoặc Rules)';
         });
     }
 
@@ -520,7 +386,7 @@
             toggleAuth('login');
         }).catch((error) => {
             btn.textContent = '✨ ĐĂNG KÝ'; btn.disabled = false;
-            err.textContent='Lỗi kết nối máy chủ!';
+            err.textContent='Lỗi kết nối máy chủ! (Hãy kiểm tra mạng hoặc Rules)';
         });
     }
 
@@ -552,7 +418,6 @@
         if(page==='tool') initChat();
     }
 
-    // HIỂN THỊ FILE
     function renderFiles(){
         const list = document.getElementById('fileList');
         const frag = document.createDocumentFragment();
@@ -587,7 +452,6 @@
         list.appendChild(frag);
     }
 
-    // TẢI FILE & LƯU LỊCH SỬ
     function downloadFile(fileId){
         if(!currentUser) return;
         const file = globalFiles.find(f=>f.id===fileId);
@@ -611,7 +475,6 @@
         showToast('Đang chuyển hướng tải file...');
     }
 
-    // LẤY LỊCH SỬ
     function renderHistory(){
         if(!currentUser) return;
         const list = document.getElementById('historyList');
@@ -653,7 +516,6 @@
         document.getElementById('accJoined').textContent = currentUser.joined;
     }
 
-    // CÁC HÀM PHỤ
     function showToast(msg){
         const old = document.querySelector('.toast'); if(old) old.remove();
         const t = document.createElement('div');
@@ -676,7 +538,6 @@
     }
     function openAvatar(){ if(currentUser && currentUser.avatar) openLightbox(currentUser.avatar); }
 
-    // BOT CHAT
     const ZALO = '84355757211';
     const BOT_NAME = 'SAMM X MODZ Bot';
 
